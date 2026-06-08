@@ -1,0 +1,1118 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "parallel_team_tracks",
+        "label": "Parallel Team Tracks",
+        "nodes": [
+          "track_a_data_and_dynamics",
+          "track_b_risk_engine",
+          "track_c_intelligence_and_backend",
+          "track_d_frontend_and_viz",
+          "track_e_hardware_sdr"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "docs/architectural-design.md"
+      },
+      {
+        "id": "phases_pipeline",
+        "label": "10-Phase End-to-End Pipeline",
+        "nodes": [
+          "phase_1_foundation_and_configuration",
+          "phase_2_data_ingestion_and_curation",
+          "phase_3_orbit_propagation",
+          "phase_4_conjunction_detection",
+          "phase_5_ml_collision_risk_prediction",
+          "phase_6_agentic_maneuver_planner",
+          "phase_7_backend_and_realtime_layer",
+          "phase_8_3d_visualization_cesiumjs",
+          "phase_9_sdr_ground_station_hardware",
+          "phase_10_integration_and_demo"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "docs/architectural-design.md"
+      },
+      {
+        "id": "timeline_contract_participants",
+        "label": "Phases and Components Participating in Golden Data Contract",
+        "nodes": [
+          "phase_1_foundation_and_configuration",
+          "phase_2_data_ingestion_and_curation",
+          "phase_3_orbit_propagation",
+          "phase_4_conjunction_detection",
+          "phase_5_ml_collision_risk_prediction",
+          "phase_6_agentic_maneuver_planner",
+          "phase_7_backend_and_realtime_layer",
+          "phase_8_3d_visualization_cesiumjs",
+          "phase_9_sdr_ground_station_hardware",
+          "phase_10_integration_and_demo"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "docs/architectural-design.md"
+      },
+      {
+        "id": "iridium_cosmos_demo_scenario",
+        "label": "Iridium-Cosmos 2009 Collision Demo Scenario",
+        "nodes": [
+          "iridium_cosmos_2009",
+          "phase_2_data_ingestion_and_curation",
+          "phase_4_conjunction_detection",
+          "phase_5_ml_collision_risk_prediction",
+          "phase_6_agentic_maneuver_planner",
+          "phase_10_integration_and_demo"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "docs/architectural-design.md"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "AstraShield README",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "id": "readme_astra_shield",
+      "community": 1,
+      "norm_label": "astrashield readme"
+    },
+    {
+      "label": "AstraShield Architectural Design",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "architectural_design",
+      "community": 0,
+      "norm_label": "astrashield architectural design"
+    },
+    {
+      "label": "AstraShield",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "id": "astra_shield",
+      "community": 1,
+      "norm_label": "astrashield"
+    },
+    {
+      "label": "Graphify",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "id": "graphify",
+      "community": 1,
+      "norm_label": "graphify"
+    },
+    {
+      "label": "graphify-out Shared Project Memory",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "id": "graphify_out",
+      "community": 1,
+      "norm_label": "graphify-out shared project memory"
+    },
+    {
+      "label": "timeline.json Golden Data Contract",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "The single most important architectural idea: every offline phase (2\u21926 and 9) writes into one file \u2014 data/golden/timeline.json. The backend (7) and globe (8) only ever read that file. Freeze this schema on Day 1, stub it, and every track integrates against the stub continuously. This is what lets 5 people build in parallel and avoid integration hell on the final day. Treat it as a frozen API.",
+      "id": "timeline_json",
+      "community": 1,
+      "norm_label": "timeline.json golden data contract"
+    },
+    {
+      "label": "config.py Global Locked Configuration",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "Do NOT hardcode these numbers anywhere else. Every phase imports from config.py. If a value needs to change, it changes in exactly one place and the whole pipeline stays consistent. Single source of truth for risk thresholds, catalog filters, propagation params, broad-phase radius, and MAX_OBJECTS.",
+      "id": "config_py",
+      "community": 2,
+      "norm_label": "config.py global locked configuration"
+    },
+    {
+      "label": "Phase 1 \u2014 Foundation & Configuration",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_1_foundation_and_configuration",
+      "community": 2,
+      "norm_label": "phase 1 \u2014 foundation & configuration"
+    },
+    {
+      "label": "Phase 2 \u2014 Data Ingestion & Curation",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_2_data_ingestion_and_curation",
+      "community": 5,
+      "norm_label": "phase 2 \u2014 data ingestion & curation"
+    },
+    {
+      "label": "Phase 3 \u2014 Orbit Propagation",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_3_orbit_propagation",
+      "community": 5,
+      "norm_label": "phase 3 \u2014 orbit propagation"
+    },
+    {
+      "label": "Phase 4 \u2014 Conjunction Detection",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_4_conjunction_detection",
+      "community": 4,
+      "norm_label": "phase 4 \u2014 conjunction detection"
+    },
+    {
+      "label": "Phase 5 \u2014 ML Collision Risk Prediction",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_5_ml_collision_risk_prediction",
+      "community": 4,
+      "norm_label": "phase 5 \u2014 ml collision risk prediction"
+    },
+    {
+      "label": "Phase 6 \u2014 Agentic Maneuver Planner",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_6_agentic_maneuver_planner",
+      "community": 3,
+      "norm_label": "phase 6 \u2014 agentic maneuver planner"
+    },
+    {
+      "label": "Phase 7 \u2014 Backend & Real-Time Layer",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_7_backend_and_realtime_layer",
+      "community": 3,
+      "norm_label": "phase 7 \u2014 backend & real-time layer"
+    },
+    {
+      "label": "Phase 8 \u2014 3D Visualization (CesiumJS)",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_8_3d_visualization_cesiumjs",
+      "community": 0,
+      "norm_label": "phase 8 \u2014 3d visualization (cesiumjs)"
+    },
+    {
+      "label": "Phase 9 \u2014 SDR Ground Station (hardware)",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_9_sdr_ground_station_hardware",
+      "community": 2,
+      "norm_label": "phase 9 \u2014 sdr ground station (hardware)"
+    },
+    {
+      "label": "Phase 10 \u2014 Integration & Demo",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "phase_10_integration_and_demo",
+      "community": 2,
+      "norm_label": "phase 10 \u2014 integration & demo"
+    },
+    {
+      "label": "Track A \u2014 Data & Dynamics",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "track_a_data_and_dynamics",
+      "community": 5,
+      "norm_label": "track a \u2014 data & dynamics"
+    },
+    {
+      "label": "Track B \u2014 Risk Engine",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "track_b_risk_engine",
+      "community": 4,
+      "norm_label": "track b \u2014 risk engine"
+    },
+    {
+      "label": "Track C \u2014 Intelligence & Backend",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "track_c_intelligence_and_backend",
+      "community": 3,
+      "norm_label": "track c \u2014 intelligence & backend"
+    },
+    {
+      "label": "Track D \u2014 Frontend & Viz",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "track_d_frontend_and_viz",
+      "community": 0,
+      "norm_label": "track d \u2014 frontend & viz"
+    },
+    {
+      "label": "Track E \u2014 Hardware / SDR",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "track_e_hardware_sdr",
+      "community": 2,
+      "norm_label": "track e \u2014 hardware / sdr"
+    },
+    {
+      "label": "Iridium-33 / Cosmos-2251 2009 Collision (Demo Ground Truth)",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "iridium_cosmos_2009",
+      "community": 4,
+      "norm_label": "iridium-33 / cosmos-2251 2009 collision (demo ground truth)"
+    },
+    {
+      "label": "CelesTrak GP / SATCAT / SOCRATES",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "celes_trak",
+      "community": 5,
+      "norm_label": "celestrak gp / satcat / socrates"
+    },
+    {
+      "label": "CesiumJS 3D Globe",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "Zero build step \u2192 judges clone & open instantly; Cesium is THE geospatial globe. Do NOT depend on a Cesium Ion token / online imagery \u2014 bundle offline base imagery so the globe never goes black. Test with WiFi off. Render bulk catalog as PointPrimitiveCollection; hero objects as Entities with orbit polylines in inertial/ECI frame.",
+      "id": "cesiumjs",
+      "community": 0,
+      "norm_label": "cesiumjs 3d globe"
+    },
+    {
+      "label": "XGBoost ML Risk Ranking + SHAP",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "Best tabular ranker + SHAP explainability; sklearn for metrics. Train on Foster 2D analytic Pc as labels, validate ranking against SOCRATES. Target log10(risk). Metrics: Spearman, precision@k, AUC@1e-4. Don't claim live AI prediction of the future \u2014 this is risk ranking validated against a known event.",
+      "id": "xgboost_ml_risk",
+      "community": 4,
+      "norm_label": "xgboost ml risk ranking + shap"
+    },
+    {
+      "label": "Hybrid Agentic Maneuver Planner (Tools + LLM + Rules)",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "Hybrid: physics computes numbers (compute_cam, simulate_maneuver, rescreen), LLM orchestrates and narrates, rule-based / decision-tree fallback runs fully offline. Do NOT call a live LLM inside build \u2014 it breaks the byte-identical golden timeline. Use rule-based planner or committed cached LLM trace to generate timeline.json; live LLM for interactive narration only. Optimize Pc in the B-plane, not raw km. Always rescreen after simulated burn.",
+      "id": "agentic_planner_hybrid",
+      "community": 3,
+      "norm_label": "hybrid agentic maneuver planner (tools + llm + rules)"
+    },
+    {
+      "label": "Flask + Flask-SocketIO Backend",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "flask_socketio_backend",
+      "community": 3,
+      "norm_label": "flask + flask-socketio backend"
+    },
+    {
+      "label": "SDR Ground Station (RTL-SDR + Custom PCB + QFH + SatDump)",
+      "file_type": "document",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "rationale": "Real RF + PCB satisfies Hardware Rule #5 (jumper-wire builds penalized). Signal chain: QFH \u2192 LNA+bias-tee+137MHz SAW PCB \u2192 RTL-SDR Blog V4 \u2192 SDR# \u2192 SatDump (primary). Build INDEPENDENTLY so the software demo never depends on it. Primary demo = NOAA APT. Pre-record decoded image + raw IQ as backup.",
+      "id": "sdr_ground_station",
+      "community": 2,
+      "norm_label": "sdr ground station (rtl-sdr + custom pcb + qfh + satdump)"
+    },
+    {
+      "label": "Frozen timeline.json Golden Data Contract for Parallel Development",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "principle_frozen_timeline_contract",
+      "community": 1,
+      "norm_label": "frozen timeline.json golden data contract for parallel development"
+    },
+    {
+      "label": "Offline Reproducible Build (no live LLM / no Ion token)",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "principle_offline_reproducibility",
+      "community": 0,
+      "norm_label": "offline reproducible build (no live llm / no ion token)"
+    },
+    {
+      "label": "Risk: Integration Hell on Day 5",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "risk_integration_hell_on_day_5",
+      "community": 1,
+      "norm_label": "risk: integration hell on day 5"
+    },
+    {
+      "label": "Risk: Live LLM Breaks Reproducible Build",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "risk_live_llm_breaks_reproducible_build",
+      "community": 0,
+      "norm_label": "risk: live llm breaks reproducible build"
+    },
+    {
+      "label": "Risk: Cesium Ion Token \u2192 Black Globe",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "risk_cesium_ion_token_black_globe",
+      "community": 0,
+      "norm_label": "risk: cesium ion token \u2192 black globe"
+    },
+    {
+      "label": "Risk: SDR Live Pass Fails on Demo Day",
+      "file_type": "rationale",
+      "source_file": "docs/architectural-design.md",
+      "source_location": null,
+      "id": "risk_sdr_live_pass_fails",
+      "community": 2,
+      "norm_label": "risk: sdr live pass fails on demo day"
+    }
+  ],
+  "links": [
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "readme_astra_shield",
+      "target": "architectural_design"
+    },
+    {
+      "relation": "describes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "readme_astra_shield",
+      "target": "graphify"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "readme_astra_shield",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "astra_shield"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "config_py"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_10_integration_and_demo"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_1_foundation_and_configuration"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_2_data_ingestion_and_curation"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_3_orbit_propagation"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_4_conjunction_detection"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_5_ml_collision_risk_prediction"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_6_agentic_maneuver_planner"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_7_backend_and_realtime_layer"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_8_3d_visualization_cesiumjs"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "phase_9_sdr_ground_station_hardware"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "principle_frozen_timeline_contract"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "principle_offline_reproducibility"
+    },
+    {
+      "relation": "risks",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "risk_cesium_ion_token_black_globe"
+    },
+    {
+      "relation": "risks",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "risk_integration_hell_on_day_5"
+    },
+    {
+      "relation": "risks",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "risk_live_llm_breaks_reproducible_build"
+    },
+    {
+      "relation": "risks",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "risk_sdr_live_pass_fails"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "track_a_data_and_dynamics"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "track_b_risk_engine"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "track_c_intelligence_and_backend"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "track_d_frontend_and_viz"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "architectural_design",
+      "target": "track_e_hardware_sdr"
+    },
+    {
+      "relation": "maintains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "graphify",
+      "target": "astra_shield"
+    },
+    {
+      "relation": "uses_contract",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "astra_shield",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "provides_memory_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "graphify_out",
+      "target": "astra_shield"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source": "graphify",
+      "target": "graphify_out"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_1_foundation_and_configuration",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_2_data_ingestion_and_curation",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_3_orbit_propagation",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_4_conjunction_detection",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_5_ml_collision_risk_prediction",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_6_agentic_maneuver_planner",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "is_contract_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "timeline_json",
+      "target": "phase_7_backend_and_realtime_layer"
+    },
+    {
+      "relation": "is_contract_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "timeline_json",
+      "target": "phase_8_3d_visualization_cesiumjs"
+    },
+    {
+      "relation": "populates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_9_sdr_ground_station_hardware",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "principle_frozen_timeline_contract",
+      "target": "timeline_json"
+    },
+    {
+      "relation": "is_contract_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "timeline_json",
+      "target": "phase_10_integration_and_demo"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "timeline_json",
+      "target": "risk_integration_hell_on_day_5"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_1_foundation_and_configuration",
+      "target": "config_py"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_10_integration_and_demo",
+      "target": "phase_1_foundation_and_configuration"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_2_data_ingestion_and_curation",
+      "target": "phase_1_foundation_and_configuration"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_9_sdr_ground_station_hardware",
+      "target": "phase_1_foundation_and_configuration"
+    },
+    {
+      "relation": "ingests_from",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_2_data_ingestion_and_curation",
+      "target": "celes_trak"
+    },
+    {
+      "relation": "injects",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_2_data_ingestion_and_curation",
+      "target": "iridium_cosmos_2009"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_3_orbit_propagation",
+      "target": "phase_2_data_ingestion_and_curation"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_a_data_and_dynamics",
+      "target": "phase_2_data_ingestion_and_curation"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_4_conjunction_detection",
+      "target": "phase_3_orbit_propagation"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_a_data_and_dynamics",
+      "target": "phase_3_orbit_propagation"
+    },
+    {
+      "relation": "detects",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_4_conjunction_detection",
+      "target": "iridium_cosmos_2009"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_5_ml_collision_risk_prediction",
+      "target": "phase_4_conjunction_detection"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_b_risk_engine",
+      "target": "phase_4_conjunction_detection"
+    },
+    {
+      "relation": "ranks",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_5_ml_collision_risk_prediction",
+      "target": "iridium_cosmos_2009"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_6_agentic_maneuver_planner",
+      "target": "phase_5_ml_collision_risk_prediction"
+    },
+    {
+      "relation": "uses",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_5_ml_collision_risk_prediction",
+      "target": "xgboost_ml_risk"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_b_risk_engine",
+      "target": "phase_5_ml_collision_risk_prediction"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_10_integration_and_demo",
+      "target": "phase_6_agentic_maneuver_planner"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_6_agentic_maneuver_planner",
+      "target": "agentic_planner_hybrid"
+    },
+    {
+      "relation": "recommends_avoidance_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_6_agentic_maneuver_planner",
+      "target": "iridium_cosmos_2009"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_7_backend_and_realtime_layer",
+      "target": "phase_6_agentic_maneuver_planner"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_c_intelligence_and_backend",
+      "target": "phase_6_agentic_maneuver_planner"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_7_backend_and_realtime_layer",
+      "target": "flask_socketio_backend"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_8_3d_visualization_cesiumjs",
+      "target": "phase_7_backend_and_realtime_layer"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_c_intelligence_and_backend",
+      "target": "phase_7_backend_and_realtime_layer"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_10_integration_and_demo",
+      "target": "phase_8_3d_visualization_cesiumjs"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_8_3d_visualization_cesiumjs",
+      "target": "cesiumjs"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_d_frontend_and_viz",
+      "target": "phase_8_3d_visualization_cesiumjs"
+    },
+    {
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_10_integration_and_demo",
+      "target": "phase_9_sdr_ground_station_hardware"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_9_sdr_ground_station_hardware",
+      "target": "sdr_ground_station"
+    },
+    {
+      "relation": "owns",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "track_e_hardware_sdr",
+      "target": "phase_9_sdr_ground_station_hardware"
+    },
+    {
+      "relation": "orchestrates_demo_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "phase_10_integration_and_demo",
+      "target": "iridium_cosmos_2009"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "cesiumjs",
+      "target": "risk_cesium_ion_token_black_globe"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "sdr_ground_station",
+      "target": "risk_sdr_live_pass_fails"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "principle_frozen_timeline_contract",
+      "target": "risk_integration_hell_on_day_5"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "principle_offline_reproducibility",
+      "target": "risk_cesium_ion_token_black_globe"
+    },
+    {
+      "relation": "mitigates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md",
+      "source": "principle_offline_reproducibility",
+      "target": "risk_live_llm_breaks_reproducible_build"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "parallel_team_tracks",
+      "label": "Parallel Team Tracks",
+      "nodes": [
+        "track_a_data_and_dynamics",
+        "track_b_risk_engine",
+        "track_c_intelligence_and_backend",
+        "track_d_frontend_and_viz",
+        "track_e_hardware_sdr"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md"
+    },
+    {
+      "id": "phases_pipeline",
+      "label": "10-Phase End-to-End Pipeline",
+      "nodes": [
+        "phase_1_foundation_and_configuration",
+        "phase_2_data_ingestion_and_curation",
+        "phase_3_orbit_propagation",
+        "phase_4_conjunction_detection",
+        "phase_5_ml_collision_risk_prediction",
+        "phase_6_agentic_maneuver_planner",
+        "phase_7_backend_and_realtime_layer",
+        "phase_8_3d_visualization_cesiumjs",
+        "phase_9_sdr_ground_station_hardware",
+        "phase_10_integration_and_demo"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md"
+    },
+    {
+      "id": "timeline_contract_participants",
+      "label": "Phases and Components Participating in Golden Data Contract",
+      "nodes": [
+        "phase_1_foundation_and_configuration",
+        "phase_2_data_ingestion_and_curation",
+        "phase_3_orbit_propagation",
+        "phase_4_conjunction_detection",
+        "phase_5_ml_collision_risk_prediction",
+        "phase_6_agentic_maneuver_planner",
+        "phase_7_backend_and_realtime_layer",
+        "phase_8_3d_visualization_cesiumjs",
+        "phase_9_sdr_ground_station_hardware",
+        "phase_10_integration_and_demo"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md"
+    },
+    {
+      "id": "iridium_cosmos_demo_scenario",
+      "label": "Iridium-Cosmos 2009 Collision Demo Scenario",
+      "nodes": [
+        "iridium_cosmos_2009",
+        "phase_2_data_ingestion_and_curation",
+        "phase_4_conjunction_detection",
+        "phase_5_ml_collision_risk_prediction",
+        "phase_6_agentic_maneuver_planner",
+        "phase_10_integration_and_demo"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/architectural-design.md"
+    }
+  ],
+  "built_at_commit": "1aa3d62a261427733ba9e799b5925e12ac0a0879"
+}
