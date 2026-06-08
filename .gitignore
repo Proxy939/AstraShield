@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+uv.lock
+*.venv
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Build outputs (keep graphify-out on purpose)
+*.exe
+*.dll
+*.dylib
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep the shared project memory (graphify knowledge graph)
+# We intentionally do NOT ignore graphify-out so teammates get the same memory on clone/pull.
+# You may add more specific ignores inside graphify-out if some large artifacts grow too big,
+# but graph.json, GRAPH_REPORT.md, and graph.html should stay committed.
+# Example if you ever want to ignore only the HTML viz:
+# graphify-out/graph.html
+
+# Add project-specific ignores below
+# e.g. large data dumps, local credentials, etc.

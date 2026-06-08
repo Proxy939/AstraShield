@@ -1,0 +1,16 @@
+﻿{
+  "meta": {
+    "generated_utc": "2026-06-12T00:00:00Z",
+    "sim_start_utc": "2026-06-12T00:00:00Z",
+    "sim_end_utc": "2026-06-19T00:00:00Z",
+    "step_seconds": 60,
+    "propagation_days": 7,
+    "config": { "PC_HIGH_RISK": 1e-4, "SCREEN_DISTANCE_KM": 5.0 }
+  },
+  "catalog": [
+    { "norad_id": 25544, "name": "ISS (ZARYA)", "tle_line1": "1 25544U 98067A   26163.00000000  .00000000  00000-0  00000-0 0  9999", "tle_line2": "2 25544  51.6400  10.0000 0001000  00.0000  00.0000 15.50000000 00000", "object_type": "PAYLOAD" }
+  ],
+  "events": [],
+  "recommendations": [],
+  "sdr_passes": []
+}
