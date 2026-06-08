@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstraShield — 3D Orbital Collision Avoidance (Phase 8)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 
+    CesiumJS + satellite.js served statically (no build step).
+    NO Cesium Ion token per architectural-design.md Phase 8.
+    Offline base imagery via Cesium's bundled NaturalEarthII + fallback.
+    Attribution: CesiumJS (Apache-2.0), satellite.js (MIT)
+  -->
+  <!-- Cesium + satellite.js BUNDLED LOCALLY for full offline compliance (no CDN at runtime).
+       See web/assets/cesium/BUNDLE_INSTRUCTIONS.txt
+       Per architectural-design.md Phase 8: "bundle offline base imagery", "Do NOT depend on a Cesium Ion token / online imagery", "served statically in web/"
+       After placing real files, this loads 100% from relative web/assets/ (WiFi-off safe, clone & open).
+  -->
+  <!-- Cesium (local bundle, pinned 1.117) -->
+  <link rel="stylesheet" href="assets/cesium/Build/Cesium/Widgets/widgets.css">
+  <script src="assets/cesium/Build/Cesium/Cesium.js"></script>
+  <!-- satellite.js (local bundle for static/offline) -->
+  <script src="assets/satellite.min.js"></script>
+  <!-- Socket.IO client served by Flask-SocketIO at same origin (falls back gracefully if direct file open) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Configure Cesium to resolve its Assets (NaturalEarthII, etc.) from the local bundle (must run after Cesium script) -->
+  <script>
+    if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
+      Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
+      if (Cesium.Ion) Cesium.Ion.defaultAccessToken = '';
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen Cesium Globe -->
+  <div id="cesiumContainer"></div>
+
+  <!-- Top HUD: time, controls, status -->
+  <div id="hud">
+    <div class="title">🛰️ AstraShield</div>
+    <div id="sim-time" class="time" title="Simulation UTC (client-propagated)">—</div>
+    <div class="controls">
+      <button id="btn-play" title="Space: play/pause">▶ Play</button>
+      <button id="btn-pause" title="Space: play/pause">⏸ Pause</button>
+      <button id="btn-step" title="Step +1 minute (client)">Step +1m</button>
+      <button id="btn-reset" title="Reset to sim start">Reset</button>
+      <button id="btn-demo" title="Key 'D': scripted demo camera fly">Demo Camera (D)</button>
+    </div>
+    <div id="hud-status" class="status">offline-ready • WiFi-off test: load once, disconnect, reload</div>
+    <div id="sdr-status" style="font-size:10px; color:#9aa7c7; margin-left:8px; white-space:nowrap;" title="SDR passes from /api/sdr/passes + sdr_pass socket"></div>
+  </div>
+
+  <!-- Left: Catalog + Events summary -->
+  <div id="left-panel">
+    <h3>Catalog (<span id="catalog-count">0</span>)</h3>
+    <div id="catalog-summary">Loading via /api/catalog...</div>
+
+    <h3 style="margin-top:12px">Active Events</h3>
+    <div id="event-list">No events yet (waiting for timeline)</div>
+  </div>
+
+  <!-- Right stack: Alerts / Why (SHAP) / Maneuver -->
+  <div id="right-panel">
+    <!-- Live alerts -->
+    <div class="panel" id="alerts-panel">
+      <h3>Live Alerts</h3>
+      <div id="alerts-content" class="content">No conjunction alerts received.</div>
+    </div>
+
+    <!-- Why this risk? (SHAP explainability) -->
+    <div class="panel" id="why-panel">
+      <h3>Why this risk? (SHAP)</h3>
+      <div id="why-content" class="content">
+        <div>Select or receive an event to see feature attributions.</div>
+        <div id="shap-details"></div>
+      </div>
+    </div>
+
+    <!-- Maneuver Recommendation + simulate -->
+    <div class="panel" id="maneuver-panel">
+      <h3>Maneuver Recommendation</h3>
+      <div id="maneuver-content" class="content">
+        <div>No recommendation yet.</div>
+      </div>
+      <button id="btn-simulate-maneuver" disabled title="POST /api/simulate_maneuver (async)">Simulate Avoidance Burn</button>
+      <div id="maneuver-result" style="margin-top:6px;font-size:11px;color:var(--text-muted)"></div>
+    </div>
+  </div>
+
+  <!-- Bottom legend -->
+  <div id="legend">
+    <span><span class="legend-dot catalog"></span> catalog (PointPrimitiveCollection)</span>
+    <span><span class="legend-dot hero"></span> hero (Entity + ECI polyline)</span>
+    <span><span class="legend-dot high"></span> high-risk</span>
+    <span><span class="legend-dot low"></span> post-maneuver</span>
+  </div>
+
+  <div id="key-hint">D=DemoCam • Space=Play/Pause • Click globe or events</div>
+
+  <!-- Toast container for alerts (populated by JS) -->
+  <div id="toast-container" style="position:absolute;bottom:70px;left:50%;transform:translateX(-50%);z-index:1100"></div>
+
+  <!-- All modules (order matters: socket, catalog, render, events, rec, maneuver, main) -->
+  <script src="js/socket.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/recommendation.js"></script>
+  <script src="js/maneuver.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

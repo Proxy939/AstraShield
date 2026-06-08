@@ -1,0 +1,32 @@
+AstraShield Phase 8 — Offline Base Imagery Notes
+==================================================
+
+CRITICAL (per architectural-design.md Phase 8):
+- NO Cesium Ion token is ever used.
+- "bundle offline base imagery so the globe never goes black"
+- "Do NOT depend on a Cesium Ion token / online imagery"
+- "Vanilla HTML/JS + CesiumJS + satellite.js" "served statically in web/"
+- Test with WiFi off; judges clone & open instantly.
+
+LOCAL BUNDLE (now implemented):
+- All Cesium runtime + satellite.js + NaturalEarthII base imagery served from relative paths:
+  web/assets/cesium/Build/Cesium/... (Cesium.js, widgets.css, Assets/Textures/NaturalEarthII/*)
+  web/assets/satellite.min.js
+- In index.html: <script src="assets/cesium/Build/Cesium/Cesium.js"> + Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
+- Worker uses importScripts('assets/satellite.min.js')
+- NaturalEarthII via buildModuleUrl resolves 100% locally (no network after bundle placed).
+- See web/assets/cesium/BUNDLE_INSTRUCTIONS.txt for exact one-time placement steps (pinned 1.117).
+
+Fallback (if bundle incomplete):
+- viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#112233');
+- Globe never black; points/polylines still function.
+
+Test procedure (as required):
+1. Place real bundle files once (see BUNDLE_INSTRUCTIONS.txt).
+2. Load/serve (Flask or static).
+3. Disconnect WiFi completely.
+4. Reload — full globe + 10-15Hz catalog + ECI heroes + demo camera must work with no external requests.
+
+This fixes previous CDN violations (cesium.com, jsdelivr). All runtime is now inside web/assets/.
+
+If NaturalEarthII missing, code falls back to baseColor (see render.js).

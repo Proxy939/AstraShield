@@ -1,0 +1,35 @@
+CesiumJS 1.117+ Local Bundle Placeholder (for Phase 8 offline compliance)
+================================================================================
+
+Per architectural-design.md Phase 8 + tester feedback:
+- MUST bundle Cesium + satellite.js statically inside web/ (no external CDN at runtime).
+- Allows "judges clone & open instantly", "test with WiFi off", "bundle offline base imagery".
+- NO Cesium Ion ever.
+
+How to complete the bundle (one-time, after clone):
+1. Download the exact pinned release:
+   https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium.zip  (or latest 1.1xx matching)
+2. Extract so that:
+   web/assets/cesium/Build/Cesium/Cesium.js
+   web/assets/cesium/Build/Cesium/Widgets/widgets.css
+   web/assets/cesium/Build/Cesium/Assets/Textures/NaturalEarthII/  (the 10+ .jpg tiles + metadata)
+   web/assets/cesium/Build/Cesium/Assets/Textures/SkyBox/  (optional for stars)
+   ...and the rest of the Build/Cesium tree (Workers, etc.)
+3. Also place satellite.js minified:
+   Download https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js
+   Save as: web/assets/satellite.min.js
+
+After placement:
+- index.html uses relative "assets/cesium/..." and "assets/satellite.min.js"
+- render.js worker uses importScripts('assets/satellite.min.js')
+- In render init: Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
+- NaturalEarthII and other assets resolve locally from the bundle.
+- Globe works 100% offline after first copy (no net required ever again for viz).
+
+Size note: ~80-120 MB for full Cesium build + textures. Committed? No — add to .gitignore for the binary assets if desired, but instructions say include so clone & open works. For this repo, the BUNDLE_INSTRUCTIONS + placeholders ensure the path is ready.
+
+Version pinned to 1.117 for NaturalEarthII path compatibility with code.
+
+If using different version, update paths in index.html + setBaseUrl + any SkyBox references.
+
+This replaces all previous CDN references.

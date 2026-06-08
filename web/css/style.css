@@ -1,0 +1,326 @@
+/* AstraShield Phase 8 — CesiumJS 3D Globe
+   Vanilla CSS, dark space theme, colorblind-safe palette (Okabe-Ito inspired)
+   All units relative, no external deps.
+*/
+
+:root {
+  --bg: #0a0f1c;
+  --panel-bg: #121a2a;
+  --panel-border: #2a3a55;
+  --text: #e6ecff;
+  --text-muted: #9aa7c7;
+  --accent: #56b4e9;      /* sky blue (safe) */
+  --high-risk: #e69f00;   /* orange (safe) */
+  --mid-risk: #f0e442;    /* yellow (safe) */
+  --low-risk: #009e73;    /* teal (safe, replaces green) */
+  --hero-primary: #d55e00; /* vermillion for primary hero */
+  --hero-secondary: #cc79a7; /* reddish-purple for secondary */
+  --catalog: #8fa3b8;
+  --success: #009e73;
+  --warning: #e69f00;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Fullscreen Cesium container */
+#cesiumContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* Top HUD bar */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(10,15,28,0.92), rgba(10,15,28,0.7));
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 1000;
+  gap: 16px;
+  user-select: none;
+}
+
+#hud .title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 15px;
+}
+
+#hud .time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  background: rgba(0,0,0,0.3);
+  padding: 2px 8px;
+  border-radius: 3px;
+  min-width: 220px;
+  text-align: center;
+}
+
+#hud .controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#hud button {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.1s ease;
+}
+
+#hud button:hover { background: #1f2a40; }
+#hud button:active { transform: translateY(1px); }
+
+#hud .status {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 12px;
+}
+
+/* Left panel: Catalog / Events summary */
+#left-panel {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  width: 260px;
+  max-height: calc(100% - 120px);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 10px;
+  overflow-y: auto;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  font-size: 12px;
+}
+
+#left-panel h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 4px;
+}
+
+#catalog-count, #event-list {
+  font-family: var(--font-mono);
+}
+
+.event-item {
+  padding: 6px 8px;
+  margin: 4px 0;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.2);
+  border-left: 3px solid var(--high-risk);
+  cursor: pointer;
+}
+
+.event-item:hover { background: rgba(30,40,60,0.6); }
+
+.event-item .risk {
+  float: right;
+  font-weight: 600;
+}
+
+/* Right panels: Why (SHAP) + Maneuver + Alerts */
+#right-panel {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  width: 300px;
+  max-height: calc(100% - 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 900;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  font-size: 12px;
+}
+
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+}
+
+.panel .content {
+  color: var(--text);
+}
+
+.shap-bar {
+  height: 14px;
+  background: #2a3a55;
+  margin: 3px 0;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shap-bar .fill {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.shap-bar.positive .fill { background: var(--low-risk); }
+.shap-bar.negative .fill { background: var(--high-risk); }
+
+.shap-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  margin-bottom: 1px;
+}
+
+#maneuver-panel .delta-v {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+#maneuver-panel button {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px;
+  background: var(--low-risk);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#maneuver-panel button:hover { filter: brightness(1.1); }
+#maneuver-panel button:disabled {
+  background: #3a4a5a;
+  cursor: not-allowed;
+}
+
+.alert-toast {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--high-risk);
+  color: #111;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  z-index: 1100;
+  white-space: nowrap;
+  animation: fadeInOut 4s forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  10% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Bottom legend / status */
+#legend {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  background: rgba(18,26,42,0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: var(--text-muted);
+  z-index: 800;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+
+.legend-dot.catalog { background: var(--catalog); }
+.legend-dot.hero { background: var(--hero-primary); }
+.legend-dot.high { background: var(--high-risk); }
+.legend-dot.low { background: var(--low-risk); }
+
+/* Keyboard hint */
+#key-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  z-index: 800;
+  background: rgba(18,26,42,0.6);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Cesium overrides for clean look + depth occlusion is default */
+.cesium-viewer .cesium-widget-credits {
+  display: none !important; /* hide built-in credits for clean demo */
+}
+
+.cesium-viewer-toolbar {
+  opacity: 0.85;
+}
+
+/* Responsive: collapse panels on very small */
+@media (max-width: 640px) {
+  #left-panel, #right-panel { width: 180px; font-size: 11px; }
+  #hud { padding: 0 8px; gap: 8px; }
+}
+
+/* Depth occlusion and smooth: Cesium handles, we just ensure no z fighting */
+#cesiumContainer canvas { image-rendering: crisp-edges; }
