@@ -1,31 +1,36 @@
-# AstraShield
+﻿# AstraShield
 
 **End-to-end orbital collision-avoidance system + real SDR ground station.**
 
 AstraShield ingests real catalog data (CelesTrak GP / SATCAT / SOCRATES), propagates objects with SGP4, detects conjunctions, ranks collision risk with ML, recommends avoidance maneuvers via an agentic planner, visualizes everything on a 3D CesiumJS globe, and receives live satellite signals from a custom-built SDR ground station.
 
+
 ## Project Memory (Graphify)
 
-This project uses **graphify** to maintain a living knowledge graph of the architecture, decisions, code, and concepts.
+This project maintains a living **knowledge graph** of the architecture, design decisions, phases, contracts, and concepts using graphify.
 
-- The shared memory lives in `graphify-out/`
-- Key artifacts committed to the repo so teammates get the same context on clone:
-  - `graphify-out/graph.json` — the persistent graph (nodes + edges + hyperedges)
-  - `graphify-out/GRAPH_REPORT.md` — audit report with god nodes, surprising connections, suggested questions
-  - `graphify-out/graph.html` — interactive browser visualization
-- When significant docs, papers, diagrams, or code are added, re-run graphify (or use the post-commit hook) so the memory stays up to date for the whole team.
+**Teammates: start here for shared context**
 
-To (re)build the graph:
+- `graphify-out/graph.html` — interactive graph visualization (open in any browser)
+- `graphify-out/GRAPH_REPORT.md` — god nodes, communities, surprising connections, suggested questions
+- `graphify-out/extracted_fragment.json` — raw rich extraction (35 nodes / 80 edges / 6 communities)
+- `graphify-out/graph.json` — the persistent graph data
+
+The graph was initially built from the architectural design document + this README by a parallel extraction subagent.
+
+To refresh after you add significant code, docs, diagrams, or notes:
 
 ```powershell
-# After installing graphifyy (uv tool install graphifyy or pip install graphifyy)
-# Then from repo root:
-/graphify .               # full pipeline (recommended)
-# or manually via the python in graphify-out/.graphify_python
+# one-time setup (if not already done)
+# uv tool install graphifyy   or   pip install graphifyy
+
+# then
+/graphify .
+# or using the pinned interpreter
+& (Get-Content graphify-out/.graphify_python) -m graphify .
 ```
 
-See the [architectural design doc](docs/architectural-design.md) for the phased breakdown and `timeline.json` data contract.
-
+The `graphify-out/` directory is intentionally committed (see .gitignore comments) so the whole team shares the same evolving memory.
 ## Current Status
 
 - Fresh repo with initial architecture contract.
@@ -34,9 +39,9 @@ See the [architectural design doc](docs/architectural-design.md) for the phased 
 
 ## Repository Structure
 
-- `docs/` — design docs and specs
-- `graphify-out/` — **shared project memory / knowledge graph** (commit this)
-- `Readme` — legacy (see README.md)
+- `docs/` â€” design docs and specs
+- `graphify-out/` â€” **shared project memory / knowledge graph** (commit this)
+- `Readme` â€” legacy (see README.md)
 
 ## Getting Started for Teammates
 
@@ -48,4 +53,4 @@ See the [architectural design doc](docs/architectural-design.md) for the phased 
 
 ## License
 
-College project — internal for now.
+College project â€” internal for now.
