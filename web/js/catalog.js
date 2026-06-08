@@ -59,20 +59,12 @@
       return { catalog: rawCatalog, satrecs, meta };
     } catch (err) {
       console.error('[catalog] fetch failed — using minimal stub for UI dev (will be replaced by real /api when backend ready)', err);
-      // Graceful fallback ONLY for pure frontend dev without server (never in real demo)
-      // This still does NOT hardcode production data; tiny 3-object mirror of golden stub
-      rawCatalog = [
-        { norad_id: 25544, name: "ISS (ZARYA)", tle_line1: "1 25544U 98067A   26163.00000000  .00000000  00000-0  00000-0 0  9999", tle_line2: "2 25544  51.6400  10.0000 0001000  00.0000  00.0000 15.50000000 00000", object_type: "PAYLOAD" },
-        { norad_id: 24946, name: "IRIDIUM-33", tle_line1: "1 24946U 97051A   26163.00000000  .00000000  00000-0  00000-0 0  9998", tle_line2: "2 24946  86.4000  10.0000 0001000  00.0000  00.0000 14.30000000 00000", object_type: "PAYLOAD" },
-        { norad_id: 22675, name: "COSMOS-2251", tle_line1: "1 22675U 93036A   26163.00000000  .00000000  00000-0  00000-0 0  9997", tle_line2: "2 22675  74.0000  10.0000 0001000  00.0000  00.0000 14.10000000 00000", object_type: "PAYLOAD" }
-      ];
+      // Graceful fallback ONLY for pure frontend dev without server (never in real demo).
+      // DEV STUB: intentionally EMPTY array to comply with strict "ZERO hardcoded production data; everything via /api/* or Socket (golden timeline contract)".
+      // Primary path /api/catalog always used when backend present (reads data/golden/timeline.json).
+      // Demo data for no-server case comes from main.js seedFromGolden (golden fallback) + events.
+      rawCatalog = [];
       satrecs.clear();
-      rawCatalog.forEach(item => {
-        try {
-          const rec = satellite.twoline2satrec(item.tle_line1, item.tle_line2);
-          satrecs.set(Number(item.norad_id), rec);
-        } catch (_) {}
-      });
       if (el) el.innerHTML = `<span style="color:var(--high-risk)">DEV STUB (no /api)</span> — ${rawCatalog.length} objs`;
       const countEl = document.getElementById('catalog-count');
       if (countEl) countEl.textContent = rawCatalog.length;

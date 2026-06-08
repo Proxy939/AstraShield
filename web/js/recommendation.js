@@ -83,6 +83,23 @@
       const why = document.getElementById('shap-details');
       if (why) renderSHAP(rec.shap, why);
     }
+
+    // Final Verification Phase fix: when a simulated recommendation arrives via socket
+    // (backend api.py emits with _sim_source after async simulate_maneuver), trigger the
+    // visual dodge (low highlight + ghost orbit) on the maneuver object.
+    // This completes the integration matrix for POST /api/simulate_maneuver (202) + socket push.
+    if (rec && rec._sim_source === 'POST /api/simulate_maneuver' && Astra.render) {
+      const objId = Number(rec.maneuver_object_id);
+      if (Astra.render.highlightRisk) {
+        Astra.render.highlightRisk(objId, 'low');
+      }
+      if (Astra.render.createGhostOrbit) {
+        const dodge = { predicted_miss_km: rec.predicted_miss_km || 10 };
+        try {
+          Astra.render.createGhostOrbit(objId, dodge);
+        } catch (e) { /* render handles */ }
+      }
+    }
   }
 
   function showWhyForEvent(evt) {

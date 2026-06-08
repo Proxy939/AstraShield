@@ -45,31 +45,14 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const result = await res.json();
 
-      // Expected result shape (from Phase 6/7 contract): { success, predicted_miss_km, predicted_pc, new_recommendation?, message? }
-      const success = !!result.success || (result.predicted_pc != null && result.predicted_pc < 1e-4);
+      // Backend contract (server/api.py): always returns 202 Accepted for async.
+      // Result with predicted_* is pushed later via Socket.IO 'recommendation' (with _sim_source).
+      // Do not expect predicted in this POST body for live backend.
+      setManeuverResult(result.message || 'Simulation started asynchronously; result will arrive via socket "recommendation"', true);
 
-      setManeuverResult(
-        success
-          ? `DODGE SUCCESS — new miss ${(result.predicted_miss_km || 0).toFixed(1)} km, Pc ${(result.predicted_pc || 0).toExponential(1)}`
-          : `Simulated: ${result.message || 'no change'}`,
-        success
-      );
-
-      if (success && Astra.render) {
-        // Visual dodge: shift color on the maneuver object
-        const objId = Number(rec.maneuver_object_id);
-        if (Astra.render.highlightRisk) {
-          Astra.render.highlightRisk(objId, 'low');
-        }
-
-        // Draw a ghost future orbit (lighter teal polyline representing post-burn trajectory)
-        createGhostOrbit(objId, result);
-
-        // If server returned an updated rec, show it
-        if (result.new_recommendation && Astra.recommendation) {
-          Astra.recommendation.showRecommendation(result.new_recommendation);
-        }
-      }
+      // Visual dodge (ghost + low highlight) is now triggered from the incoming socket 'recommendation'
+      // when it carries _sim_source (see recommendation.js integration below + render.createGhostOrbit).
+      // This matches the async design: POST 202 + socket push.
 
       // Optional: emit to socket simulation for other clients (demo only)
       if (Astra.socket && Astra.socket.emit) {
