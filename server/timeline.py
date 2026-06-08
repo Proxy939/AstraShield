@@ -1,0 +1,72 @@
+"""server/timeline.py
+Golden timeline.json loader for Phase 7 (Flask + Socket.IO backend).
+
+CRITICAL CONTRACT (from architectural-design.md):
+- Phase 7 ONLY READS from timeline.json — never writes.
+- Client (Phase 8) propagates positions; server pushes *events only*.
+- This module is the single reader used by api.py and realtime.py.
+
+All paths are relative ("data/golden/timeline.json") so the package works
+when run as `python -m server` from repo root.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+TIMELINE_PATH = Path("data/golden/timeline.json")
+
+
+def load_timeline() -> dict[str, Any]:
+    """Load the full golden timeline. Returns a safe empty structure on missing file
+    (so server can start even before Phase 6 has run).
+    """
+    if not TIMELINE_PATH.exists():
+        return {
+            "meta": {},
+            "catalog": [],
+            "events": [],
+            "recommendations": [],
+            "sdr_passes": [],
+        }
+    with TIMELINE_PATH.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def get_meta() -> dict[str, Any]:
+    return load_timeline().get("meta", {})
+
+
+def get_catalog() -> list[dict[str, Any]]:
+    return load_timeline().get("catalog", [])
+
+
+def get_events() -> list[dict[str, Any]]:
+    return load_timeline().get("events", [])
+
+
+def get_event(event_id: str) -> dict[str, Any] | None:
+    for ev in get_events():
+        if str(ev.get("event_id")) == str(event_id):
+            return ev
+    return None
+
+
+def get_recommendations() -> list[dict[str, Any]]:
+    return load_timeline().get("recommendations", [])
+
+
+def get_sdr_passes() -> list[dict[str, Any]]:
+    return load_timeline().get("sdr_passes", [])
+
+
+def get_timeline_summary() -> dict[str, Any]:
+    """Lightweight snapshot for Socket.IO state_summary and /api/health."""
+    tl = load_timeline()
+    return {
+        "meta": tl.get("meta", {}),
+        "num_catalog": len(tl.get("catalog", [])),
+        "num_events": len(tl.get("events", [])),
+        "num_recommendations": len(tl.get("recommendations", [])),
+        "num_sdr_passes": len(tl.get("sdr_passes", [])),
+    }

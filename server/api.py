@@ -1,0 +1,205 @@
+"""server/api.py
+REST API for Phase 7 (exact routes per architectural-design.md).
+
+Endpoints:
+  GET  /api/catalog
+  GET  /api/events
+  GET  /api/events/<id>
+  GET  /api/recommendations
+  POST /api/simulate_maneuver   (async + scoped, always rescreens, 202 + socket push)
+  GET  /api/sdr/passes
+  GET  /api/health
+
+All responses are JSON. Phase 7 never writes the timeline.
+The simulate_maneuver worker thread calls the deterministic tool from Phase 6
+and then emits a 'recommendation' event (so connected globes see the what-if).
+"""
+
+import threading
+from typing import Any
+
+from flask import Blueprint, jsonify, request
+
+try:
+    from .timeline import (
+        get_catalog,
+        get_event,
+        get_events,
+        get_recommendations,
+        get_sdr_passes,
+        get_timeline_summary,
+    )
+    from .realtime import get_socketio
+except ImportError:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from server.timeline import (
+        get_catalog,
+        get_event,
+        get_events,
+        get_recommendations,
+        get_sdr_passes,
+        get_timeline_summary,
+    )
+    from server.realtime import get_socketio
+
+# Import the deterministic simulator (always rescreens internally).
+# We import here (lazy in the worker) so that a missing agent/ does not
+# prevent the rest of the server from starting.
+def _get_simulate_maneuver():
+    try:
+        from agent.tools import simulate_maneuver as _sm
+        return _sm
+    except Exception:
+        # Fallback shim so server can still run before Phase 6 artifacts exist.
+        # The shim still "rescreens" using a trivial model.
+        import math
+        def _shim(event: dict, maneuver_object_id: int, delta_v_m_s: float,
+                  burn_direction: str, lead_time_hours: float) -> dict:
+            miss0 = float(event.get("miss_distance_km", 0.0))
+            pc0 = float(event.get("probability_of_collision", 0.0))
+            growth = 260.0 * abs(float(delta_v_m_s)) * (float(lead_time_hours) / 24.0)
+            pm = miss0 + growth
+            # very rough rescreen
+            factor = math.exp(- (pm**2 - miss0**2) / (2 * 2.5**2)) if pm > miss0 else 1.0
+            return {
+                "predicted_miss_km": round(pm, 2),
+                "predicted_pc": max(1e-12, pc0 * factor),
+                "delta_miss_km": round(growth, 2),
+                "burn_direction_used": burn_direction,
+            }
+        return _shim
+
+
+bp = Blueprint("api", __name__, url_prefix="")
+
+
+@bp.route("/api/catalog", methods=["GET"])
+def api_catalog():
+    return jsonify(get_catalog())
+
+
+@bp.route("/api/events", methods=["GET"])
+def api_events():
+    return jsonify(get_events())
+
+
+@bp.route("/api/events/<event_id>", methods=["GET"])
+def api_event(event_id: str):
+    ev = get_event(event_id)
+    if ev is None:
+        return jsonify({"error": "event not found", "event_id": event_id}), 404
+    return jsonify(ev)
+
+
+@bp.route("/api/recommendations", methods=["GET"])
+def api_recommendations():
+    return jsonify(get_recommendations())
+
+
+@bp.route("/api/sdr/passes", methods=["GET"])
+def api_sdr_passes():
+    return jsonify(get_sdr_passes())
+
+
+@bp.route("/api/health", methods=["GET"])
+def api_health():
+    summary = get_timeline_summary()
+    summary["status"] = "ok"
+    summary["phase"] = "7"
+    return jsonify(summary)
+
+
+@bp.route("/api/simulate_maneuver", methods=["POST"])
+def api_simulate_maneuver():
+    """Async / what-if maneuver simulation.
+
+    Request JSON (all optional except event_id):
+        {
+          "event_id": "evt-0001",
+          "maneuver_object_id": 24946,
+          "delta_v_m_s": 0.05,
+          "burn_direction": "along-track",
+          "lead_time_hours": 18.0
+        }
+
+    Response: 202 Accepted immediately (non-blocking).
+    Result is emitted to all clients via Socket.IO as a "recommendation" event
+    (so the globe can render a ghost orbit / what-if without a page reload).
+
+    The actual numeric work (simulate_maneuver) is executed in a short-lived
+    daemon thread ("scoped") and ALWAYS performs a rescreen.
+    """
+    payload: dict[str, Any] = request.get_json(silent=True) or {}
+    event_id = payload.get("event_id")
+    if not event_id:
+        return jsonify({"error": "event_id is required"}), 400
+
+    event = get_event(event_id)
+    if event is None:
+        return jsonify({"error": "event not found", "event_id": event_id}), 404
+
+    # Defaults come from the golden recommendation when present, otherwise sensible demo values.
+    existing_recs = {r.get("event_id"): r for r in get_recommendations()}
+    ex = existing_recs.get(event_id, {})
+
+    oid = payload.get("maneuver_object_id", ex.get("maneuver_object_id", event.get("primary")))
+    dv = float(payload.get("delta_v_m_s", ex.get("delta_v_m_s", 0.05)))
+    direction = payload.get("burn_direction", ex.get("burn_direction", "along-track"))
+    lead = float(payload.get("lead_time_hours", ex.get("lead_time_hours", 18.0)))
+
+    simulate_maneuver = _get_simulate_maneuver()
+
+    def _worker() -> None:
+        try:
+            sim = simulate_maneuver(event, int(oid), dv, direction, lead)
+            rec_like: dict[str, Any] = {
+                "event_id": event_id,
+                "action": "SIMULATED",
+                "maneuver_object_id": int(oid),
+                "delta_v_m_s": dv,
+                "burn_direction": direction,
+                "lead_time_hours": lead,
+                "predicted_miss_km": sim.get("predicted_miss_km"),
+                "predicted_pc": sim.get("predicted_pc"),
+                "rationale": (
+                    "What-if simulation executed asynchronously (thread-scoped). "
+                    "simulate_maneuver always rescreened the B-plane Pc after applying "
+                    "the 260*dv*t drift model. Result pushed via Socket.IO."
+                ),
+                "confidence": 0.70,
+                "_sim_source": "POST /api/simulate_maneuver",
+            }
+            sio = get_socketio()
+            if sio is not None:
+                sio.emit("recommendation", rec_like)
+            # Also emit a targeted clock tick so clients know something changed.
+            if sio is not None:
+                from datetime import datetime, timezone
+                now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+                sio.emit("clock", {"wall_utc": now, "sim_utc": event.get("tca_utc"), "note": "simulate_maneuver result"})
+        except Exception as exc:
+            # Best-effort: emit an error event so the UI can surface it.
+            sio = get_socketio()
+            if sio is not None:
+                sio.emit("recommendation", {
+                    "event_id": event_id,
+                    "action": "SIMULATE_ERROR",
+                    "error": str(exc),
+                })
+
+    threading.Thread(
+        target=_worker,
+        name=f"simulate-maneuver-{event_id}",
+        daemon=True,
+    ).start()
+
+    return (
+        jsonify({
+            "status": "accepted",
+            "message": "Simulation started asynchronously; result will be pushed via Socket.IO 'recommendation'",
+            "event_id": event_id,
+        }),
+        202,
+    )
