@@ -64,7 +64,8 @@
       if (rec && Astra.render) {
         const objId = Number(rec.maneuver_object_id);
         if (Astra.render.highlightRisk) Astra.render.highlightRisk(objId, 'low');
-        createGhostOrbit(objId, { predicted_miss_km: (rec.predicted_miss_km || 12) + 8, predicted_pc: 1e-7 });  // 1e-7 demo fallback (matches golden rec example order); real predicted from /api/simulate_maneuver via socket
+        const dodgeKm = Number(rec.predicted_miss_km) || 20;   // ← FIXED (BUG-30 residue cleanup): number (not {predicted_miss_km: obj} literal); matches rec.js + render.createGhostOrbit(norad, number) sig; fallback path now parity
+        createGhostOrbit(objId, dodgeKm);
       }
       setManeuverResult('Visual dodge applied (local, server pending)', true);
     } finally {
@@ -76,8 +77,9 @@
     // Delegate to render module for correct implementation:
     // uses sampleECIOrbit + CallbackProperty + computeIcrfToFixedMatrix + live updateInertial (identical to hero polylines).
     // This ensures the dodge ghost stays inertial (no smear), updates at throttle rate, depth occlusion etc.
+    // Accepts either number (dodgeKm) or legacy object {predicted_miss_km: n} for robustness (no NaN in render).
     if (Astra.render && Astra.render.createGhostOrbit) {
-      const dodge = (resultData && resultData.predicted_miss_km) || 10;
+      const dodge = (typeof resultData === 'number') ? resultData : ((resultData && resultData.predicted_miss_km) || 10);
       try {
         ghostEntity = Astra.render.createGhostOrbit(Number(norad), dodge);
       } catch (e) { /* fallback below */ }
