@@ -530,7 +530,7 @@
       // Dark theme, minimal controls, auto-rotate, 3-4 fake satellite entities with paths
       console.log('%c[Hero] Initializing Cesium 1.117 viewer for landing hero...', 'color:#00d4ff');
       try {
-        Cesium.Ion.defaultAccessToken = 'your_token_here';
+        Cesium.Ion.defaultAccessToken = '';
         const cesiumContainer = document.getElementById('cesiumContainer');
         if (cesiumContainer && typeof Cesium !== 'undefined') {
           const viewer = new Cesium.Viewer(cesiumContainer, {
