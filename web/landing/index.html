@@ -608,6 +608,72 @@
 
       console.log('%c[Hero] SECTION COMPLETE: fully working Cesium 1.117 hero globe (disabled UI, dark #0a0f1c, continuous spin, parametric fake orbits + polylines + moving entities + labels) + polished overlay + GitPusher', 'color:#00d4ff');
       console.log('%c[Navbar] SECTION COMPLETE: sticky glassmorphism navbar with logo (cyan dot), 5 links, Launch CTA to ../index.html, fully functional mobile collapse + GitPusher x4', 'color:#00d4ff');
+
+      // === STATS: count-up animations + single IntersectionObserver powering .fade-in-up on all major sections ===
+      const statsSection = document.getElementById('stats');
+      const statNumbers = statsSection ? statsSection.querySelectorAll('.stat-number') : [];
+      let statsAnimated = false;
+
+      function formatNumber(value, decimals, suffix) {
+        let formatted;
+        if (decimals > 0) {
+          formatted = value.toFixed(decimals);
+        } else {
+          formatted = Math.floor(value).toLocaleString();
+        }
+        return formatted + suffix;
+      }
+
+      function animateCount(el, target, decimals, suffix, duration = 1600) {
+        const start = 0;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+          const current = start + (target - start) * eased;
+          el.textContent = formatNumber(current, decimals, suffix);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = formatNumber(target, decimals, suffix);
+            el.dataset.animated = 'true';
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function startStatsCounters() {
+        if (statsAnimated || !statNumbers.length) return;
+        statsAnimated = true;
+        statNumbers.forEach(el => {
+          const target = parseFloat(el.dataset.target);
+          const dec = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+          el.textContent = (dec > 0 ? '0.' + '0'.repeat(dec) : '0');
+          animateCount(el, target, dec, suffix);
+        });
+      }
+
+      // Single IO for all .fade-in-up (used by stats, features, architecture, tech, demo, footer etc.)
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'stats' || entry.target.querySelector('.stat-number')) {
+              startStatsCounters();
+            }
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+      document.querySelectorAll('.fade-in-up').forEach(el => fadeObserver.observe(el));
+
+      // Edge: stats already in view (e.g. short hero)
+      if (statsSection && statsSection.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        startStatsCounters();
+      }
+
+      console.log('%c[Stats] SECTION COMPLETE: 4 animated counters (14,892 / 2,147 / 99.2% / 1.8s) rAF+easeOut, shared IO for .fade-in-up + stats trigger + GitPusher', 'color:#00d4ff');
       console.log('%c[AstraShield Landing] Skeleton loaded. FrontendVizAgent will now populate sections with incremental edits + GitPusher after each.', 'color:#64748b');
     });
   </script>
