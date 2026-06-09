@@ -466,6 +466,113 @@
       color: #e0f7ff;
     }
 
+    /* Live Demo Preview - dark glass mock app window with timeline, badges, pulse, CTA */
+    .demo-preview {
+      padding: 48px 0 72px;
+    }
+    .mock-app {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #0c1324;
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 12px;
+    }
+    .mock-header .title {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.6);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 212, 255, 0); }
+    }
+    .mock-body {
+      padding: 18px 16px 20px;
+    }
+    .mock-timeline-title {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+    .mock-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 78px 68px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+    .mock-row:last-child { margin-bottom: 0; }
+    .mock-time { font-family: 'JetBrains Mono', monospace; color: var(--text-muted); font-size: 11px; }
+    .mock-pair { font-weight: 500; }
+    .mock-poc { font-family: 'JetBrains Mono', monospace; color: #fff; text-align: right; }
+    .risk-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .risk-badge.high { background: rgba(255, 71, 87, 0.18); color: var(--danger); border: 1px solid rgba(255,71,87,0.4); }
+    .risk-badge.med { background: rgba(255, 193, 7, 0.15); color: #ffc107; border: 1px solid rgba(255,193,7,0.4); }
+    .mock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .mock-cesium-hint {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .btn-demo {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      color: #0a0f1c;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: default;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* Placeholder for remaining sections (replaced incrementally by FrontendVizAgent) */
     .placeholder-section {
       padding: 120px 0;
