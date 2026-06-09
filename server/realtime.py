@@ -21,6 +21,7 @@ from typing import Any
 
 from flask import Flask
 from flask_socketio import SocketIO, emit
+from flask_socketio import emit
 
 try:
     from .timeline import (
@@ -70,22 +71,22 @@ def create_socketio(app: Flask) -> SocketIO:
         """
         try:
             summary = get_timeline_summary()
-            sio.emit("state_summary", summary)
+            emit("state_summary", summary)
             # Also push the current golden data so a freshly connected client
             # has the full picture without extra REST round-trips.
             for ev in get_events():
-                sio.emit("conjunction_alert", ev)
+                emit("conjunction_alert", ev)
             for rec in get_recommendations():
-                sio.emit("recommendation", rec)
+                emit("recommendation", rec)
             for p in get_sdr_passes():
-                sio.emit("sdr_pass", p)
+                emit("sdr_pass", p)
             # Emit a clock tick with current wall + a representative sim time
             # (the authoritative sim clock lives in the client; this is just
             # a heartbeat + cue for the scripted demo).
             now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
             meta = load_timeline().get("meta", {})
             sim_ref = meta.get("sim_start_utc", DEMO_SIM_START_UTC)
-            sio.emit("clock", {"wall_utc": now, "sim_utc": sim_ref, "note": "connect snapshot"})
+            emit("clock", {"wall_utc": now, "sim_utc": sim_ref, "note": "connect snapshot"})
         except Exception as exc:
             # Never let a socket handler bring the server down. Log for dev (non-silent).
             print(f"[realtime] on_connect handler error (non-fatal): {exc}")
