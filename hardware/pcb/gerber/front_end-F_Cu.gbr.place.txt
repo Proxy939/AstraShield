@@ -1,0 +1,8 @@
+PLACEHOLDER Gerber layer (F_Cu).
+
+Replace with real exported Gerber from KiCad/EasyEDA (copper top).
+Real file starts with %FSLAX46Y46*%
+... G01X... etc aperture commands for the RF traces, LNA footprint, SAW, SMAs, ground pour etc.
+
+This marker keeps the pcb/gerber/ tree present for the Phase 9 scaffold.
+See gerber/README.txt .

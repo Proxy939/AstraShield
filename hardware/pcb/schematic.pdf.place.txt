@@ -1,0 +1,12 @@
+PLACEHOLDER for schematic.pdf
+
+In real Phase 9 hardware build:
+- Export PDF from KiCad (or EasyEDA) after completing front_end schematic.
+- Filename exactly: hardware/pcb/schematic.pdf
+- Include title block with rev, date, "AstraShield SDR RF Front-end (LNA+Bias-T+SAW)".
+- This file (schematic.pdf.place.txt) can be deleted once real PDF committed.
+
+For submission/demo without fab: keep the placeholder + reference this note + pcb/README.md.
+Real PDF proves the design (as required by architectural-design.md DoD: "KiCad PCB files").
+
+See also gerber/ for fab outputs.

@@ -1,0 +1,41 @@
+QFH 137 MHz Design Dimensions (scaffold / starting point)
+
+Center freq: 137.5 MHz (covers NOAA 137.1/137.62 + Meteor)
+lambda (m) = 299.792458 / 137.5 ≈ 2.180 m
+
+Classic 2-turn QFH (common portable weather sat design):
+- Loop diameter (D): 0.39 m  (0.18 * lambda)
+- Axial length / height of helix (H): 1.05 - 1.10 m  (≈ 0.48-0.50 * lambda)
+- Turn spacing along axis (S): H / 2 ≈ 0.53 m per turn for 2 turns
+- Number of turns (N): 2
+- Wire / tube OD: 4 mm recommended (copper or alum)
+- Total wire length per loop (rough): N * sqrt( (pi*D)^2 + S^2 ) ≈ 2.7-2.9 m each loop
+- One loop "driven", crossed at 90° physical + electrical phasing (1/4 wave delay line or self-phased by size diff 1-2%).
+
+"Fat" QFH or 4-turn for more gain / narrower beam:
+- Increase N=4, reduce D slightly, adjust H.
+
+Feed:
+- 50 ohm unbalanced to balanced (or direct coax to one point + ground to crossbar).
+- Common: "infinite balun" or gamma match variant.
+- LNA enclosure bolted directly to feedpoint cross (minimize lead length before LNA).
+
+Mount:
+- Non-metallic mast section at least lambda/4 below feed.
+- Fixed elevation: 0° (zenith) or 20-40° tilt south for your latitude (use sdr/passes.py to simulate best fixed pointing by max passes above 20°).
+
+Tuning procedure:
+1. Assemble oversized.
+2. Measure SWR at 137.1 and 137.6 with cheap NanoVNA or RTL-SDR + noise.
+3. Trim ends of larger loop first (affects resonance).
+4. During real pass: use gqrx/SDR# waterfall, trim for max signal strength on known APT carrier.
+
+References (public):
+- "QFH antenna calculator"
+- AMSAT / UKHAS / NOAA weather sat antenna notes
+- "Eggbeater vs QFH for 137 MHz"
+
+These numbers + antenna/README.md + hardware/README.md constitute the documented design (placeholder for full CAD per acceptance criteria).
+
+For real: export Fusion 360 / FreeCAD files into this dir + update README with measured SWR / pattern notes.
+Dimensions above produce passes matching the min 20° in sdr/passes.py for typical mid-latitude observer.

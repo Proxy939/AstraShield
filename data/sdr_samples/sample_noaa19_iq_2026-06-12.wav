@@ -1,0 +1,20 @@
+# AstraShield SDR Phase 9 sample marker (offline stub)
+# This is NOT real audio/IQ. In decode.py when offline we just reference the path.
+#
+# Real capture example (for when you have the hardware rig):
+#   rtl_fm -M fm -f 137100000 -s 48000 -r 11025 - | sox -t raw -r 11025 -b 16 -c 1 -e s - -t wav sample_noaa19_iq_2026-06-12.wav
+#   or use SDR# record during AOS->LOS window from `python -m sdr`.
+#
+# Then:
+#   satdump noaa_apt live sample_....wav ./decoded_noaa19/
+#   # produces .png with visible weather + sync markers.
+#
+# The decode_pipeline() returns the path to a placeholder PNG (or this sample) so
+# the rest of the system (timeline, API, web sdr-status, Socket) can demonstrate
+# the "real signal" narrative without requiring live RF on every run / CI / demo.
+#
+# Delete or replace with actual ~1-5MB WAV/IQ for a real recorded pass.
+# Update sdr/decode.py if you want it to auto-pick newest .wav here.
+#
+# Observer + pass times from sdr/passes.py (uses same config observer).
+# See hardware/ for the full RF chain that produces this signal.

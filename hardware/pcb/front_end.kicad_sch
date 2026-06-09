@@ -1,0 +1,20 @@
+(kicad_sch (version 20231120) (generator "astrashield-phase9-scaffold")
+  (paper "A4")
+  (title_block
+    (title "AstraShield RF Front-end (LNA + Bias + SAW 137MHz)")
+    (date "2026-06")
+    (rev "PLACEHOLDER-SCAFFOLD")
+    (company "AstraShield Track E")
+  )
+  (lib_symbols ... )  ; real schematic symbols here (SPF5189Z, SAW, SMA, caps, etc)
+  ; --- PLACEHOLDER ---
+  ; In real build: full KiCad  schematic with hierarchical sheets if needed,
+  ; LNA input from SMA, LNA (SPF5189Z + matching), SAW filter 137MHz,
+  ; bias tee or DC feed, output SMA, decoupling, ESD.
+  ; Export this as PDF to schematic.pdf
+  ; Do NOT commit binary .kicad_prl etc unless needed.
+)
+# This is a TEXT placeholder for the real front_end.kicad_sch (schematic source).
+# Replace contents with actual exported KiCad schematic S-expression when drawn.
+# See pcb/README.md + hardware/README.md for component choices + order.
+# Also create front_end.kicad_pcb for layout.

@@ -57,6 +57,22 @@ def get_recommendations() -> list[dict[str, Any]]:
 
 
 def get_sdr_passes() -> list[dict[str, Any]]:
+    """Return sdr_passes.
+
+    Prefers live computation from sdr.passes (Phase 9 SGP4) when importable.
+    This makes GET /api/sdr/passes + Socket sdr_pass events dynamic/fresh.
+    Falls back to golden timeline.json (preserves contract & independence).
+    """
+    # Try live sdr first (guarded — module may be absent or in stub-only CI before full Phase 9)
+    try:
+        from sdr.passes import get_predicted_passes
+
+        live = get_predicted_passes()
+        if live:
+            return live
+    except Exception:
+        pass
+    # Golden (static or previously injected by pipeline)
     return load_timeline().get("sdr_passes", [])
 
 
