@@ -59,9 +59,13 @@ void moveTo(float az, float el) {
 }
 
 void homePosition() {
-  // Choose sensible park for your physical mount (90/90 is often "level south-ish")
-  moveTo(90.0, 90.0);
-  Serial.println("OK HOME");
+  // Home servo positions without calling moveTo() which would send a response (BUG-35 fix)
+  // Protocol: "H" must reply exactly "OK HOME" (one line); moveTo() replies "OK az el"
+  attachServos();
+  azServo.write(90);
+  elServo.write(90);
+  delay(300);
+  Serial.println("OK HOME");  // ← ONLY one response: matches protocol + prevents readline poisoning
 }
 
 void stopMotion() {
