@@ -128,7 +128,7 @@ def api_simulate_maneuver():
     Request JSON (all optional except event_id):
         {
           "event_id": "evt-0001",
-          "maneuver_object_id": 24946,  # e.g. from config.IRIDIUM_33_NORAD or golden timeline event.primary
+          "maneuver_object_id": "IRIDIUM_33_NORAD",  # e.g. from config or golden timeline event.primary (int value)
           "delta_v_m_s": 0.05,
           "burn_direction": "along-track",
           "lead_time_hours": 18.0
