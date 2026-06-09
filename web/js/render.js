@@ -621,6 +621,18 @@
       } catch (e) {}
     });
 
+    // If catalog already loaded before render.init() (event dispatch in catalog.js precedes
+    // the .then() that calls init() + listener attach due to promise timing), push now.
+    // Critical: without this, worker satrecCache stays empty, all 'propagate' return [],
+    // positions never update from worker (only <5 fallback), sats stay at ZERO.
+    // Complements the BUG-24 importScripts absolute URL fix; ensures data reaches the (now-loadable) satellite in worker.
+    try {
+      const items = (Astra.catalog && Astra.catalog.raw) || [];
+      if (items.length > 0) {
+        loadCatalogToWorker(items);
+      }
+    } catch (e) {}
+
     // Expose for debug + cross-module (e.g. manual load or ghost integration)
     Astra.render = {
       viewer: () => viewer,

@@ -13,7 +13,7 @@ LOCAL BUNDLE (now implemented):
   web/assets/cesium/Build/Cesium/... (Cesium.js, widgets.css, Assets/Textures/NaturalEarthII/*)
   web/assets/satellite.min.js
 - In index.html: <script src="assets/cesium/Build/Cesium/Cesium.js"> + Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
-- Worker uses importScripts('assets/satellite.min.js')
+- Worker uses (absolute) importScripts for satellite.min.js (see render.js initWorker + BUG-24 fix; no more relative path inside blob)
 - NaturalEarthII via buildModuleUrl resolves 100% locally (no network after bundle placed).
 - See web/assets/cesium/BUNDLE_INSTRUCTIONS.txt for exact one-time placement steps (pinned 1.117).
 

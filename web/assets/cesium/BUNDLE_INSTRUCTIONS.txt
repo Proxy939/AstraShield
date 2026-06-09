@@ -33,7 +33,7 @@ The scripts automate exactly:
 
 After placement (via script or manual):
 - index.html uses relative "assets/cesium/..." and "assets/satellite.min.js"
-- render.js worker uses importScripts('assets/satellite.min.js')
+- render.js worker uses absolute URL (computed via new URL(..., location) in main thread) + importScripts for satellite.min.js (fixes BUG-24 blob: base URL issue)
 - In render init: Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
 - NaturalEarthII and other assets resolve locally from the bundle.
 - Globe works 100% offline after first copy (no net required ever again for viz).
