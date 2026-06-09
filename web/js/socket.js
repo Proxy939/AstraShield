@@ -66,8 +66,9 @@
         fire('sdr_pass', pass);
       });
 
+      // socket.js — state_summary comment parity (BUG-06 follow-up)
       socket.on('state_summary', (summary) => {
-        // { catalog_count, active_events, last_tca, etc. }
+        // { meta, num_catalog, num_events, num_recommendations, num_sdr_passes }  -- matches server/timeline.py:get_timeline_summary
         fire('state_summary', summary);
       });
 
