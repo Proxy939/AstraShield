@@ -68,23 +68,26 @@
       transform: translateY(0);
     }
 
-    /* Navbar placeholder styles */
+    /* Navbar - enhanced glassmorphism, cyan accents, mobile collapse ready */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 15, 28, 0.85);
-      backdrop-filter: blur(20px);
+      background: rgba(10, 15, 28, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
 
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: relative;
     }
 
     .logo {
@@ -118,9 +121,23 @@
       font-size: 14px;
       font-weight: 500;
       transition: color 0.2s ease;
+      position: relative;
     }
 
-    .nav-links a:hover { color: white; }
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      opacity: 0.7;
+    }
 
     .nav-cta {
       background: linear-gradient(90deg, var(--cyan), var(--purple));
@@ -135,7 +152,32 @@
 
     .nav-cta:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.35);
+    }
+
+    /* Mobile nav toggle (hidden on desktop) */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.06);
     }
 
     /* Hero */
