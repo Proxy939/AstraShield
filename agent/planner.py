@@ -26,15 +26,6 @@ except ImportError:
     from agent.maneuver import generate_recommendation, choose_maneuver_object_id
     from agent.trace import get_decision_trace
 
-try:
-    from config import PC_HIGH_RISK
-except ImportError:
-    import sys
-    from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from config import PC_HIGH_RISK
-
-
 def plan_maneuvers(
     timeline: dict[str, Any], use_live_llm: bool = False
 ) -> list[dict[str, Any]]:
