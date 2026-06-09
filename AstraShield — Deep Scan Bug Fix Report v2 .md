@@ -1961,3 +1961,20 @@ void homePosition() {
 22. **BUG-32** ✨ — Add `SIM_START_UTC` to conjunction/**main**.py import *(1 line)*
 23. **BUG-33** ✨ — Remove dead if/else in agent/[planner.py](http://planner.py) *(3 lines removed)*
 24. **BUG-18 → BUG-20, BUG-22** — Cleanup / performance
+
+
+After all the bugs have been fixed, here is the updated bug report:Download the two required offline asset libraries for the AstraShield web frontend and place them at the correct paths relative to the repository root.
+1. satellite.js v4.1.4
+- Download URL: https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js
+- Save to: web/assets/satellite.min.js (overwrite the existing placeholder)
+- Verify the downloaded file is larger than 10,000 bytes (the placeholder is only 897 bytes — if the result is smaller, the download failed)
+2. CesiumJS v1.117
+- Download URL: https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium.zip
+- Extract the zip so that the Cesium/ subfolder ends up at: web/assets/cesium/Build/Cesium/
+- After extraction, the following paths must exist:
+- web/assets/cesium/Build/Cesium/Cesium.js
+- web/assets/cesium/Build/Cesium/Widgets/widgets.css
+- web/assets/cesium/Build/Cesium/Assets/Textures/NaturalEarthII/ (imagery tiles)
+- web/assets/cesium/Build/Cesium/Workers/ (web workers)
+- Delete the zip after extraction
+Do not modify any other files. After completing both downloads, confirm the file sizes of satellite.min.js and Cesium.js.
