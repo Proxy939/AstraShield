@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from config import RISK_XGB_MODEL  # only for reference; not numeric
+
 
 # Feature order contract (must be stable for saved model + SHAP)
 FEAT_NAMES: list[str] = ["miss_distance_km", "rel_velocity_km_s", "object_size"]
