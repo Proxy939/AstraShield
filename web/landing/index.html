@@ -580,10 +580,59 @@
     </div>
   </section>
 
-  <!-- ARCHITECTURE DIAGRAM PLACEHOLDER -->
-  <div id="architecture" class="placeholder-section">
-    [Pure CSS/SVG horizontal flowchart will be inserted here]
-  </div>
+  <!-- ARCHITECTURE DIAGRAM: pure CSS + inline SVG horizontal flowchart, glass stages, cyan arrows -->
+  <section id="architecture" class="arch fade-in-up">
+    <div class="section">
+      <h2 style="text-align:center; font-size:12.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--cyan); margin:0 0 16px; font-weight:600;">System Architecture</h2>
+      <div class="arch-flow">
+        <div class="arch-stage glass">
+          <span class="num">01</span>
+          <div class="label">Ingest</div>
+          <div class="sublabel">Celestrak TLEs</div>
+        </div>
+        <div class="arch-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 7H18M14 2.5L20 7L14 11.5" stroke="#00d4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="arch-stage glass">
+          <span class="num">02</span>
+          <div class="label">Physics Propagation</div>
+          <div class="sublabel">SGP4</div>
+        </div>
+        <div class="arch-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 7H18M14 2.5L20 7L14 11.5" stroke="#00d4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="arch-stage glass">
+          <span class="num">03</span>
+          <div class="label">Broadphase + Refine</div>
+          <div class="sublabel">Conjunctions</div>
+        </div>
+        <div class="arch-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 7H18M14 2.5L20 7L14 11.5" stroke="#7b61ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="arch-stage glass">
+          <span class="num">04</span>
+          <div class="label">ML Risk + SHAP</div>
+          <div class="sublabel">Explainable</div>
+        </div>
+        <div class="arch-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 7H18M14 2.5L20 7L14 11.5" stroke="#7b61ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="arch-stage glass">
+          <span class="num">05</span>
+          <div class="label">Agentic Planner</div>
+          <div class="sublabel">Maneuvers</div>
+        </div>
+        <div class="arch-arrow">
+          <svg width="24" height="14" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 7H18M14 2.5L20 7L14 11.5" stroke="#00d4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="arch-stage glass">
+          <span class="num">06</span>
+          <div class="label">Timeline + Alerts</div>
+          <div class="sublabel">+ SDR Passes</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TECH STACK PLACEHOLDER -->
   <div id="tech" class="placeholder-section">
