@@ -252,6 +252,7 @@
 
     const entity = viewer.entities.add({
       name: name || ('SAT ' + norad),
+      position: Cesium.Cartesian3.ZERO,
       point: {
         pixelSize: 7,
         color: color,
@@ -490,7 +491,7 @@
         const lat = satellite.degreesLat(gd.latitude);
         const h = gd.height;
         const cart = Cesium.Cartesian3.fromDegrees(lon, lat, h * 1000);
-        if (entity.position) entity.position = cart; // for the point
+        entity.position = cart; // for the point (removed if (entity.position) guard per BUG-23 AI Prompt; createHeroEntity now ensures position: ZERO so heroes move from center)
         if (entity.point) { /* already configured */ }
 
         // Also keep inertial polyline in sync
