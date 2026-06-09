@@ -270,7 +270,7 @@
       border-color: var(--cyan);
     }
 
-    /* Placeholder for remaining sections */
+    /* Placeholder for remaining sections (replaced incrementally by FrontendVizAgent) */
     .placeholder-section {
       padding: 120px 0;
       text-align: center;
@@ -280,7 +280,38 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; } /* will enhance in later edits */
+      .nav-links { 
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 15, 28, 0.98);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        z-index: 101;
+      }
+      .nav-links a {
+        padding: 12px 24px;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-toggle {
+        display: flex;
+      }
       .hero-content h1 { font-size: 40px; }
     }
   </style>
@@ -294,6 +325,7 @@
         AstraShield
       </a>
       <div class="nav-links">
+        <a href="#stats">Stats</a>
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
         <a href="#tech">Tech</a>
