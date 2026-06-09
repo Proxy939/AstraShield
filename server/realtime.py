@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from flask import Flask
-from flask_socketio import SocketIO, emit
+from flask_socketio import SocketIO
 from flask_socketio import emit
 
 try:
