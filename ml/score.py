@@ -16,7 +16,7 @@ import xgboost as xgb
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
-from config import PC_HIGH_RISK, RISK_XGB_MODEL
+from config import PC_HIGH_RISK, RISK_XGB_MODEL, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 
 from .baseline_pc import foster_analytic_pc
 from .features import FEAT_NAMES, extract_features
@@ -127,7 +127,7 @@ def compute_metrics(events: list[dict], catalog: list[dict]) -> dict:
     # The critical requirement: Iridium-Cosmos (24946 x 22675) must rank #1
     ir_rank = None
     for e in events:
-        if {int(e.get("primary", -1)), int(e.get("secondary", -1))} == {24946, 22675}:
+        if {int(e.get("primary", -1)), int(e.get("secondary", -1))} == {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}:
             ir_rank = int(e.get("rank", 999))
             break
     out["iridium_cosmos_rank"] = ir_rank

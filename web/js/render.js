@@ -50,9 +50,12 @@
     if (propWorker) return;
     // Worker code as blob so no extra file.
     // Import from LOCAL BUNDLE (assets/satellite.min.js) - fully static/offline, no CDN.
-    // importScripts path is resolved relative to page origin when served (works for same-origin Flask).
+    // Resolve absolute URL in main thread (before blob) because blob: workers do not inherit
+    // document base for relative importScripts paths. This fixes zero-sats (BUG-24).
+    // Works for served same-origin (Flask) and file:// dev; uses window.location for base.
+    const satUrl = new URL('assets/satellite.min.js', window.location.href).href;
     const workerSrc = `
-      importScripts('assets/satellite.min.js');
+      importScripts(${JSON.stringify(satUrl)});
 
       // Cache satrecs by norad to avoid re-parsing TLEs on every ~12Hz batch (perf fix per tester)
       self.satrecCache = self.satrecCache || new Map();
