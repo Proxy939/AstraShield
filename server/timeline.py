@@ -11,16 +11,29 @@ when run as `python -m server` from repo root.
 """
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
 TIMELINE_PATH = Path("data/golden/timeline.json")
 
+# Simple TTL cache for load_timeline per BUG-22 fix (reduces repeated disk I/O
+# on every get_* and during replay loops in realtime.py).
+_cache: dict | None = None
+_cache_time: float = 0.0
+CACHE_TTL = 10.0  # seconds
+
 
 def load_timeline() -> dict[str, Any]:
     """Load the full golden timeline. Returns a safe empty structure on missing file
     (so server can start even before Phase 6 has run).
+    Uses module-level TTL cache so repeated calls (api + realtime replay) hit disk
+    at most once per CACHE_TTL instead of on every request.
     """
+    global _cache, _cache_time
+    now = time.monotonic()
+    if _cache is not None and (now - _cache_time) < CACHE_TTL:
+        return _cache
     if not TIMELINE_PATH.exists():
         return {
             "meta": {},
@@ -30,7 +43,9 @@ def load_timeline() -> dict[str, Any]:
             "sdr_passes": [],
         }
     with TIMELINE_PATH.open("r", encoding="utf-8") as f:
-        return json.load(f)
+        _cache = json.load(f)
+    _cache_time = now
+    return _cache
 
 
 def get_meta() -> dict[str, Any]:
