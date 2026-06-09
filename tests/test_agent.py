@@ -15,7 +15,7 @@ from pytest import approx
 from agent.maneuver import generate_recommendation
 from agent.planner import plan_maneuvers, plan_and_attach
 from agent.tools import compute_cam
-from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, EARTH_RADIUS_KM, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, MU_KM3_S2, PC_HIGH_RISK, SIM_START_UTC, SIM_END_UTC
+from config import IRIDIUM_33_NORAD, COSMOS_2251_NORAD, PC_HIGH_RISK
 
 
 def _load_demo_catalog() -> list[dict]:
