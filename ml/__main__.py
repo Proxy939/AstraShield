@@ -27,7 +27,7 @@ from pathlib import Path
 
 import xgboost as xgb
 
-from config import RISK_XGB_MODEL
+from config import RISK_XGB_MODEL, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 
 # Package-relative when invoked as `python -m ml`
 from ml.train import train_risk_model, save_model
@@ -83,12 +83,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # 5. Hard requirement check
     top = updated[0] if updated else {}
-    ir_pair = {24946, 22675}
+    ir_pair = {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
     if {int(top.get("primary", -1)), int(top.get("secondary", -1))} == ir_pair and top.get("rank") == 1:
-        print("SUCCESS: Iridium-Cosmos (24946 × 22675) ranks #1 (required by Phase 5 DoD).")
+        print(f"SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) ranks #1 (required by Phase 5 DoD).")
     else:
         print(f"WARNING: top-ranked event is {top.get('primary')}/{top.get('secondary')} (rank {top.get('rank')}). "
-              "Iridium-Cosmos must be #1 once real pre-collision states + events are present.")
+              f"Iridium-Cosmos must be #1 once real pre-collision states + events are present.")
 
     print(f"Model saved at {RISK_XGB_MODEL}")
     print("=== Phase 5 complete ===")
