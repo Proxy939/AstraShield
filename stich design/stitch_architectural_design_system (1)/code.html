@@ -109,9 +109,9 @@
 <style>
         /* Premium High-Fidelity 3D/Glassmorphism Feel */
         body {
-            background-color: theme('colors.background');
+            background-color: #050508;
             color: theme('colors.on-background');
-            background-image: radial-gradient(circle at center, rgba(31,31,37,0.9) 0%, rgba(14,14,19,1) 100%);
+            background-image: radial-gradient(circle at center, rgba(15,15,25,0.8) 0%, rgba(5,5,8,1) 100%);
             background-attachment: fixed;
         }
 
@@ -400,113 +400,106 @@
 </div>
 </div>
 </div>
-<!-- Environment Status -->
+<!-- Environment Status replaced with System Health & Performance -->
 <div class="col-span-12 md:col-span-6 lg:col-span-4 glass-panel rounded-xl p-6 flex flex-col">
 <div class="flex items-center justify-between mb-6 border-b border-outline-variant/20 pb-4">
 <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 drop-shadow-[0_0_5px_rgba(193,193,255,0.3)]">
-<span class="material-symbols-outlined">terminal</span>
-                            Environment
+<span class="material-symbols-outlined">dns</span>
+                            System Health & Performance
                         </h3>
 </div>
-<div class="flex-1 flex flex-col gap-6">
-<div class="flex items-center justify-between bg-black/40 p-4 rounded-lg border border-outline-variant/10 shadow-inner">
-<div class="flex items-center gap-3">
-<img alt="Python Logo" class="w-6 h-6 opacity-90" data-alt="A small, stylized logo of the Python programming language, rendered in minimal colors suitable for a dark-mode technical dashboard interface." src="https://lh3.googleusercontent.com/aida/AP1WRLu9fI3SOAQVc5aUo7XlkccknLUWkcYReCinjDiA3qGQLBdYsF1eGhjuxMEUxx85_sYc1qTZArB49Y4cG9VYn5T9wpruuDZ46q4GW50Bqdy59hUOjin6G_MtE7C0_ef9n7pjjNI7eIMxrd_jMRK47SmLgegt9sHzQXTBX5WBXtHMbE9onIHVMi-TzaNuvaSGweoMKVXTdkGu3PUUIPeIpwO5sRITuIKCI6_8gBHcLI2G6RLwNe2eCJWGZCw"/>
-<span class="font-telemetry-data text-telemetry-data text-on-surface">Python Core</span>
+<div class="flex-1 flex flex-col gap-5">
+<!-- CPU -->
+<div class="flex flex-col gap-2 bg-black/40 p-4 rounded-lg border border-outline-variant/10 shadow-inner">
+<div class="flex justify-between items-center">
+<span class="font-telemetry-data text-telemetry-data text-on-surface">CPU Load</span>
+<span class="font-telemetry-data text-telemetry-data text-cyber-lime drop-shadow-[0_0_3px_rgba(204,255,0,0.4)]">12.4 %</span>
 </div>
-<span class="font-telemetry-data text-telemetry-data text-cyber-lime drop-shadow-[0_0_3px_rgba(204,255,0,0.4)]">v3.11.4</span>
+<div class="w-full bg-surface-container-highest/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-cyber-lime h-full w-[12.4%] shadow-[0_0_8px_#ccff00]"></div>
 </div>
-<div class="flex flex-col gap-3">
-<h4 class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-[0.2em] mb-2 opacity-80">Pinned Requirements</h4>
-<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">numpy</span>
-<span class="font-telemetry-data text-telemetry-data text-on-surface">1.24.3</span>
 </div>
-<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">sgp4</span>
-<span class="font-telemetry-data text-telemetry-data text-on-surface">2.23</span>
+<!-- Memory -->
+<div class="flex flex-col gap-2 bg-black/40 p-4 rounded-lg border border-outline-variant/10 shadow-inner">
+<div class="flex justify-between items-center">
+<span class="font-telemetry-data text-telemetry-data text-on-surface">Memory Utilization</span>
+<span class="font-telemetry-data text-telemetry-data text-primary drop-shadow-[0_0_3px_rgba(193,193,255,0.4)]">48.2 %</span>
 </div>
-<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">skyfield</span>
-<span class="font-telemetry-data text-telemetry-data text-on-surface">1.46</span>
+<div class="w-full bg-surface-container-highest/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[48.2%] shadow-[0_0_8px_#c1c1ff]"></div>
 </div>
-<div class="flex justify-between items-center py-2">
-<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">fastapi</span>
-<span class="font-telemetry-data text-telemetry-data text-on-surface">0.100.0</span>
 </div>
+<!-- API Latency -->
+<div class="flex items-center justify-between py-2.5 border-b border-outline-variant/10">
+<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">API Latency (avg)</span>
+<span class="font-telemetry-data text-telemetry-data text-cyber-lime">8 ms</span>
+</div>
+<!-- WebSockets -->
+<div class="flex items-center justify-between py-2.5 border-b border-outline-variant/10">
+<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">Active WebSockets</span>
+<span class="font-telemetry-data text-telemetry-data text-primary">1 Client</span>
+</div>
+<!-- Thread Pool -->
+<div class="flex items-center justify-between py-2.5">
+<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">Server Threads</span>
+<span class="font-telemetry-data text-telemetry-data text-cyber-lime">4 (Healthy)</span>
 </div>
 <button class="mt-auto w-full py-3 bg-surface-container-highest/30 border border-outline-variant/30 text-on-surface hover:bg-surface-container-highest/80 hover:border-primary/50 font-telemetry-data text-status-label uppercase tracking-widest rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-sm">
 <span class="material-symbols-outlined text-sm">sync</span>
-                            Verify Dependencies
+                            Run Diagnostics
                         </button>
 </div>
 </div>
-<!-- Repo Structure -->
+<!-- Repo Structure replaced with Orbital Operations Summary -->
 <div class="col-span-12 lg:col-span-8 glass-panel rounded-xl p-6 flex flex-col">
 <div class="flex items-center justify-between mb-6 border-b border-outline-variant/20 pb-4">
 <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 drop-shadow-[0_0_5px_rgba(193,193,255,0.3)]">
-<span class="material-symbols-outlined">folder_open</span>
-                            Repository Map
+<span class="material-symbols-outlined">satellite_alt</span>
+                            Orbital Operations Summary
                         </h3>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-2 bg-black/20 p-6 rounded-lg border border-outline-variant/10">
-<!-- Core Engine -->
-<div class="flex flex-col gap-3">
-<div class="flex items-center gap-2 text-surface-tint font-telemetry-data text-telemetry-data mb-3">
-<span class="material-symbols-outlined text-[16px]">folder</span>
-<span class="tracking-wide">/engine</span>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
+<!-- Active Satellites -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">Active Tracked Objects</span>
+<span class="font-telemetry-data text-2xl font-bold text-cyber-lime drop-shadow-[0_0_5px_rgba(204,255,0,0.3)]">4,821</span>
+<span class="text-[11px] text-on-surface-variant/70">LEO satellites & debris</span>
 </div>
-<div class="pl-6 border-l border-outline-variant/20 flex flex-col gap-4 relative">
-<div class="absolute left-[-1px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-surface-tint/50 to-transparent"></div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">propagator.py</span>
+<!-- TLE Catalog -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">Parsed TLE Catalog</span>
+<span class="font-telemetry-data text-2xl font-bold text-primary drop-shadow-[0_0_5px_rgba(193,193,255,0.3)]">18,492</span>
+<span class="text-[11px] text-on-surface-variant/70">Updated 10 seconds ago</span>
 </div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">tca_calc.py</span>
+<!-- Conjunction Warnings -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">Conjunction Alerts (24h)</span>
+<span class="font-telemetry-data text-2xl font-bold text-solar-orange drop-shadow-[0_0_5px_rgba(255,140,0,0.3)]">14</span>
+<span class="text-[11px] text-on-surface-variant/70">2 critical threat levels</span>
 </div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">covariance.py</span>
+<!-- SDR Ground Stations -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">Radar Stations (SDR)</span>
+<span class="font-telemetry-data text-2xl font-bold text-cyber-lime drop-shadow-[0_0_5px_rgba(204,255,0,0.3)]">6 / 6</span>
+<span class="text-[11px] text-on-surface-variant/70">100% telemetry feeds online</span>
 </div>
+<!-- Avoidance Recommendations -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">Avoidance Maneuvers</span>
+<span class="font-telemetry-data text-2xl font-bold text-solar-orange drop-shadow-[0_0_5px_rgba(255,140,0,0.3)]">2 Pending</span>
+<span class="text-[11px] text-on-surface-variant/70">Awaiting operator signoff</span>
 </div>
-</div>
-<!-- API & UI -->
-<div class="flex flex-col gap-8">
-<div class="flex flex-col gap-3">
-<div class="flex items-center gap-2 text-surface-tint font-telemetry-data text-telemetry-data mb-3">
-<span class="material-symbols-outlined text-[16px]">folder</span>
-<span class="tracking-wide">/api</span>
-</div>
-<div class="pl-6 border-l border-outline-variant/20 flex flex-col gap-4 relative">
-<div class="absolute left-[-1px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-surface-tint/50 to-transparent"></div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">routes.py</span>
-</div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">schemas.py</span>
+<!-- System Timeline -->
+<div class="bg-black/30 p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-2 hover:bg-surface-container-lowest/80 transition-colors">
+<span class="font-telemetry-data text-[10px] text-outline-variant uppercase tracking-widest opacity-80">System Timeline Status</span>
+<span class="font-telemetry-data text-lg font-bold text-primary truncate leading-8">Synchronized</span>
+<span class="text-[11px] text-on-surface-variant/70">Fixture & timeline aligned</span>
 </div>
 </div>
-</div>
-<div class="flex flex-col gap-3">
-<div class="flex items-center gap-2 text-surface-tint font-telemetry-data text-telemetry-data mb-3">
-<span class="material-symbols-outlined text-[16px]">folder</span>
-<span class="tracking-wide">/ui</span>
-</div>
-<div class="pl-6 border-l border-outline-variant/20 flex flex-col gap-4 relative">
-<div class="absolute left-[-1px] top-0 bottom-0 w-[1px] bg-gradient-to-b from-surface-tint/50 to-transparent"></div>
-<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-data text-sm hover:text-primary transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-[14px] opacity-70 group-hover:opacity-100">description</span>
-<span class="">cesium_viewer.js</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<button class="mt-auto w-full py-3 bg-surface-container-highest/30 border border-outline-variant/30 text-on-surface hover:bg-surface-container-highest/80 hover:border-primary/50 font-telemetry-data text-status-label uppercase tracking-widest rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-sm mt-6">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                            Sync TLE Catalog
+                        </button>
 </div>
 </main>
 </div>
