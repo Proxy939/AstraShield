@@ -281,7 +281,7 @@
 
         // If nothing yet, load the golden directly for exact demo seeds (dev only; production uses /api which reads the same file)
         const seedFromGolden = () => {
-          fetch('../data/golden/timeline.json', { cache: 'no-store' })
+          fetch('../../data/golden/timeline.json', { cache: 'no-store' })
             .then(r => r.ok ? r.json() : null)
             .then(g => {
               if (!g) return;
