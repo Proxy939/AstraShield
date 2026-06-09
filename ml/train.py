@@ -52,6 +52,7 @@ def train_risk_model(
             X, y, test_size=0.25, random_state=random_state
         )
     else:
+        print("validation metrics are unreliable when training on fewer than 5 events because there is no separate hold-out set")
         X_train, X_val, y_train, y_val = X, X, y, y
 
     model = xgb.XGBRegressor(
