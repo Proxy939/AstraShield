@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_utc": "2026-06-09T06:13:03.569635Z",
+    "generated_utc": "2026-06-09T06:24:04.465992Z",
     "sim_start_utc": "2026-06-12T00:00:00Z",
     "sim_end_utc": "2026-06-19T00:00:00Z",
     "step_seconds": 60,
@@ -157,7 +157,7 @@
       "lead_time_hours": 18.0,
       "predicted_miss_km": 10.17,
       "predicted_pc": 7.362645899867635e-08,
-      "rationale": "High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 (24946) and COSMOS-2251 (22675) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. CARA red threshold crossed (PC_HIGH_RISK=1e-4). Rule-based planner (deterministic, no live LLM) selects MANEUVER on the active asset (Iridium-33). A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces an along-track separation growth of ~9.75 km (260 km/day per m/s drift model, equivalent to the documented 2.6 km/day per cm/s rule of thumb). Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma 2.5 km) yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders of magnitude below the red line and safely inside the green zone. Burn direction along-track chosen because it maximizes B-plane effect for minimal propellant; radial/cross-track alternatives are less efficient for this geometry. Confidence 0.85 (large margin after rescreen + model validated against the 3·Δv·t approximation). No secondary conjunctions introduced per rescreen. Action: MANEUVER (small, cheap, effective).",
+      "rationale": "High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 (22675) and COSMOS-2251 (24946) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. CARA red threshold crossed (PC_HIGH_RISK=0.0001). Rule-based planner (deterministic, no live LLM) selects MANEUVER on the active asset (Iridium-33). A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces an along-track separation growth of ~9.75 km (260.0 km/day per m/s drift model, equivalent to the documented 2.6 km/day per cm/s rule of thumb). Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma 2.5 km) yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders of magnitude below the red line and safely inside the green zone. Burn direction along-track chosen because it maximizes B-plane effect for minimal propellant; radial/cross-track alternatives are less efficient for this geometry. Confidence 0.85 (large margin after rescreen + model validated against the 3·Δv·t approximation). No secondary conjunctions introduced per rescreen. Action: MANEUVER (small, cheap, effective).",
       "confidence": 0.85
     }
   ],
