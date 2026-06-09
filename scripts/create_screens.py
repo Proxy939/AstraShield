@@ -55,123 +55,189 @@ PHASES = [
     }
 ]
 
-def update_sidebar_links(html_content, current_phase_dir):
-    # Relative path links from the web/assets/screens/phase_*/ directories
-    link_ph1 = "../phase_1_foundation_configuration/index.html"
-    link_ph2 = "../phase_2_data_ingestion_curation/index.html"
-    link_ph3 = "../phase_3_orbit_propagation/index.html"
-    link_ph4 = "../phase_4_conjunction_detection/index.html"
-    link_ph5 = "../phase_5_ml_collision_risk_prediction/index.html"
-    link_ph6 = "../phase_6_agentic_maneuver_planner/index.html"
-    link_ph7 = "../phase_7_backend_real_time_monitor/index.html"
-    link_ph8 = "../../../cesium/code.html"
-    link_ph8b = "../phase_8_collision_impact_view_simulation/index.html"
-    link_ph9 = "../phase_9_sdr_ground_station_monitor/index.html"
-    link_ph10 = "../phase_10_integration_demo_dashboard/index.html"
+def get_standardized_sidebar(active_phase_id, is_cesium_globe=False):
+    if is_cesium_globe:
+        prefix = "../assets/screens/"
+        globe_link = "code.html"
+        logs_link = "../assets/screens/phase_7_backend_real_time_monitor/index.html"
+    else:
+        prefix = "../"
+        globe_link = "../../../cesium/code.html"
+        logs_link = "../phase_7_backend_real_time_monitor/index.html"
 
-    # Match all <a> tags that have href="#" or similar
-    pattern = re.compile(r'<a\s+([^>]*href\s*=\s*[\'"]#[\'"][^>]*)>([\s\S]*?)</a>', re.IGNORECASE)
+    # Define all 11 phases in order
+    links = [
+        {
+            "id": "phase_1",
+            "name": "Phase 01: Pre-Launch",
+            "icon": "rocket_launch",
+            "href": f"{prefix}phase_1_foundation_configuration/index.html"
+        },
+        {
+            "id": "phase_2",
+            "name": "Phase 02: Ascent",
+            "icon": "altitude",
+            "href": f"{prefix}phase_2_data_ingestion_curation/index.html"
+        },
+        {
+            "id": "phase_3",
+            "name": "Phase 03: Injection",
+            "icon": "hub",
+            "href": f"{prefix}phase_3_orbit_propagation/index.html"
+        },
+        {
+            "id": "phase_4",
+            "name": "Phase 04: Conjunction",
+            "icon": "cognition",
+            "href": f"{prefix}phase_4_conjunction_detection/index.html"
+        },
+        {
+            "id": "phase_5",
+            "name": "Phase 05: Station-Keep",
+            "icon": "radar",
+            "href": f"{prefix}phase_5_ml_collision_risk_prediction/index.html"
+        },
+        {
+            "id": "phase_6",
+            "name": "Phase 06: Avoidance",
+            "icon": "warning",
+            "href": f"{prefix}phase_6_agentic_maneuver_planner/index.html"
+        },
+        {
+            "id": "phase_7",
+            "name": "Phase 07: Monitoring",
+            "icon": "query_stats",
+            "href": f"{prefix}phase_7_backend_real_time_monitor/index.html"
+        },
+        {
+            "id": "phase_8_globe",
+            "name": "Phase 08: Globe",
+            "icon": "public",
+            "href": globe_link
+        },
+        {
+            "id": "phase_8b",
+            "name": "Phase 08b: Impact",
+            "icon": "explosion",
+            "href": f"{prefix}phase_8_collision_impact_view_simulation/index.html"
+        },
+        {
+            "id": "phase_9",
+            "name": "Phase 09: Recovery",
+            "icon": "settings_backup_restore",
+            "href": f"{prefix}phase_9_sdr_ground_station_monitor/index.html"
+        },
+        {
+            "id": "phase_10",
+            "name": "Phase 10: EOL",
+            "icon": "delete_sweep",
+            "href": f"{prefix}phase_10_integration_demo_dashboard/index.html"
+        }
+    ]
 
-    def replace_link(match):
-        attrs = match.group(1)
-        inner = match.group(2)
-        inner_lower = inner.lower()
-        
-        if "phase 10" in inner_lower or "eol" in inner_lower or "demo" in inner_lower:
-            new_href = link_ph10
-        elif "phase 01" in inner_lower or "phase 1" in inner_lower or "pre-launch" in inner_lower or "foundation" in inner_lower:
-            new_href = link_ph1
-        elif "phase 02" in inner_lower or "phase 2" in inner_lower or "ascent" in inner_lower or "ingestion" in inner_lower:
-            new_href = link_ph2
-        elif "phase 03" in inner_lower or "phase 3" in inner_lower or "injection" in inner_lower or "propagation" in inner_lower:
-            new_href = link_ph3
-        elif "phase 04" in inner_lower or "phase 4" in inner_lower or "deployment" in inner_lower or "conjunction" in inner_lower:
-            new_href = link_ph4
-        elif "phase 05" in inner_lower or "phase 5" in inner_lower or "station-keep" in inner_lower or "ml risk" in inner_lower or "ml collision" in inner_lower:
-            new_href = link_ph5
-        elif "phase 06" in inner_lower or "phase 6" in inner_lower or "planner" in inner_lower:
-            new_href = link_ph6
-        elif "phase 07" in inner_lower or "phase 7" in inner_lower or "backend" in inner_lower or "avoidance" in inner_lower:
-            new_href = link_ph7
-        elif "phase 08" in inner_lower or "phase 8" in inner_lower or "monitoring" in inner_lower or "globe" in inner_lower:
-            if "08b" in inner_lower or "impact" in inner_lower:
-                new_href = link_ph8b
-            else:
-                new_href = link_ph8
-        elif "phase 09" in inner_lower or "phase 9" in inner_lower or "recovery" in inner_lower or "sdr" in inner_lower:
-            new_href = link_ph9
-        elif "system logs" in inner_lower or "syslog" in inner_lower:
-            new_href = link_ph7
+    nav_items_html = []
+    for link in links:
+        is_active = (link["id"] == active_phase_id)
+        if is_active:
+            item_html = (
+                f'    <a class="flex items-center gap-3 px-3 py-2 bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150 transition-all rounded font-status-label text-status-label uppercase tracking-widest truncate" href="{link["href"]}">\n'
+                f'      <span class="material-symbols-outlined text-cyber-lime" style="font-size: 20px;">{link["icon"]}</span>\n'
+                f'      <span>{link["name"]}</span>\n'
+                f'    </a>'
+            )
         else:
-            return match.group(0)
-            
-        attrs_updated = re.sub(r'href\s*=\s*[\'"]#[\'"]', f'href="{new_href}"', attrs, flags=re.IGNORECASE)
-        attrs_updated = re.sub(r'\s*target\s*=\s*[\'"]_blank[\'"]', '', attrs_updated, flags=re.IGNORECASE)
-        attrs_updated = re.sub(r'\s*onclick\s*=\s*[\'"][^\'"]*[\'"]', '', attrs_updated, flags=re.IGNORECASE)
-        
-        return f'<a {attrs_updated}>{inner}</a>'
-        
-    html_content = pattern.sub(replace_link, html_content)
+            item_html = (
+                f'    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="{link["href"]}">\n'
+                f'      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">{link["icon"]}</span>\n'
+                f'      <span>{link["name"]}</span>\n'
+                f'    </a>'
+            )
+        nav_items_html.append(item_html)
     
-    # Inject Phase 08b link immediately after Phase 08 link
-    escaped_link_ph8 = re.escape(link_ph8)
-    pattern_ph8 = re.compile(
-        r'(<a\s+[^>]*href\s*=\s*[\'"]' + escaped_link_ph8 + r'[\'"][^>]*>)([\s\S]*?Phase\s*0?8(?:(?!<\/a>)[\s\S])*?)(<\/a>)',
-        re.IGNORECASE
-    )
+    nav_html = "\n".join(nav_items_html)
+
+    sidebar_html = f"""<aside class="hidden md:flex flex-col pt-20 pb-8 px-4 h-full bg-surface-container-low/80 backdrop-blur-lg border-r border-outline-variant/20 shadow-none fixed left-0 top-0 w-64 z-40 transition-transform duration-300">
+  <!-- Header -->
+  <div class="mb-8 px-2 flex items-center gap-3">
+    <div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+      <span class="material-symbols-outlined text-surface-tint fill" style="font-size: 24px;">account_circle</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="font-headline-md text-headline-md text-surface-tint leading-none mb-1 tracking-tight">MC-01 OPS</span>
+      <span class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest opacity-80" style="font-size: 10px;">Orbital Analyst Alpha</span>
+    </div>
+  </div>
+  <!-- Tabs -->
+  <nav class="flex-1 flex flex-col gap-1 overflow-y-auto pr-2">
+{nav_html}
+  </nav>
+  <!-- CTA -->
+  <div class="mt-6 px-2">
+    <button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-pulsar-red/10 border border-pulsar-red text-pulsar-red hover:bg-pulsar-red hover:text-white transition-colors rounded font-status-label text-status-label tracking-widest shadow-[0_0_15px_rgba(255,51,51,0.2)] hover:shadow-[0_0_20px_rgba(255,51,51,0.5)] btn-tactile">
+      <span class="material-symbols-outlined" style="font-size: 18px;">power_settings_new</span>
+      <span>EMERGENCY MANEUVER</span>
+    </button>
+  </div>
+  <!-- Footer Tabs -->
+  <div class="mt-8 pt-4 border-t border-outline-variant/20 flex flex-col gap-1 px-2">
+    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors font-status-label text-status-label uppercase tracking-widest" href="{logs_link}">
+      <span class="material-symbols-outlined" style="font-size: 20px;">terminal</span>
+      <span>System Logs</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors font-status-label text-status-label uppercase tracking-widest" href="#">
+      <span class="material-symbols-outlined" style="font-size: 20px;">help</span>
+      <span>Support</span>
+    </a>
+  </div>
+</aside>"""
+
+    return sidebar_html
+
+def replace_sidebar(html_content, active_phase_id, is_cesium_globe=False):
+    # Find the sidebar element starting with <aside or <nav that has class containing w-64
+    pattern = re.compile(r'<(aside|nav)\s+[^>]*class\s*=\s*["\'][^"\']*w-64[^"\']*["\'][^>]*>', re.IGNORECASE)
+    match = pattern.search(html_content)
+    if not match:
+        print(f"[warning] Could not find sidebar with w-64 class in HTML!")
+        return html_content
     
-    match_ph8 = pattern_ph8.search(html_content)
-    if match_ph8:
-        full_anchor = match_ph8.group(0)
-        tag_start = match_ph8.group(1)
-        inner_content = match_ph8.group(2)
-        tag_end = match_ph8.group(3)
+    tag = match.group(1)
+    start_pos = match.start()
+    
+    # Trace nested depth to find the matching closing tag
+    depth = 1
+    pos = match.end()
+    
+    open_pattern = re.compile(rf'<{tag}(?:\s|>|/)', re.IGNORECASE)
+    close_pattern = re.compile(rf'</{tag}(?:\s|>)', re.IGNORECASE)
+    
+    while depth > 0 and pos < len(html_content):
+        next_open = open_pattern.search(html_content, pos)
+        next_close = close_pattern.search(html_content, pos)
         
-        is_ph8b_page = (current_phase_dir == "phase_8_collision_impact_view_simulation")
-        
-        # Determine styling classes based on existing navigation bar classes
-        active_classes = "flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150"
-        inactive_classes = "flex items-center gap-3 px-3 py-2.5 text-on-surface-variant opacity-60 hover:bg-surface-container-highest/60 hover:text-primary transition-all duration-200 rounded-DEFAULT"
-        
-        if "px-3 py-2 rounded" in html_content:
-            active_classes = "flex items-center gap-3 px-3 py-2 rounded bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150"
-            inactive_classes = "flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150"
-        elif "px-4 py-3 rounded-r-DEFAULT" in html_content:
-            active_classes = "bg-gradient-to-r from-cyber-lime/10 to-transparent text-cyber-lime border-l-2 border-cyber-lime shadow-[inset_0_0_10px_rgba(204,255,0,0.05)] transition-colors duration-150 flex items-center gap-3 px-4 py-3 rounded-r-DEFAULT font-telemetry-data text-status-label uppercase tracking-widest"
-            inactive_classes = "text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-surface-container-highest/30 transition-all duration-150 flex items-center gap-3 px-4 py-3 rounded-r-DEFAULT border-l-2 border-transparent font-telemetry-data text-status-label uppercase tracking-widest"
-        
-        if is_ph8b_page:
-            # Swap active style: Globe gets inactive, Impact gets active
-            new_tag_start = re.sub(r'class\s*=\s*[\'"][^\'"]*[\'"]', f'class="{inactive_classes}"', tag_start)
-            new_inner = inner_content.replace("Phase 08: Monitoring", "Phase 08: Globe")
-            phase8_globe_link = f"{new_tag_start}{new_inner}{tag_end}"
+        if not next_close:
+            break
             
-            ph8b_tag_start = re.sub(r'class\s*=\s*[\'"][^\'"]*[\'"]', f'class="{active_classes}"', tag_start)
-            ph8b_tag_start = re.sub(r'href\s*=\s*[\'"][^\'"]*[\'"]', f'href="{link_ph8b}"', ph8b_tag_start)
-            ph8b_inner = inner_content.replace("query_stats", "explosion")
-            ph8b_inner = ph8b_inner.replace("Phase 08: Monitoring", "Phase 08b: Impact")
-            phase8b_impact_link = f"{ph8b_tag_start}{ph8b_inner}{tag_end}"
+        if next_open and next_open.start() < next_close.start():
+            depth += 1
+            pos = next_open.end()
         else:
-            # Both are inactive
-            new_inner = inner_content.replace("Phase 08: Monitoring", "Phase 08: Globe")
-            phase8_globe_link = f"{tag_start}{new_inner}{tag_end}"
+            depth -= 1
+            pos = next_close.end()
             
-            ph8b_tag_start = re.sub(r'href\s*=\s*[\'"][^\'"]*[\'"]', f'href="{link_ph8b}"', tag_start)
-            ph8b_inner = inner_content.replace("query_stats", "explosion")
-            ph8b_inner = ph8b_inner.replace("Phase 08: Monitoring", "Phase 08b: Impact")
-            phase8b_impact_link = f"{ph8b_tag_start}{ph8b_inner}{tag_end}"
-            
-        replacement = f"{phase8_globe_link}\n{phase8b_impact_link}"
-        html_content = html_content.replace(full_anchor, replacement)
-    
+    if depth == 0:
+        end_pos = pos
+        standardized_sidebar = get_standardized_sidebar(active_phase_id, is_cesium_globe)
+        html_content = html_content[:start_pos] + standardized_sidebar + html_content[end_pos:]
+    else:
+        print(f"[warning] Did not find matching closing tag for sidebar <{tag}>!")
+        
     return html_content
 
 def inject_clock(html_content):
-    # If a clock element is already present, skip
     if "utc-clock" in html_content or "phase-clock" in html_content or "sim-time" in html_content:
         return html_content
 
-    # Inject the clock HTML container before the first header button (with satellite_alt)
     pattern_btn = re.compile(r'(<button\s+[^>]*>(?:\s|<[^>]*>)*satellite_alt)', re.IGNORECASE)
     match_btn = pattern_btn.search(html_content)
     if not match_btn:
@@ -187,7 +253,6 @@ def inject_clock(html_content):
     
     html_content = html_content.replace(match_btn.group(1), clock_html + match_btn.group(1), 1)
 
-    # Inject update clock script right before </body>
     clock_script = (
         '\n<script>\n'
         '  // Dynamic Live Clock\n'
@@ -212,56 +277,34 @@ def update_cesium_globe_sidebar(repo_root):
     with open(cesium_code_path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    # Check if Phase 08b is already in the sidebar to prevent duplicate injection
-    if "phase_8_collision_impact_view_simulation" in html:
-        print("[generator] Phase 08b link already exists in web/cesium/code.html sidebar")
-        return
-
-    # In web/cesium/code.html, the active tab for Phase 08 Globe looks like:
-    # <!-- ACTIVE TAB (Phase 08 monitoring is this page) -->
-    # <a class="... text-cyber-lime ..." href="code.html">...Phase 08: Monitoring (Globe)...</a>
-    target_pattern = re.compile(
-        r'(<!-- ACTIVE TAB[^>]*-->\s*<a\s+[^>]*href\s*=\s*["\']code\.html["\'][^>]*>(?:(?!<\/a>)[\s\S])*?Phase\s*0?8(?:(?!<\/a>)[\s\S])*?<\/a>)',
-        re.IGNORECASE
-    )
+    updated_html = replace_sidebar(html, "phase_8_globe", is_cesium_globe=True)
     
-    match = target_pattern.search(html)
-    if not match:
-        # Fallback if no comment
-        target_pattern = re.compile(
-            r'(<a\s+[^>]*href\s*=\s*["\']code\.html["\'][^>]*>(?:(?!<\/a>)[\s\S])*?Phase\s*0?8(?:(?!<\/a>)[\s\S])*?<\/a>)',
-            re.IGNORECASE
-        )
-        match = target_pattern.search(html)
-
-    if match:
-        full_anchor = match.group(1)
-        # We append Phase 08b Impact immediately after Globe as an inactive tab
-        ph8b_link = (
-            '\n<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href="../assets/screens/phase_8_collision_impact_view_simulation/index.html">\n'
-            '<span class="material-symbols-outlined text-[20px]" data-icon="explosion">explosion</span>\n'
-            '<span class="font-status-label text-status-label uppercase tracking-widest">Phase 08b: Impact</span>\n'
-            '</a>'
-        )
-        
-        updated_html = html.replace(full_anchor, f"{full_anchor}{ph8b_link}")
-        with open(cesium_code_path, "w", encoding="utf-8") as f:
-            f.write(updated_html)
-        print("Successfully updated sidebar in web/cesium/code.html with Phase 08b link")
-    else:
-        print("[generator] Warning: Could not find Phase 08 link to inject Phase 08b in web/cesium/code.html")
+    with open(cesium_code_path, "w", encoding="utf-8") as f:
+        f.write(updated_html)
+    print("Successfully updated sidebar in web/cesium/code.html with standardized sidebar")
 
 def generate_screens():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     stich_design_dir = os.path.join(repo_root, "stich design")
     web_screens_dir = os.path.join(repo_root, "web", "assets", "screens")
     
-    # Verify stich design directory exists
     if not os.path.exists(stich_design_dir):
         print(f"[generator] Error: {stich_design_dir} does not exist!")
         return
 
-    # Loop through all phases
+    dir_to_phase_id = {
+        "phase_1_foundation_configuration": "phase_1",
+        "phase_2_data_ingestion_curation": "phase_2",
+        "phase_3_orbit_propagation": "phase_3",
+        "phase_4_conjunction_detection": "phase_4",
+        "phase_5_ml_collision_risk_prediction": "phase_5",
+        "phase_6_agentic_maneuver_planner": "phase_6",
+        "phase_7_backend_real_time_monitor": "phase_7",
+        "phase_8_collision_impact_view_simulation": "phase_8b",
+        "phase_9_sdr_ground_station_monitor": "phase_9",
+        "phase_10_integration_demo_dashboard": "phase_10"
+    }
+
     for phase in PHASES:
         design_folder = phase["design_dir"]
         design_html_path = os.path.join(stich_design_dir, design_folder, "code.html")
@@ -272,21 +315,17 @@ def generate_screens():
             
         print(f"Processing high-fidelity template: {design_folder} for {phase['dir']}")
         
-        # Read the design html
         with open(design_html_path, "r", encoding="utf-8") as f:
             content = f.read()
             
-        # 1. Update all sidebar links to run in-place
-        content = update_sidebar_links(content, phase["dir"])
+        phase_id = dir_to_phase_id.get(phase["dir"])
+        content = replace_sidebar(content, phase_id, is_cesium_globe=False)
         
-        # 2. Inject live clock container and update script
         content = inject_clock(content)
         
-        # 3. Create destination directory
         web_phase_dir = os.path.join(web_screens_dir, phase["dir"])
         os.makedirs(web_phase_dir, exist_ok=True)
         
-        # 4. Copy screen.png preview image if present
         src_png = os.path.join(stich_design_dir, design_folder, "screen.png")
         dst_png = os.path.join(web_phase_dir, "screen.png")
         if os.path.exists(src_png):
@@ -296,13 +335,11 @@ def generate_screens():
             except Exception as e:
                 print(f"  Failed to copy screen.png: {e}")
                 
-        # 5. Save the generated HTML
         web_html_path = os.path.join(web_phase_dir, "index.html")
         with open(web_html_path, "w", encoding="utf-8") as f:
             f.write(content)
         print(f"  Saved generated dashboard to {web_html_path}")
 
-    # Update web/cesium/code.html sidebar links
     update_cesium_globe_sidebar(repo_root)
 
 if __name__ == "__main__":

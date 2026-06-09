@@ -190,79 +190,82 @@
 </div>
 </nav>
 <!-- SideNavBar -->
-<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-surface-container-low/80 backdrop-blur-lg border-r border-outline-variant/20 flex flex-col pt-20 pb-8 px-4 h-full shadow-none hidden md:flex">
-<div class="mb-8 px-2 flex items-center gap-3">
-<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
-</div>
-<div>
-<div class="font-headline-md text-body-md text-surface-tint">MC-01 OPS</div>
-<div class="font-telemetry-data text-[10px] text-on-surface-variant">Orbital Analyst Alpha</div>
-</div>
-</div>
-<button class="w-full bg-pulsar-red/10 border border-pulsar-red text-pulsar-red hover:bg-pulsar-red/20 font-status-label text-status-label uppercase tracking-widest py-3 px-4 mb-8 flex justify-center items-center gap-2 glow-red transition-all">
-<span class="material-symbols-outlined text-[16px]">warning</span>
-            EMERGENCY MANEUVER
-        </button>
-<nav class="flex-1 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
-<!-- Inactive -->
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_1_foundation_configuration/index.html">
-<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 01: Pre-Launch</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_2_data_ingestion_curation/index.html">
-<span class="material-symbols-outlined text-[18px]">altitude</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 02: Ascent</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_3_orbit_propagation/index.html">
-<span class="material-symbols-outlined text-[18px]">hub</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 03: Injection</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_4_conjunction_detection/index.html">
-<span class="material-symbols-outlined text-[18px]">space_dashboard</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 04: Deployment</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_5_ml_collision_risk_prediction/index.html">
-<span class="material-symbols-outlined text-[18px]">radar</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 05: Station-Keep</span>
-</a>
-<!-- Active -->
-<a class="flex items-center gap-3 px-3 py-2 bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime rounded-r scale-95 active:scale-90 duration-150" href="../phase_4_conjunction_detection/index.html">
-<span class="material-symbols-outlined text-[18px]">cognition</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 06: Conjunction</span>
-</a>
-<!-- Inactive -->
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_7_backend_real_time_monitor/index.html">
-<span class="material-symbols-outlined text-[18px]">warning</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 07: Avoidance</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../../../cesium/code.html">
-<span class="material-symbols-outlined text-[18px]">query_stats</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 08: Globe</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_8_collision_impact_view_simulation/index.html">
-<span class="material-symbols-outlined text-[18px]">explosion</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 08b: Impact</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_9_sdr_ground_station_monitor/index.html">
-<span class="material-symbols-outlined text-[18px]">settings_backup_restore</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 09: Recovery</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_10_integration_demo_dashboard/index.html">
-<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Phase 10: EOL</span>
-</a>
-</nav>
-<div class="mt-auto border-t border-outline-variant/20 pt-4 space-y-1">
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="../phase_7_backend_real_time_monitor/index.html">
-<span class="material-symbols-outlined text-[18px]">terminal</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">System Logs</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 rounded" href="#">
-<span class="material-symbols-outlined text-[18px]">help</span>
-<span class="font-status-label text-status-label uppercase tracking-widest">Support</span>
-</a>
-</div>
+<aside class="hidden md:flex flex-col pt-20 pb-8 px-4 h-full bg-surface-container-low/80 backdrop-blur-lg border-r border-outline-variant/20 shadow-none fixed left-0 top-0 w-64 z-40 transition-transform duration-300">
+  <!-- Header -->
+  <div class="mb-8 px-2 flex items-center gap-3">
+    <div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant/50 overflow-hidden shrink-0">
+      <span class="material-symbols-outlined text-surface-tint fill" style="font-size: 24px;">account_circle</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="font-headline-md text-headline-md text-surface-tint leading-none mb-1 tracking-tight">MC-01 OPS</span>
+      <span class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest opacity-80" style="font-size: 10px;">Orbital Analyst Alpha</span>
+    </div>
+  </div>
+  <!-- Tabs -->
+  <nav class="flex-1 flex flex-col gap-1 overflow-y-auto pr-2">
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_1_foundation_configuration/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">rocket_launch</span>
+      <span>Phase 01: Pre-Launch</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_2_data_ingestion_curation/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">altitude</span>
+      <span>Phase 02: Ascent</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_3_orbit_propagation/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">hub</span>
+      <span>Phase 03: Injection</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_4_conjunction_detection/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">cognition</span>
+      <span>Phase 04: Conjunction</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_5_ml_collision_risk_prediction/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">radar</span>
+      <span>Phase 05: Station-Keep</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150 transition-all rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_6_agentic_maneuver_planner/index.html">
+      <span class="material-symbols-outlined text-cyber-lime" style="font-size: 20px;">warning</span>
+      <span>Phase 06: Avoidance</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_7_backend_real_time_monitor/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">query_stats</span>
+      <span>Phase 07: Monitoring</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../../../cesium/code.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">public</span>
+      <span>Phase 08: Globe</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_8_collision_impact_view_simulation/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">explosion</span>
+      <span>Phase 08b: Impact</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_9_sdr_ground_station_monitor/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">settings_backup_restore</span>
+      <span>Phase 09: Recovery</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group rounded font-status-label text-status-label uppercase tracking-widest truncate" href="../phase_10_integration_demo_dashboard/index.html">
+      <span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-size: 20px;">delete_sweep</span>
+      <span>Phase 10: EOL</span>
+    </a>
+  </nav>
+  <!-- CTA -->
+  <div class="mt-6 px-2">
+    <button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-pulsar-red/10 border border-pulsar-red text-pulsar-red hover:bg-pulsar-red hover:text-white transition-colors rounded font-status-label text-status-label tracking-widest shadow-[0_0_15px_rgba(255,51,51,0.2)] hover:shadow-[0_0_20px_rgba(255,51,51,0.5)] btn-tactile">
+      <span class="material-symbols-outlined" style="font-size: 18px;">power_settings_new</span>
+      <span>EMERGENCY MANEUVER</span>
+    </button>
+  </div>
+  <!-- Footer Tabs -->
+  <div class="mt-8 pt-4 border-t border-outline-variant/20 flex flex-col gap-1 px-2">
+    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors font-status-label text-status-label uppercase tracking-widest" href="../phase_7_backend_real_time_monitor/index.html">
+      <span class="material-symbols-outlined" style="font-size: 20px;">terminal</span>
+      <span>System Logs</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors font-status-label text-status-label uppercase tracking-widest" href="#">
+      <span class="material-symbols-outlined" style="font-size: 20px;">help</span>
+      <span>Support</span>
+    </a>
+  </div>
 </aside>
 <!-- Main Content Area -->
 <main class="md:ml-64 pt-20 p-6 min-h-screen relative z-10 flex flex-col gap-6">
