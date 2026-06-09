@@ -14,7 +14,7 @@ Key rules from architectural-design.md:
 import math
 
 try:
-    from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD
+    from config import CPA_SIGMA_KM, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD
 except ImportError:
     # Fallback so the module runs when executed directly (python agent/tools.py)
     # or under test harnesses. When run as `python -m agent` the parent path
@@ -22,7 +22,7 @@ except ImportError:
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD
+    from config import CPA_SIGMA_KM, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD
 
 
 def predict_new_pc(
