@@ -61,8 +61,8 @@ python scripts/verify_timeline.py
 
 ## Requirements
 
-- Python 3.11+
-- See `requirements.txt` (sgp4, numpy, scipy, flask-socketio, etc.)
-- One-time: run setup script for Cesium bundle (large; for Phase 8 offline).
+- Python 3.10+
+- See `requirements.txt` (sgp4==2.23, numpy, scipy, xgboost, flask-socketio, etc.)
+- One-time: run `scripts/setup_cesium.ps1` (or .sh) for the offline Cesium bundle (used by the main web app).
 
-College project. See `docs/architectural-design.md` and `LICENSE`.
+College project. See `docs/architectural-design.md`, the new `web/landing/index.html`, and `LICENSE`.
