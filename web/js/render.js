@@ -32,15 +32,19 @@
   let lastUpdateTime = 0;
   const UPDATE_THROTTLE_MS = 70; // ~14 Hz target
 
-  // Colorblind-safe
-  const COLORS = {
-    catalog: Cesium.Color.fromCssColorString('#8fa3b8'),      // muted blue-gray
-    heroPrimary: Cesium.Color.fromCssColorString('#d55e00'),  // vermillion
-    heroSecondary: Cesium.Color.fromCssColorString('#cc79a7'),// reddish purple
-    highRisk: Cesium.Color.fromCssColorString('#e69f00'),     // orange
-    postManeuver: Cesium.Color.fromCssColorString('#009e73'), // teal
-    selected: Cesium.Color.fromCssColorString('#56b4e9')
-  };
+  // Colorblind-safe (lazy init to avoid ReferenceError if Cesium not yet loaded - BUG-05 fix)
+  let COLORS;
+  function initColors() {
+    if (COLORS) return;
+    COLORS = {
+      catalog: Cesium.Color.fromCssColorString('#8fa3b8'),      // muted blue-gray
+      heroPrimary: Cesium.Color.fromCssColorString('#d55e00'),  // vermillion
+      heroSecondary: Cesium.Color.fromCssColorString('#cc79a7'),// reddish purple
+      highRisk: Cesium.Color.fromCssColorString('#e69f00'),     // orange
+      postManeuver: Cesium.Color.fromCssColorString('#009e73'), // teal
+      selected: Cesium.Color.fromCssColorString('#56b4e9')
+    };
+  }
 
   // Web Worker for propagation (offload per design)
   // BUG-08 FIXED (per report Fixed Code): single pendingWorkerResolve + workerRequestId slot
