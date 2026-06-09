@@ -16,16 +16,26 @@ local LLM session) that is now frozen for byte-identical reproducibility.
 # Golden event trace (evt-0001 = Iridium-33 vs Cosmos-2251 from the stub).
 # This rationale was authored to be high-quality, physics-grounded, and
 # fully reproducible without any runtime LLM.
+from config import (
+    CPA_SIGMA_KM,
+    DEMO_FORCED_NORADS,
+    DRIFT_KM_PER_MPS_PER_DAY,
+    PC_HIGH_RISK,
+)
+
+_norads = sorted(DEMO_FORCED_NORADS)
+_irid = _norads[0]
+_cos = _norads[1]
 CACHED_RATIONALES: dict[str, str] = {
     "evt-0001": (
-        "High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 (24946) "
-        "and COSMOS-2251 (22675) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. "
-        "CARA red threshold crossed (PC_HIGH_RISK=1e-4). Rule-based planner (deterministic, "
+        f"High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 ({_irid}) "
+        f"and COSMOS-2251 ({_cos}) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. "
+        f"CARA red threshold crossed (PC_HIGH_RISK={PC_HIGH_RISK}). Rule-based planner (deterministic, "
         "no live LLM) selects MANEUVER on the active asset (Iridium-33). "
         "A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces "
-        "an along-track separation growth of ~9.75 km (260 km/day per m/s drift model, "
+        f"an along-track separation growth of ~9.75 km ({DRIFT_KM_PER_MPS_PER_DAY} km/day per m/s drift model, "
         "equivalent to the documented 2.6 km/day per cm/s rule of thumb). "
-        "Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma 2.5 km) "
+        f"Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma {CPA_SIGMA_KM} km) "
         "yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders "
         "of magnitude below the red line and safely inside the green zone. "
         "Burn direction along-track chosen because it maximizes B-plane effect for "

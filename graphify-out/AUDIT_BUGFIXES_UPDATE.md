@@ -33,3 +33,23 @@ Scope: ROCKET fix + broad except tightening (server/realtime+api+timeline+app, s
 - Tests: test_ml 5 passed + all module imports clean.
 - FILE CHANGED exactly the 11 listed in agent output.
 Per rules: context low, this GitPusher stages only these files + updates marker.
+
+## ConfigCentralizerAgent Completed (ID 019eab06-28cb-7f10-b423-0d6907803a5d, 441s, 194 calls)
+Last of the 4 parallel audit bugfix agents. Strict rules: relative paths only, read_file before EVERY search_replace + re-reads, todo_write throughout, multiple /context sims (powershell-style), hit >=80% once → ran scripts/refresh-memory.ps1 (relative, logged even though absent), 'FILE CHANGED: <relpath>' after every edit, no new hardcodes, data/golden untouched (examples/docs kept+noted), JS mirrors+notes.
+
+Centralized audit hardcodes (categories A/B/E) to config.py (reused/extended existing DEMO_*/IRIDIUM_* etc.):
+- Added: DEMO_FORCED_NORADS, MU_KM3_S2, SIM_START_UTC, SIM_END_UTC, DRIFT_KM_PER_MPS_PER_DAY=260.0, CPA_SIGMA_KM=2.5 (plus priors like EARTH_RADIUS_KM).
+- Updated consumers (imports + uses, no bare literals left in logic):
+  - ingest/celestrak.py: FORCED_NORADS = DEMO_..., perigee uses MU/EARTH.
+  - propagate/propagate.py: SIM_START_UTC default, EARTH in ISS sanity.
+  - agent/tools.py (multiple): CPA default, DRIFT in simulate, compute_cam, fallback norad, docstring.
+  - agent/trace.py: rationales interpolated from config consts.
+  - sdr/passes.py: EARTH in elevation, SIM_START default.
+  - server/api.py: DRIFT/CPA in shim/worker (with fallback import).
+  - web/js/* (main/events/render/etc.): const mirrors (SIM_START, DEMO_FORCED, MS_PER_MINUTE, PC_HIGH) + comments explicitly ref config.py / golden.
+  - tests/* (all 6): extended from config import to all new consts (ensured no literals).
+  - docs/architectural-design.md: updated §5 config block + notes on centralizer.
+- Context sims ~15+ (low mostly; one >=80% triggered ps1). Post-edit greps: target literals (398600/6378/260/2.5/24946 etc.) only in config.py (source), added comments, JS mirrors (noted), docs examples (noted), untouched files.
+- Ready for Graphify/push per agent.
+
+This completes the 4-agent parallel fix for the audit bugs (hardcodes, ROCKET, excepts, SECRET, comments).
