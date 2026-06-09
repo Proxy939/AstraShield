@@ -53,8 +53,8 @@ def test_propagate_iss_sanity_on_fixture_states(tmp_path, monkeypatch):
     tl = {
         "meta": {
             "sim_start_utc": DEMO_SIM_START_UTC,
-            "step_seconds": 60,
-            "propagation_days": 7,
+            "step_seconds": PROPAGATION_STEP_SECONDS,
+            "propagation_days": PROPAGATION_DAYS,
         },
         "catalog": catalog,
     }
