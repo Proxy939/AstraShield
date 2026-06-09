@@ -189,11 +189,11 @@
       // Fallback if NaturalEarthII not available (strict offline or asset path) - set baseColor so globe never black
       let tilesEverLoaded = false;
       viewer.scene.globe.tileLoadProgressEvent.addEventListener((count) => {
-        if (count === 0) {
-          // If no tiles loaded (e.g. bundle incomplete), ensure non-black usable globe
-          if (!viewer.scene.globe.baseColor || viewer.scene.globe.baseColor.equals(Cesium.Color.BLACK)) {
-            viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#112233');
-          }
+        if (count > 0) tilesEverLoaded = true;  // tiles did start loading
+        if (count === 0 && !tilesEverLoaded) {
+          // Count reached 0 without any tiles ever loading - bundle likely missing
+          console.warn('[render] No tiles loaded - NaturalEarthII bundle may be missing. Using baseColor fallback.');
+          // baseColor is already set; globe will not appear black
         }
       });
 
