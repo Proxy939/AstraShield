@@ -18,7 +18,6 @@ local LLM session) that is now frozen for byte-identical reproducibility.
 # fully reproducible without any runtime LLM.
 from config import (
     CPA_SIGMA_KM,
-    DEMO_FORCED_NORADS,
     DRIFT_KM_PER_MPS_PER_DAY,
     PC_HIGH_RISK,
     IRIDIUM_33_NORAD,
