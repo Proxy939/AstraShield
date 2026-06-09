@@ -1,17 +1,28 @@
 # AstraShield
 
-**End-to-end orbital collision-avoidance + real SDR ground station (Python 3.11+).**
+**Real-time orbital collision avoidance with ML risk scoring, agentic planning, offline Cesium visualization, and SDR ground station.**
 
-AstraShield ingests CelesTrak data, propagates with SGP4, detects/ranks conjunctions (ML), plans maneuvers (agent), visualizes on offline CesiumJS globe, and decodes live satellite signals via custom hardware.
+AstraShield ingests CelesTrak TLEs, propagates objects with SGP4, detects and ranks conjunctions using XGBoost + SHAP, recommends maneuvers via an agentic planner, visualizes everything on a fully offline CesiumJS 3D globe, and supports live SDR satellite signal decoding with custom hardware.
+
+🌐 **New modern landing page:** Open `web/landing/index.html` directly in any browser (or serve it) for a stunning self-contained experience featuring a live auto-rotating Cesium globe with satellite orbits, animated stats, feature cards, architecture diagram, and tech stack.
 
 ## Quick Start
 
 ```bash
 pip install -r requirements.txt
+
+# Build golden timeline (offline reproducible)
 python -m astrashield build --fixture data/golden/fixtures
+
+# Option 1: View the beautiful new landing page (no server needed)
+# Just open web/landing/index.html in your browser
+
+# Option 2: Run the full interactive demo (Flask + Socket.IO + Cesium globe)
 python -m server
-# open http://127.0.0.1:5000
+# open http://127.0.0.1:5000  (or the main web/index.html served by the backend)
 ```
+
+The new `web/landing/index.html` is a fully self-contained modern landing page (HTML + CSS + Vanilla JS + Cesium via CDN) with live rotating globe, animated counters, features, architecture diagram, and tech stack. Perfect for demos and first impressions.
 
 ## Architecture (Phases 1-10)
 
