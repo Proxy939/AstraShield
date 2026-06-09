@@ -28,6 +28,7 @@ from config import (
     PROPAGATION_STEP_SECONDS,
     POSITIONS_NPY,
     VELOCITIES_NPY,
+    SIM_START_UTC,          # ← ADD (BUG-32)
 )
 
 # Local imports (package context when run as `python -m conjunction`)
@@ -68,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     catalog = tl.get("catalog", [])
     norads: list[int] = [int(c["norad_id"]) for c in catalog]
     meta = tl.get("meta", {})
-    sim_start = meta.get("sim_start_utc", "2026-06-12T00:00:00Z")
+    sim_start = meta.get("sim_start_utc", SIM_START_UTC)
     step_s = int(meta.get("step_seconds", PROPAGATION_STEP_SECONDS))
 
     print(f"Catalog objects: {len(norads)} (order defines array row indices)")
