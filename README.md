@@ -1,4 +1,4 @@
-﻿# AstraShield
+# AstraShield
 
 **End-to-end orbital collision-avoidance system + real SDR ground station.**
 
@@ -12,8 +12,8 @@ AstraShield ingests real catalog data (CelesTrak GP / SATCAT / SOCRATES), propag
 
 ## Repository Structure
 
-- `docs/` â€” design docs and specs
-- `Readme` â€” legacy (see README.md)
+- `docs/` — design docs and specs
+- `Readme` — legacy (see README.md)
 
 ## Getting Started for Teammates
 
@@ -24,4 +24,4 @@ AstraShield ingests real catalog data (CelesTrak GP / SATCAT / SOCRATES), propag
 
 ## License
 
-College project â€” internal for now.
+College project — internal for now.

@@ -26,7 +26,9 @@ from .labels import compute_label, make_labels
 def _risk_score_from_logp(logp: float | np.ndarray) -> np.ndarray:
     """Map log10(Pc) → [0,1] risk_score (higher for larger Pc / higher risk).
 
-    Tuned so a Pc~3.2e-4 (log~-3.5) gives risk ~0.87 to match golden stub example.
+    Uses: np.clip((logp + 7.5) / 5.0, 0.0, 1.0)
+
+    Internal; risk_score enables learned ranking + SHAP (probability_of_collision uses analytic Foster separately).
     """
     # Simple affine map in log space then clip
     # logp around -3.5 → ~0.87 ; -6 → lower
@@ -56,8 +58,7 @@ def attach_scores(
     # probability_of_collision = analytic (Foster) for contract & Phase 6
     analytic_pc = make_labels(events, lookup)
 
-    # risk_score from the ML prediction (enables "learned" + SHAP)
-    risk_scores = _risk_score_from_logp(y_log_pred)
+    risk_scores = _risk_score_from_logp(y_log_pred)  # risk_score from the ML prediction (enables "learned" + SHAP)
 
     for i, ev in enumerate(events):
         ev["probability_of_collision"] = float(analytic_pc[i])
