@@ -15,7 +15,6 @@
   // Real Pc values come from /api/events (golden timeline) or socket; this is just UI bucket.
   // (Use PC_HIGH_RISK name to match config.py)
   const PC_HIGH_RISK = 1e-4;
-  const DEMO_PC_HIGH_RISK = PC_HIGH_RISK;
 
   let currentEvents = [];
   let selectedEventId = null;
