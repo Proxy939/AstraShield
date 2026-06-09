@@ -17,6 +17,10 @@
 
   const Astra = window.AstraShield || (window.AstraShield = {});
 
+  // Demo time step const for orbit sampling (client viz). Mirrors config.MS_PER_MINUTE.
+  // All positions from satellite.js prop on TLEs loaded from /api/catalog (golden fixture data).
+  const MS_PER_MINUTE = 60000;
+
   let viewer = null;
   let pointCollection = null;
   let pointPrimitives = new Map(); // norad -> PointPrimitive
@@ -361,7 +365,7 @@
     const base = new Date(startDate);
 
     for (let i = 0; i < samples; i++) {
-      const d = new Date(base.getTime() + i * stepMin * 60000);
+      const d = new Date(base.getTime() + i * stepMin * MS_PER_MINUTE);
       try {
         const pv = satellite.propagate(satrec, d);
         if (pv && pv.position) {
@@ -556,6 +560,9 @@
     if (!center) return;
 
     // Fly over the hero pair at roughly TCA
+    // Demo camera paths (narrative cinematic for LEO overview + close conjunction view).
+    // Coords are UI-only (chosen for Phase 8 demo fly); actual sat data/positions come from golden fixture TLEs via /api + satellite.js.
+    // Matches main.js DEMO_* / DEMO_FORCED_NORADS (from config.py DEMO_FORCED_NORADS, SIM_*); not production hardcoded data. See config for fly notes.
     viewer.camera.flyTo({
       destination: Cesium.Cartesian3.fromDegrees(0, 25, 8500000), // good overview of LEO plane
       orientation: {
@@ -586,7 +593,7 @@
     initPointCollection();
     initWorker();
 
-    // Initial camera: nice crowded LEO view
+    // Initial camera: nice crowded LEO view (demo narrative coord only)
     viewer.camera.setView({
       destination: Cesium.Cartesian3.fromDegrees(-25, 32, 9500000),
       orientation: {

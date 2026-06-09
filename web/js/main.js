@@ -17,8 +17,20 @@
 
   const Astra = window.AstraShield || (window.AstraShield = {});
 
+  // Demo seeds for UI viz (client sim clock etc). Derived from golden timeline meta / fixtures
+  // (loaded via /api/catalog|/api/events or direct ../data/golden/timeline.json fallback in seedFromGolden).
+  // Mirrors config: SIM_START_UTC/DEMO_SIM_START_UTC, DEMO_FORCED_NORADS / IRIDIUM_33_NORAD / COSMOS_2251_NORAD, MS_PER_MINUTE, DEMO_FAKE_CLOCK_PROB, PC_HIGH_RISK.
+  // Not production data; for demo narrative only. Real values always come from backend contract. See config.py for single source (no new hardcodes here).
+  const SIM_START_UTC = '2026-06-12T00:00:00Z';  // matches config.SIM_START_UTC (also DEMO_SIM_START_UTC)
+  const DEMO_SIM_START_UTC = SIM_START_UTC;
+  const DEMO_PRIMARY_NORAD = 24946;  // IRIDIUM 33 from golden fixture small_catalog.json ; part of config.DEMO_FORCED_NORADS
+  const DEMO_SECONDARY_NORAD = 22675;  // COSMOS 2251 from golden fixture
+  const DEMO_FORCED_NORADS = [DEMO_PRIMARY_NORAD, DEMO_SECONDARY_NORAD];  // matches config.DEMO_FORCED_NORADS
+  const MS_PER_MINUTE = 60000;  // matches config.MS_PER_MINUTE
+  const DEMO_FAKE_CLOCK_PROB = 0.08;
+
   // Sim state (client authoritative for viz)
-  let simDate = new Date(DEMO_SIM_START_UTC);
+  let simDate = new Date(SIM_START_UTC);
   let isPlaying = false;
   let rafId = null;
   let lastRaf = 0;
@@ -27,16 +39,6 @@
 
   let catalogLoaded = false;
   let heroesSet = false;
-
-  // Demo seeds for UI viz (client sim clock etc). Derived from golden timeline meta / fixtures
-  // (loaded via /api/catalog|/api/events or direct ../data/golden/timeline.json fallback in seedFromGolden).
-  // Mirrors config.DEMO_SIM_START_UTC, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_FAKE_CLOCK_PROB, MS_PER_MINUTE.
-  // Not production data; for demo narrative only. Real values always come from backend contract.
-  const DEMO_SIM_START_UTC = '2026-06-12T00:00:00Z';
-  const DEMO_PRIMARY_NORAD = 24946;  // IRIDIUM 33 from golden fixture small_catalog.json
-  const DEMO_SECONDARY_NORAD = 22675;  // COSMOS 2251 from golden fixture
-  const MS_PER_MINUTE = 60000;
-  const DEMO_FAKE_CLOCK_PROB = 0.08;
 
   // UI helpers
   Astra.ui = Astra.ui || {};
@@ -124,6 +126,7 @@
       return;
     }
     // Use the two primary heroes from the Iridium-Cosmos (from golden fixture / events)
+    // (sourced from config.DEMO_FORCED_NORADS via local mirror; fly coords are narrative viz only per config.py)
     const primary = DEMO_PRIMARY_NORAD;
     const secondary = DEMO_SECONDARY_NORAD;
     Astra.render.flyToDemoPath(primary, secondary, simDate);

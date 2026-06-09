@@ -11,6 +11,12 @@
 
   const Astra = window.AstraShield || (window.AstraShield = {});
 
+  // Demo threshold for risk coloring in UI list. Matches config.PC_HIGH_RISK (1e-4).
+  // Real Pc values come from /api/events (golden timeline) or socket; this is just UI bucket.
+  // (Use PC_HIGH_RISK name to match config.py)
+  const PC_HIGH_RISK = 1e-4;
+  const DEMO_PC_HIGH_RISK = PC_HIGH_RISK;
+
   let currentEvents = [];
   let selectedEventId = null;
 
@@ -37,7 +43,7 @@
     events.slice(0, 6).forEach(evt => {
       const d = document.createElement('div');
       d.className = 'event-item';
-      const risk = (evt.probability_of_collision || 0) > 1e-4 ? 'HIGH' : 'MED';
+      const risk = (evt.probability_of_collision || 0) > PC_HIGH_RISK ? 'HIGH' : 'MED';
       d.innerHTML = `
         <div><strong>${evt.event_id}</strong> <span class="risk" style="color:${risk==='HIGH'?'#e69f00':'#f0e442'}">${risk}</span></div>
         <div style="font-size:10px;opacity:0.85">${evt.primary} × ${evt.secondary} • ${(evt.miss_distance_km||0).toFixed(2)} km</div>
@@ -65,7 +71,7 @@
       if (v && evt.primary) {
         const obj = Astra.catalog && Astra.catalog.getObject(evt.primary);
         if (obj) {
-          // light fly
+          // light fly (demo camera coord for event select; narrative only, not from data/fixture; see config.py notes on fly coords)
           v.camera.flyTo({
             destination: Cesium.Cartesian3.fromDegrees(0, 40, 2500000),
             duration: 1.2

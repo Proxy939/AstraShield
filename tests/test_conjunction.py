@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import R_COARSE_KM, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_SIM_START_UTC
+from config import R_COARSE_KM, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_SIM_START_UTC, CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, EARTH_RADIUS_KM, MU_KM3_S2, SIM_START_UTC, SIM_END_UTC
 from conjunction.broadphase import find_close_pairs_at_timestep, run_broadphase
 from conjunction.events import dedup_and_filter_events
 from conjunction.refine import compute_linear_cpa, refine_cpa

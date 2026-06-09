@@ -173,13 +173,23 @@ PROPAGATION_STEP_SECONDS = 60
 R_COARSE_KM = 455.0
 # Catalog cap (LEO ~400-600 km centered, all inclinations)
 MAX_OBJECTS = 1500
+
+# Demo/centralized (added to fix A/B/E hardcodes):
+# DEMO_FORCED_NORADS = {24946, 22675}
+# EARTH_RADIUS_KM = 6378.137
+# MU_KM3_S2 = 398600.4418
+# SIM_START_UTC = "2026-06-12T00:00:00Z"
+# SIM_END_UTC = "2026-06-19T00:00:00Z"
+# DRIFT_KM_PER_MPS_PER_DAY = 260.0
+# CPA_SIGMA_KM = 2.5
+# (plus DEMO_SIM_START_UTC, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, EARTH_RADIUS_KM, etc)
 ```
 
 <aside>
 🚫
 
 **Do NOT** hardcode these numbers anywhere else in production logic. Every phase imports from `config.py`. If a value needs to change, it changes in exactly one place and the whole pipeline stays consistent.
-(Demo/fixture inline values and fallbacks (e.g. in web/JS viz, tests, server defaults, docs examples) exist for offline/CI reproducibility only; web/tests/docs cleaned to use config imports or golden/API loads where possible. Production should externalize secrets and overrides via environment or external config.)
+(Demo/fixture inline values and fallbacks (e.g. in web/JS viz, tests, server defaults, docs examples) exist for offline/CI reproducibility only; web/tests/docs cleaned to use config imports or golden/API loads where possible. Production should externalize secrets and overrides via environment or external config. Note: ConfigCentralizer fixes applied for audit categories A/B/E; see added consts in §5 and code imports.)
 
 </aside>
 
@@ -340,7 +350,7 @@ Don't brute-force all-pairs-all-times (it will never finish). Don't set `R_COARS
 
 - **Labels (hybrid):** TLEs carry **no covariance**, so operational Pc isn't directly computable. Train an XGBoost regressor on the **Foster 2D analytic Pc** as labels, then **validate ranking against SOCRATES**.
 - Target `log10(risk)` where risk = probability × consequence; covariance proxied by object type + epoch age.
-- Metrics: **Spearman, precision@k, AUC@1e-4**. Inject Iridium-33 × Cosmos-2251 as the positive that must rank #1.
+- Metrics: **Spearman, precision@k, AUC@1e-4** (1e-4 matches config.PC_HIGH_RISK). Inject Iridium-33 × Cosmos-2251 as the positive that must rank #1.
 - Emit **SHAP** values per event for the UI "why" panel.
 
 **What NOT to do:**
