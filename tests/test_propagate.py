@@ -84,7 +84,7 @@ def test_propagate_iss_sanity_on_fixture_states(tmp_path, monkeypatch):
     assert speed == approx(7.66, abs=0.2)
 
     # Also direct call to iss sanity func (smoke, uses print but exercises)
-    validate_iss_sanity(positions, norads)
+    validate_iss_sanity(positions, velocities, norads)
 
 
 def test_propagate_validate_vallado_smoke():
