@@ -177,3 +177,70 @@ Project is in verified, clean post-audit state.
 **overall verdict:** VERIFICATION PASS for Data resume chain. All focus files + cross match report Fixed Code + AI Prompts exactly; greps clean (0 bad); BOM gone; side effects removed; single-source held (residue patched); resume subagent fixes held under independent re-read/grep/smoke. No blockers. Evidence: full reads of D:\college\Projects\AstraShield\propagate\propagate.py etc, greps, search_replace on ingest/__main__.py + marker, git actions. Coordinate note to main verifier: Data scope closed clean independently; conj already noted in prior marker entry.
 
 **Data scope close:** Verification of DataDynamics (ingest/propagate/sdr) post-resume complete. Return to Lead.
+
+---
+## Independent Post-Resume Cross-Check — BackendTesterAgent + DataDynamicsAgent (ingest/propagate/sdr/conj scope) — 2026-06-09 (strict independent re-verif)
+**Task:** Strict independent review of full Data scope files for remaining residues or tester-list FAILs not covered in main batch (after resume subagent BUG-02 vel fix + 09/18/19/14/17/13/26/28 etc). Re-read bug report relative; read_file on verifier files + surfaced; grep paths=ingest/|propagate/|sdr/|astrashield/|scripts/ for bad patterns (old sigs, substring TLE, module mkdir, redundant except, raw NORADs/dates in .py logic, etc); smoke imports+calls; if residue: search_replace + *immediate* GitPusher; structured report + todos. Relative only. Coordinate independent.
+
+**Re-read bug report evidence:** Targeted reads (lines 1-400 for legend+BUG-01/02/04/09/13/14/17/18/19/26/28; 1000-1400 for 27/28/32 cross; grep on md for "ingest/|propagate/|sdr/|BUG-0[1-9]|BUG-1[0-9]|BUG-2[0-9]|celestrak|decode|passes|verify_timeline|pipeline.py") surfaced exactly the Data bugs listed + cross-refs (no additional unlisted Data scope bugs beyond 01/02/04/09/13-14/17-19/26/28/32-conj). AI Prompts for fixes matched current code.
+
+**read_file (relative) performed on:** 
+- propagate/propagate.py (full; BUG-02 sig/vel now correct)
+- tests/test_propagate.py (full)
+- sdr/passes.py (full; BUG-09 fix)
+- sdr/decode.py (full; BUG-18)
+- sdr/__init__.py (full; BUG-26)
+- ingest/celestrak.py (full; BUG-01/19)
+- astrashield/pipeline.py (full; BUG-14/28)
+- scripts/verify_timeline.py (full; BUG-13)
+- ingest/__main__.py (full; BUG-17 + residue)
+- ingest/__init__.py (full)
+- config.py (full; BUG-04)
+- + surfaced: propagate/__init__.py, propagate/__main__.py, sdr/serial_link.py, astrashield/__init__.py, astrashield/__main__.py (all clean, no new issues)
+
+**Grep results (path-restricted, 0 bad residues):**
+- path=ingest/|propagate/|sdr/|astrashield/|scripts/  "24946|22675" : 9 hits total — ONLY in comments/docstrings (e.g. ingest/__main__.py:9 "Iridium-33 (24946)", celestrak.py:20 "was {24946, 22675}", astrashield/pipeline.py:50-58 TLE data strings + 264/331 docstring narrative) + 0 in propagate/sdr/scripts; NO logic sets/comparisons/assigns (all use IRIDIUM_33_NORAD etc from config or DEMO_FORCED)
+- path=... "2026-06-1[2-9]" : 4 hits — ONLY sdr/decode.py:53 (sample filename data "sample_noaa19_iq_2026-06-12.wav"), astrashield/pipeline.py:68-69 DEMO_SDR + 285 golden stub tca (data, not sim meta); 0 hits in ingest/propagate/sdr/scripts for meta "sim_start_utc" etc literals
+- "str\(norad\) in ln|in ln:" (substring): 0 hits (sdr/passes.py now 104: "tle_norad = ln[2:7].strip()")
+- "SDR_SAMPLES_DIR\.mkdir|mkdir.*parents.*sdr" top-level: 0 (decode.py:50 inside def _ensure_sdr_dir only; __init__ comment guards)
+- "except \(.*Exception|except \(ValueError, TypeError, ZeroDivisionError, AttributeError, Exception\)" : 0 hits
+- old fstring URL "{{https| f\"\{|f'\{ " : 0 in ingest/celestrak.py (now 91/98: clean f"https://celestrak.org/...")
+- old validate sig "validate_iss_sanity\(pos|validate_iss_sanity\(positions|v0 = pos|speed = float\(np\.linalg\.norm\(pos|def validate_iss_sanity\(pos: np.ndarray, norads" : only historical in md report; 0 in propagate/propagate.py or tests/ (now 3-arg + vel pass)
+- sim meta literals e.g. "sim_start_utc":\s*"202|"step_seconds":\s*60 : 0 in py logic (use imported consts)
+- cross-grep path=conjunction/ for same: 0 (confirms prior conj verif)
+
+**Smoke for Data imports + key calls:**
+- python -c "import config; import ingest.celestrak as ic; import propagate.propagate as pp; import sdr; from sdr.passes import get_predicted_passes; from sdr.decode import decode_pipeline, _ensure_sdr_dir; import astrashield.pipeline as ap; from scripts.verify_timeline import main as vmain; ..." → All PASS. Outputs: config consts correct (SIM_START='2026-06-12T00:00:00Z', NORADs 24946/22675, PC=1e-4 etc); FORCED_NORADS from config; sdr import (no side-effect); get_predicted_passes()=30; decode=stub; etc.
+- BOM check: python bytes[:3] != efbbbf → True (no BOM)
+- pytest tests/test_propagate.py -q --tb=no → 4 passed (0.13s) — exercises validate_iss_sanity(...,vel,...) + config-driven grid/ISS
+
+**Per-bug/module status (incl. cross main batch resume fixes):**
+- ingest/celestrak.py (BUG-01,19 + centralize): PASS (URLs fixed; except simplified; FORCED=DEMO_FORCED; no other)
+- ingest/__main__.py (BUG-17 + 28 cross residue): PASS (imports PC/SCREEN/SIM_*/PROP_*; skeleton uses consts w/ "FIXED (BUG-17 + cross-28 residue)" comment; no literals)
+- ingest/__init__.py: PASS (docstrings narrative only)
+- propagate/propagate.py (BUG-02 + centralize): PASS (validate_iss_sanity(pos,vel,norads) exact; v0=vel; speed=norm(v0); run_propagation passes v; uses SIM_*/EARTH etc from config)
+- tests/test_propagate.py: PASS (calls 3-arg; imports config all consts; 4/4 pytest)
+- propagate/__main__.py + __init__.py: PASS
+- sdr/passes.py (BUG-09 + centralize): PASS (exact positional TLE match; uses EARTH/SIM from config or fallback; _FALLBACK data only)
+- sdr/decode.py (BUG-18): PASS (mkdir in _ensure only; called from pipeline funcs + ifmain)
+- sdr/__init__.py (BUG-26): PASS (decode/serial removed; explicit comment "prevents mkdir side-effect on any `import sdr`"; only passes reexport)
+- sdr/serial_link.py: PASS (no Data bugs surfaced; guarded excepts specific)
+- astrashield/pipeline.py (BUG-14/28): PASS (full imports NORAD/SIM/PROP; _write_skeleton uses consts; ir_pair={IRIDIUM...,COSMOS...}; DEMO_CATALOG TLEs+DEMO_SDR+stub are intended data; verify uses consts)
+- astrashield/__main__.py + __init__.py: PASS
+- scripts/verify_timeline.py (BUG-13): PASS (sys.path + from config import ... as ; comment "BUG-13 fix"; no literals)
+- config.py (BUG-04): PASS (no BOM; single source for all: DEMO_*, SIM_*, NORAD_*, etc.)
+- conj cross (BUG-15/32): PASS (0 raw NORAD/date literals in conjunction/; imports/aliases held)
+
+**any fixes+pushed this round:** 0 (no new residue or FAIL found during independent verif; all matched report "Fixed Code" + AI Prompts + AUDIT batch state exactly). No search_replace executed on py files. (Prior residue in ingest/__main__ skeleton already resolved in batch.)
+
+**new bugs?** None in strict Data scope review (ingest/propagate/sdr/astrashield/scripts + conj cross). No tester-list FAILs remaining. Deep scan bad patterns: 0 residues.
+
+**PASS/FAIL per:** All listed modules/bugs: PASS. Overall: VERIFICATION PASS for Data scope. No blockers. Resume subagent fixes held under independent cross-check.
+
+**Evidence:** Absolute/relative paths in reads (D:\college\Projects\AstraShield\propagate\propagate.py:128 etc), grep outputs (0 bad), smoke stdout (imports PASS, pytest .... 4 passed), BOM check, this marker. Full line-by-line vs report.
+
+**Coordinate with main batch verifier (independent):** Data scope (ingest/prop/sdr/conj) closed clean independently; no residues vs main batch. Conj noted prior. Recommend main close + full pipeline smoke (build --fixture + verify_timeline + pytest).
+
+**overall verdict:** VERIFICATION PASS for Data scope.
+
+**Data scope close (this independent run):** Review complete. Evidence + verdict returned to help close. Todos updated.
