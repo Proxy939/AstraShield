@@ -55,7 +55,7 @@ def main(port: int = 5000) -> int:
     print("  clock, conjunction_alert, recommendation, sdr_pass, state_summary")
     print()
     print("Web UI (same-origin):")
-    print(f"  http://{host}:{port}/   (will serve web/index.html when Phase 8 present)")
+    print(f"  {{http://{host}:{port}/   (will serve web/index.html when Phase 8 present)}}")
     print()
     print(f"Starting on http://{host}:{port} ... (Ctrl+C to stop)")
     print("=" * 60)
