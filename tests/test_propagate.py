@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, EARTH_RADIUS_KM, MU_KM3_S2, PROPAGATION_DAYS, PROPAGATION_STEP_SECONDS, DEMO_SIM_START_UTC, SIM_START_UTC, SIM_END_UTC
+from config import EARTH_RADIUS_KM, DEMO_SIM_START_UTC, PROPAGATION_DAYS, PROPAGATION_STEP_SECONDS
 from propagate.propagate import (
     VALLADO_CASES,
     load_catalog,

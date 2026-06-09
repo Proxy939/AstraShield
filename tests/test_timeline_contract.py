@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from pytest import approx
 
-from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM, DEMO_SIM_START_UTC, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, EARTH_RADIUS_KM, MU_KM3_S2, SIM_START_UTC, SIM_END_UTC
+from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM
 from server.timeline import (
     TIMELINE_PATH,
     get_catalog,

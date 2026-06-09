@@ -54,7 +54,9 @@ def plan_maneuvers(
         # in an interactive narration session (outside build).
         # For timeline generation we deliberately fall through to the
         # deterministic rule-based implementation below.
-        print("live LLM is disabled in the build path and the rule-based planner is being used instead")  # one-line warning per NEW-BUG-44 AI Prompt
+        print("[planner] WARNING: use_live_llm=True was passed but live LLM is disabled "
+              "in the build path (see architectural-design.md §6). "
+              "Using deterministic rule-based+trace planner.")
 
     events: list[dict] = timeline.get("events", []) or []
     catalog: list[dict] = timeline.get("catalog", []) or []
