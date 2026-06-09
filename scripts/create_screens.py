@@ -69,67 +69,67 @@ def get_standardized_sidebar(active_phase_id, is_cesium_globe=False):
     links = [
         {
             "id": "phase_1",
-            "name": "Phase 01: Pre-Launch",
+            "name": "Pre-Launch",
             "icon": "rocket_launch",
             "href": f"{prefix}phase_1_foundation_configuration/index.html"
         },
         {
             "id": "phase_2",
-            "name": "Phase 02: Ascent",
+            "name": "Ascent",
             "icon": "altitude",
             "href": f"{prefix}phase_2_data_ingestion_curation/index.html"
         },
         {
             "id": "phase_3",
-            "name": "Phase 03: Injection",
+            "name": "Injection",
             "icon": "hub",
             "href": f"{prefix}phase_3_orbit_propagation/index.html"
         },
         {
             "id": "phase_4",
-            "name": "Phase 04: Conjunction",
+            "name": "Conjunction",
             "icon": "cognition",
             "href": f"{prefix}phase_4_conjunction_detection/index.html"
         },
         {
             "id": "phase_5",
-            "name": "Phase 05: Station-Keep",
+            "name": "Station-Keep",
             "icon": "radar",
             "href": f"{prefix}phase_5_ml_collision_risk_prediction/index.html"
         },
         {
             "id": "phase_6",
-            "name": "Phase 06: Avoidance",
+            "name": "Avoidance",
             "icon": "warning",
             "href": f"{prefix}phase_6_agentic_maneuver_planner/index.html"
         },
         {
             "id": "phase_7",
-            "name": "Phase 07: Monitoring",
+            "name": "Monitoring",
             "icon": "query_stats",
             "href": f"{prefix}phase_7_backend_real_time_monitor/index.html"
         },
         {
             "id": "phase_8_globe",
-            "name": "Phase 08: Globe",
+            "name": "Globe",
             "icon": "public",
             "href": globe_link
         },
         {
             "id": "phase_8b",
-            "name": "Phase 08b: Impact",
+            "name": "Impact",
             "icon": "explosion",
             "href": f"{prefix}phase_8_collision_impact_view_simulation/index.html"
         },
         {
             "id": "phase_9",
-            "name": "Phase 09: Recovery",
+            "name": "Recovery",
             "icon": "settings_backup_restore",
             "href": f"{prefix}phase_9_sdr_ground_station_monitor/index.html"
         },
         {
             "id": "phase_10",
-            "name": "Phase 10: EOL",
+            "name": "EOL",
             "icon": "delete_sweep",
             "href": f"{prefix}phase_10_integration_demo_dashboard/index.html"
         }
