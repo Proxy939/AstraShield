@@ -1,7 +1,8 @@
 """Validation helpers for Phase 4 (Conjunction Detection).
 
 Per Definition of Done: deterministic event list where the injected Iridium-Cosmos
-(config.IRIDIUM_33_NORAD x COSMOS_2251_NORAD) appears with sub-km miss_distance and ~11.7 km/s relative velocity.
+(IRIDIUM, COSMOS) appears with sub-km miss_distance and ~11.7 km/s relative velocity.
+(Aliases imported from config; follows BUG-15 + post-resume ancillary literal cleanup for config single-source.)
 """
 
 import json
