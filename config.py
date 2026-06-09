@@ -5,7 +5,7 @@ SCREEN_DISTANCE_KM = 5.0
 
 # Catalog curation filters
 ALTITUDE_FILTER_KM = 50.0
-INCLINATION_FILTER_DEG = 5.0
+
 
 # Propagation
 PROPAGATION_DAYS = 7
