@@ -1,7 +1,7 @@
 """Validation helpers for Phase 4 (Conjunction Detection).
 
 Per Definition of Done: deterministic event list where the injected Iridium-Cosmos
-(24946, 22675) appears with sub-km miss_distance and ~11.7 km/s relative velocity.
+(config.IRIDIUM_33_NORAD x COSMOS_2251_NORAD) appears with sub-km miss_distance and ~11.7 km/s relative velocity.
 """
 
 import json
@@ -41,7 +41,7 @@ def validate_conjunctions(timeline_path: str = "data/golden/timeline.json") -> b
             break
 
     if not found:
-        print("validate: ERROR - Iridium-Cosmos (24946 x 22675) conjunction NOT present in events")
+        print(f"validate: ERROR - Iridium-Cosmos ({IRIDIUM} x {COSMOS}) conjunction NOT present in events")
     return found
 
 
