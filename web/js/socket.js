@@ -22,8 +22,14 @@
     state_summary: []
   };
 
+  let connectRetries = 0;
   function connect() {
     if (typeof io === 'undefined') {
+      if (connectRetries < 20) {
+        connectRetries++;
+        setTimeout(connect, 100);
+        return;
+      }
       console.warn('[socket] Socket.IO client not loaded (ok for file:// direct open or pre-backend). Using mock emitter.');
       // Provide a mock for standalone testing of frontend against stub timeline
       Astra._mockSocket = true;

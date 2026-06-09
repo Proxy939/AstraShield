@@ -35,18 +35,7 @@
   document.head.appendChild(s);
 })();
 </script>
-<script>
-  (function() {
-    var s = document.createElement('script');
-    s.src = '/socket.io/socket.io.js';
-    s.onerror = function() {
-      var s2 = document.createElement('script');
-      s2.src = 'https://cdn.socket.io/4.7.5/socket.io.min.js';
-      document.head.appendChild(s2);
-    };
-    document.head.appendChild(s);
-  })();
-</script>
+<script src="../assets/socket.io.min.js"></script>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -233,6 +222,10 @@
 <a class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150" href="code.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="query_stats" data-weight="fill">query_stats</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 08: Monitoring (Globe)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href="../assets/screens/phase_8_collision_impact_view_simulation/index.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="explosion">explosion</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 08b: Impact</span>
 </a>
 <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_9_sdr_ground_station_monitor/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="settings_backup_restore">settings_backup_restore</span>

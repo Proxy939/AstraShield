@@ -32,9 +32,9 @@ def main(port: int = 5000) -> int:
           (Production: externalize via env/CLI; demo values from fixture.)
     """
     print("=" * 60)
-    print("AstraShield Phase 7 — Flask + Socket.IO Backend")
+    print("AstraShield Phase 7 - Flask + Socket.IO Backend")
     print("=" * 60)
-    print("  (async_mode='threading' — NOT eventlet)")
+    print("  (async_mode='threading' - NOT eventlet)")
     print("  timeline.json is read-only for this process")
     print()
 
@@ -51,7 +51,7 @@ def main(port: int = 5000) -> int:
     print(f"  GET  http://{host}:{port}/api/sdr/passes")
     print(f"  POST http://{host}:{port}/api/simulate_maneuver")
     print()
-    print("Socket.IO server→client events (on connect + scripted replay):")
+    print("Socket.IO server -> client events (on connect + scripted replay):")
     print("  clock, conjunction_alert, recommendation, sdr_pass, state_summary")
     print()
     print("Web UI (same-origin):")
