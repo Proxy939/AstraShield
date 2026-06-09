@@ -8,6 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Custom CSS and local CesiumJS + satellite.js for offline compliance -->
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../assets/cesium/Build/Cesium/Widgets/widgets.css">
+<script src="../assets/cesium/Build/Cesium/Cesium.js"></script>
+<script src="../assets/satellite.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
+    Cesium.buildModuleUrl.setBaseUrl('../assets/cesium/Build/Cesium/');
+    if (Cesium.Ion) Cesium.Ion.defaultAccessToken = '';
+  }
+</script>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -142,11 +154,8 @@
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md h-screen w-screen overflow-hidden antialiased flex">
-<!-- Mock 3D Canvas / Background -->
-<div class="mock-3d-bg w-full h-full absolute inset-0">
-<!-- Placeholder for actual 3D rendering canvas -->
-<img alt="Deep space starfield rendering." class="w-full h-full object-cover opacity-30 mix-blend-screen" data-alt="A highly detailed cinematic 3D rendering of a deep space starfield with a subtle, glowing earth limb visible at the bottom edge. The aesthetic is 'Mission Control Modern', featuring dark slate space backgrounds punctuated by pinpoint stars and faint atmospheric glows. The lighting is dramatic and high-contrast, designed to serve as a backdrop for high-tech telemetry data overlays." src="https://lh3.googleusercontent.com/aida/AP1WRLu0VnXBusfNJtIQqeWWoQK2ozybz8Fo5eEM7nmLnWX3XMB_bPv7F5EVJjGkCcKgm5i3x04_VpoRktJNS7mRIH_Jj_oEUvDLJkFR4SIcFgtGdrae_5cLM2sK7r_bStlJvdOy-kZ0qBP7mCqkUex8btgzvGgtjUqNzD25tnt0wschF1V8VpXPmh2E5E8qowFQl3GDqewgCMQ_Qpne-Sf7Hq2PyyYLDFjgvtne-5dtI709gM96Ap4ONGcVXNE"/>
-</div>
+<!-- Actual 3D rendering canvas -->
+<div id="cesiumContainer" class="w-full h-full absolute inset-0 z-0"></div>
 <div class="absolute inset-0 grid-overlay z-0"></div>
 <div class="absolute inset-0 bg-gradient-to-t from-deep-slate/80 via-transparent to-deep-slate/50 pointer-events-none z-0"></div>
 <!-- SideNavBar (Shared Component) -->
@@ -165,44 +174,44 @@
             EMERGENCY MANEUVER
         </button>
 <div class="flex-1 overflow-y-auto pr-2 space-y-1">
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_1_foundation_configuration/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_1_foundation_configuration/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="rocket_launch">rocket_launch</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 01: Pre-Launch</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_2_data_ingestion_curation/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_2_data_ingestion_curation/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="altitude">altitude</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 02: Ascent</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_3_orbit_propagation/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_3_orbit_propagation/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 03: Injection</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_4_conjunction_detection/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_4_conjunction_detection/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="space_dashboard">space_dashboard</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 04: Deployment</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_5_ml_collision_risk_prediction/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_5_ml_collision_risk_prediction/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="radar">radar</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 05: Station-Keep</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_6_agentic_maneuver_planner/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_6_agentic_maneuver_planner/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="collision">cognition</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 06: Conjunction</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_7_backend_real_time_monitor/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_7_backend_real_time_monitor/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 07: Avoidance</span>
 </a>
 <!-- ACTIVE TAB -->
-<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_8_3d_visualization_cesiumjs_sync_navigation/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150" target="_blank" href="code.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="query_stats" data-weight="fill">query_stats</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 08: Monitoring</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_9_sdr_ground_station_monitor/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_9_sdr_ground_station_monitor/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="settings_backup_restore">settings_backup_restore</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 09: Recovery</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_10_integration_demo_dashboard/screen.png">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" target="_blank" href="../assets/screens/phase_10_integration_demo_dashboard/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="delete_sweep">delete_sweep</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 10: EOL</span>
 </a>
@@ -227,7 +236,7 @@
 <div class="hidden md:flex items-center space-x-6 mr-4">
 <div class="font-telemetry-data text-telemetry-data text-on-surface-variant flex flex-col items-center justify-center h-full pt-1">
 <span class="text-[10px] uppercase opacity-50 tracking-widest leading-none mb-1">UTC TIME</span>
-<span class="" id="utc-clock">2026-06-09 14:24:27Z</span>
+<span class="" id="sim-time">2026-06-09 14:24:27Z</span>
 </div>
 </div>
 <button class="p-2 text-on-surface-variant hover:bg-secondary-container/20 hover:text-surface-tint rounded transition-all duration-300">
@@ -275,67 +284,52 @@
 </div>
 <div class="flex justify-between font-telemetry-data text-telemetry-data text-sm">
 <span class="text-on-surface-variant">Catalog Size</span>
-<span class="text-primary">24,591 obj</span>
+<span class="text-primary" id="catalog-count">0</span>
+<div id="catalog-summary" style="display:none"></div>
 </div>
 <div class="flex justify-between font-telemetry-data text-telemetry-data text-[10px] pt-2 border-t border-outline-variant/20"><span class="text-on-surface-variant uppercase">SATELLITE.JS PROPAGATION</span><span class="text-cyber-lime animate-pulse">ACTIVE</span></div></div>
 </div>
-<!-- Conjunction Target Info -->
-<div class="glass-panel rounded-lg p-4 pointer-events-auto flex flex-col relative overflow-hidden flex-1">
-<div class="absolute left-0 top-0 bottom-0 w-1 bg-pulsar-red pulse-ring"></div>
-<div class="flex items-center gap-2 mb-4 pl-2">
-<span class="material-symbols-outlined text-pulsar-red" data-icon="warning">warning</span>
-<h2 class="font-headline-md text-headline-md text-pulsar-red">HIGH RISK</h2>
-</div>
-<div class="pl-2 flex-1">
-<div class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest mb-1">Primary Asset</div>
-<div class="font-telemetry-data text-telemetry-data text-lg text-primary mb-4 border-b border-outline-variant/30 pb-2">NORAD 24946 (IRIDIUM 33)</div>
-<div class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest mb-1">Secondary Object</div>
-<div class="font-telemetry-data text-telemetry-data text-lg text-solar-orange mb-4 border-b border-outline-variant/30 pb-2">NORAD 22675 (COSMOS 2251)</div>
-<div class="bg-surface-container-highest/50 rounded p-3 mt-4">
-<div class="flex justify-between font-telemetry-data text-telemetry-data mb-2">
-<span class="text-on-surface-variant text-sm">TCA</span>
-<span class="text-pulsar-red font-bold">T-00:14:32</span>
-</div>
-<div class="flex justify-between font-telemetry-data text-telemetry-data mb-2">
-<span class="text-on-surface-variant text-sm">Miss Distance</span>
-<span class="text-primary">142.5 m</span>
-</div>
-<div class="flex justify-between font-telemetry-data text-telemetry-data mb-2">
-<span class="text-on-surface-variant text-sm">Pc (Prob Collision)</span>
-<span class="text-pulsar-red">1.4e-3</span>
-</div>
-<div class="flex justify-between font-telemetry-data text-telemetry-data">
-<span class="text-on-surface-variant text-sm">Rel Velocity</span>
-<span class="text-primary">14.7 km/s</span>
-</div>
-</div>
-</div>
+<!-- Active Conjunctions List -->
+<div class="glass-panel rounded-lg p-4 pointer-events-auto flex flex-col relative overflow-hidden flex-1 max-h-[350px]">
+  <div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-lime"></div>
+  <div class="flex items-center gap-2 mb-3 pl-2">
+    <span class="material-symbols-outlined text-cyber-lime" data-icon="cognition">cognition</span>
+    <h2 class="font-status-label text-status-label text-cyber-lime uppercase tracking-widest">Active Events</h2>
+  </div>
+  <div class="pl-2 flex-1 flex flex-col overflow-hidden">
+    <div id="event-list" class="space-y-2 overflow-y-auto pr-1 flex-1 text-xs text-on-surface-variant">
+      Loading via /api/events...
+    </div>
+  </div>
 </div>
 </div>
 <!-- Center Empty Space for 3D View -->
 <div class="md:col-span-6 pointer-events-none flex items-end justify-center pb-8">
 <!-- Playback Controls (Bottom Center) -->
 <div class="glass-panel rounded-full px-6 py-3 pointer-events-auto flex items-center gap-6 shadow-2xl">
-<button class="text-on-surface-variant hover:text-primary transition-colors">
+<button id="btn-reset" class="text-on-surface-variant hover:text-primary transition-colors" title="Reset Simulation">
 <span class="material-symbols-outlined text-[24px]" data-icon="fast_rewind">fast_rewind</span>
 </button>
-<button class="hover:text-primary transition-colors text-primary">
+<button id="btn-play" class="hover:text-primary transition-colors text-primary" title="Play Simulation">
 <span class="material-symbols-outlined text-[24px]" data-icon="play_arrow">play_arrow</span>
 </button>
-<button class="text-on-surface-variant hover:text-primary transition-colors">
+<button id="btn-pause" class="hover:text-primary transition-colors text-primary" style="opacity: 0.5;" title="Pause Simulation">
+<span class="material-symbols-outlined text-[24px]" data-icon="pause">pause</span>
+</button>
+<button id="btn-step" class="text-on-surface-variant hover:text-primary transition-colors" title="Step +1m">
 <span class="material-symbols-outlined text-[24px]" data-icon="fast_forward">fast_forward</span>
 </button>
 <div class="h-6 w-px bg-outline-variant/50 mx-2"></div>
 <div class="flex items-center gap-3 font-telemetry-data text-telemetry-data text-primary"><span class="text-xs text-on-surface-variant uppercase">Rate:</span><button class="hover:text-white transition-colors flex items-center gap-1">5x <span class="material-symbols-outlined text-[12px]">expand_more</span></button></div>
 <div class="h-6 w-px bg-outline-variant/50 mx-2"></div>
-<button class="text-cyber-lime hover:text-white transition-colors text-sm font-status-label tracking-widest flex items-center gap-1 animate-pulse" style="text-shadow: 0 0 8px rgba(204, 255, 0, 0.5);">
+<button id="btn-demo" class="text-cyber-lime hover:text-white transition-colors text-sm font-status-label tracking-widest flex items-center gap-1 animate-pulse" style="text-shadow: 0 0 8px rgba(204, 255, 0, 0.5);" title="Demo Camera Fly">
 <span class="material-symbols-outlined text-[16px]" data-icon="my_location">my_location</span>
                         SYNC REALTIME
                     </button>
 </div>
 </div>
 <!-- Right HUD Panel: View Controls & Telemetry -->
-<div class="md:col-span-3 flex flex-col gap-panel-gap pointer-events-none">
+<div class="md:col-span-3 flex flex-col gap-panel-gap pointer-events-none h-full overflow-y-auto pb-6 pr-1">
 <!-- View Layers -->
 <div class="glass-panel rounded-lg p-4 pointer-events-auto">
 <h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest mb-3 border-b border-outline-variant/30 pb-2">Viewport Layers</h2>
@@ -358,8 +352,29 @@
 </label>
 </div>
 </div>
+
+<!-- Why this risk? (SHAP Explainability) -->
+<div class="glass-panel rounded-lg p-4 pointer-events-auto flex flex-col" id="why-panel">
+  <h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest mb-3 border-b border-outline-variant/30 pb-2">Why This Risk? (SHAP)</h2>
+  <div id="why-content" class="text-sm">
+    <div id="shap-details" class="space-y-2 text-xs text-on-surface-variant">Select or receive an event to see feature attributions.</div>
+  </div>
+</div>
+
+<!-- Maneuver Recommendation -->
+<div class="glass-panel rounded-lg p-4 pointer-events-auto flex flex-col" id="maneuver-panel">
+  <h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest mb-3 border-b border-outline-variant/30 pb-2">Maneuver Recommendation</h2>
+  <div id="maneuver-content" class="text-sm space-y-2 text-xs text-on-surface-variant">
+    <div>No recommendation yet.</div>
+  </div>
+  <button id="btn-simulate-maneuver" disabled class="w-full mt-4 py-2 px-4 border border-cyber-lime text-cyber-lime font-telemetry-data text-sm uppercase hover:bg-cyber-lime/10 transition-colors flex items-center justify-center gap-2 rounded">
+    Simulate Avoidance Burn
+  </button>
+  <div id="maneuver-result" class="mt-2 text-xs text-on-surface-variant opacity-80"></div>
+</div>
+
 <!-- Live State Vector Feed -->
-<div class="glass-panel rounded-lg p-4 pointer-events-auto flex-1 flex flex-col">
+<div class="glass-panel rounded-lg p-4 pointer-events-auto flex flex-col min-h-[180px]">
 <div class="flex justify-between items-end border-b border-outline-variant/30 pb-2 mb-3">
 <h2 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest">Live State Vectors (ECI)</h2>
 <span class="material-symbols-outlined text-[16px] text-cyber-lime animate-pulse" data-icon="sensors">sensors</span>
@@ -379,15 +394,12 @@
 </div>
 </div>
 </main>
-<script>
-        // Simple clock update
-        function updateClock() {
-            const now = new Date();
-            const utcString = now.toISOString().replace('T', ' ').substring(0, 19) + 'Z';
-            const clockEl = document.getElementById('utc-clock');
-            if(clockEl) clockEl.textContent = utcString;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-    </script>
+<div id="toast-container" style="position:absolute;bottom:70px;left:50%;transform:translateX(-50%);z-index:1100"></div>
+<script src="../js/socket.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/render.js"></script>
+<script src="../js/events.js"></script>
+<script src="../js/recommendation.js"></script>
+<script src="../js/maneuver.js"></script>
+<script src="../js/main.js"></script>
 </body></html>

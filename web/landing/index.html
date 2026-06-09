@@ -8,9 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <!-- Cesium 1.117 via CDN (as specified) -->
-  <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css">
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js"></script>
+  <!-- Cesium 1.117 via local bundle -->
+  <link rel="stylesheet" href="../assets/cesium/Build/Cesium/Widgets/widgets.css">
+  <script src="../assets/cesium/Build/Cesium/Cesium.js"></script>
+  <script>
+    if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
+      Cesium.buildModuleUrl.setBaseUrl('../assets/cesium/Build/Cesium/');
+      if (Cesium.Ion) Cesium.Ion.defaultAccessToken = '';
+    }
+  </script>
+
   <style>
     :root {
       --bg: #0a0f1c;

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Phase 06: Conjunction (Agentic Planner) - AstraShield</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <style>
+        .glass-panel {
+            background-color: rgba(232, 232, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(122, 122, 255, 0.3);
+        }
+        .grid-overlay {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(145, 143, 160, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(145, 143, 160, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-[#131318] text-[#e4e1e9] font-body-md h-screen w-screen overflow-hidden antialiased flex flex-col justify-center items-center relative grid-overlay">
+    <div class="glass-panel rounded-xl p-8 max-w-2xl w-full mx-4 shadow-2xl relative z-10">
+        <div class="flex items-center gap-4 mb-6 border-b border-outline-variant/30 pb-4">
+            <div class="w-12 h-12 rounded bg-[#8283ff] flex items-center justify-center text-xl">🤖</div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-white">Phase 06: Conjunction (Agentic Planner)</h1>
+                <p class="text-xs text-[#ccff00] font-mono tracking-widest uppercase">System Interface • PLANNING</p>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <p class="text-sm text-[#c7c4d6] leading-relaxed">An autonomous AI planner that evaluates high-risk conjunction events and proposes safe, fuel-efficient avoidance maneuvers. Generates rationales for maneuver direction and burn timings.</p>
+            <div class="bg-[#1f1f25] rounded p-4 font-mono text-xs text-[#c1c1ff] space-y-2 border border-outline-variant/10">
+                <div class="text-[#918fa0]">// System Diagnostics:</div>
+                <div>> STATUS: PLANNING</div>
+                <div>> VERSION: 1.0.0</div>
+                <div>> TELEMETRY: Nominal</div>
+                <div>> DEPENDENCY_CHECK: PASS</div>
+                <div>> SOLVER: Maneuver Planner v1</div>
+<div>> OPTIMIZATION: Fuel-Optimal Delta-V</div>
+<div>> burn_directions: ['along-track', 'cross-track']</div>
+<div>> CONVERGENCE: SUCCESS (0.05m/s)</div>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/20 flex justify-between items-center text-xs text-[#918fa0]">
+                <span>AstraShield Command Center</span>
+                <span class="font-mono text-[#ccff00]">LIVE FEED</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
