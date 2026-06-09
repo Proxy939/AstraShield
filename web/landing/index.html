@@ -276,6 +276,50 @@
       border-color: var(--cyan);
     }
 
+    /* Stats Bar - glass cards with animated counters (triggered by IntersectionObserver) */
+    .stats {
+      padding: 64px 0 56px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .stat-card {
+      padding: 28px 18px;
+      text-align: center;
+      border-radius: var(--radius);
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+    }
+    .stat-number {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 38px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.05;
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .stat-number { font-size: 32px; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
     /* Placeholder for remaining sections (replaced incrementally by FrontendVizAgent) */
     .placeholder-section {
       padding: 120px 0;
