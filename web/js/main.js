@@ -211,9 +211,9 @@
       });
 
       Astra.socket.on('state_summary', (s) => {
-        if (s && s.catalog_count) {
+        if (s && s.num_catalog) {
           const c = document.getElementById('catalog-count');
-          if (c) c.textContent = s.catalog_count;
+          if (c) c.textContent = s.num_catalog;
         }
       });
     }
