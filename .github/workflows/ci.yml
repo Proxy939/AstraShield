@@ -24,6 +24,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Setup satellite bundle (real satellite.js for globe, not the stub placeholder)
+        run: |
+          # BUG-31: CI had no setup step; stub caused all 1,500+ catalog objects to same fixed point (x:0,y:0,z:6371+400).
+          # Ensure real bundle is downloaded (matches setup_cesium.sh + BUNDLE_INSTRUCTIONS).
+          # This makes globe show real propagated catalog (satellite.twoline2satrec + propagate etc).
+          echo "Downloading real satellite.js@4.1.4 min (overwrites stub in web/assets/satellite.min.js)"
+          curl -fL --retry 3 -o web/assets/satellite.min.js "https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js"
+          ls -l web/assets/satellite.min.js || true
+          # Quick sanity (real file starts with actual code, not the placeholder comment)
+          head -c 100 web/assets/satellite.min.js | cat
+
       - name: Run offline build on golden fixture (Phases 2-6)
         run: python -m astrashield build --fixture data/golden/fixtures
 
