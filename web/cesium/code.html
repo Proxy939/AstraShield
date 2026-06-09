@@ -402,6 +402,30 @@
 </div>
 </main>
 <div id="toast-container" style="position:absolute;bottom:70px;left:50%;transform:translateX(-50%);z-index:1100"></div>
+
+<!-- Phase overlay iframe for in-place nav (Fix BUG-02 per bug report, avoids new tabs + tiny boxes) -->
+<div id="phase-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0e0e13; flex-direction:column;">
+  <div style="height:44px; background:#1b1b20; border-bottom:1px solid #464554; display:flex; align-items:center; padding:0 16px; gap:12px;">
+    <button onclick="closePhaseOverlay()" style="background:#35343a; border:none; color:#e4e1e9; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-family:monospace;">
+      ← Back to Globe
+    </button>
+    <span id="phase-overlay-title" style="font-family:monospace; font-size:11px; color:#ccff00; text-transform:uppercase; letter-spacing:2px;"></span>
+  </div>
+  <iframe id="phase-iframe" style="flex:1; border:none; width:100%; height:100%;"></iframe>
+</div>
+
+<script>
+  function openPhaseOverlay(url, title) {
+    document.getElementById('phase-iframe').src = url;
+    document.getElementById('phase-overlay-title').textContent = title;
+    const ov = document.getElementById('phase-overlay');
+    ov.style.display = 'flex';
+  }
+  function closePhaseOverlay() {
+    document.getElementById('phase-overlay').style.display = 'none';
+    document.getElementById('phase-iframe').src = '';
+  }
+</script>
 <script src="../js/socket.js"></script>
 <script src="../js/catalog.js"></script>
 <script src="../js/render.js"></script>
