@@ -17,15 +17,12 @@ local LLM session) that is now frozen for byte-identical reproducibility.
 # This rationale was authored to be high-quality, physics-grounded, and
 # fully reproducible without any runtime LLM.
 from config import (
-    CPA_SIGMA_KM,
-    DEMO_FORCED_NORADS,
-    DRIFT_KM_PER_MPS_PER_DAY,
-    PC_HIGH_RISK,
-    IRIDIUM_33_NORAD, COSMOS_2251_NORAD,   # ← added per exact AI Prompt for BUG-27
+    CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK,
+    IRIDIUM_33_NORAD, COSMOS_2251_NORAD,   # ← import the specific constants
 )
 
-# Removed the _norads = sorted(DEMO_FORCED_NORADS) / _irid / _cos lines entirely (they swapped IDs due to sort order).
-# Use the named constants directly from config (IRIDIUM_33_NORAD=24946, COSMOS_2251_NORAD=22675).
+# Remove the _norads = sorted(...) / _irid / _cos lines entirely.
+# Use the named constants directly:
 CACHED_RATIONALES: dict[str, str] = {
     "evt-0001": (
         f"High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 ({IRIDIUM_33_NORAD}) "
