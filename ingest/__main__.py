@@ -26,7 +26,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from config import ALTITUDE_FILTER_KM, MAX_OBJECTS
+from config import ALTITUDE_FILTER_KM, MAX_OBJECTS, PC_HIGH_RISK, SCREEN_DISTANCE_KM
 
 # Package-relative imports (work for `python -m ingest` and direct script)
 try:
@@ -50,7 +50,7 @@ def load_timeline() -> dict:
                 "sim_end_utc": "2026-06-19T00:00:00Z",
                 "step_seconds": 60,
                 "propagation_days": 7,
-                "config": {"PC_HIGH_RISK": 1e-4, "SCREEN_DISTANCE_KM": 5.0},
+                "config": {"PC_HIGH_RISK": PC_HIGH_RISK, "SCREEN_DISTANCE_KM": SCREEN_DISTANCE_KM},  # ← FIXED
             },
             "catalog": [],
             "events": [],
