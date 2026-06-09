@@ -15,7 +15,7 @@ SHAP + learned model provides the explainable risk_score + ranking.
 
 import numpy as np
 
-from config import PC_HIGH_RISK  # not used directly here
+
 
 # Tuned proxies so that a ~0.42 km miss on payload×payload yields Pc ~3e-4 (matches stub example scale)
 # Keys match object_type values from ingest/celestrak._classify_object_type() and ml/features.py
