@@ -8,11 +8,12 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root
+from config import IRIDIUM_33_NORAD as IRIDIUM_33, COSMOS_2251_NORAD as COSMOS_2251
+
 TIMELINE = Path("data/golden/timeline.json")
 
-# Known NORAD catalog numbers for the forced demo pair.
-IRIDIUM_33 = 24946
-COSMOS_2251 = 22675
+# Known NORAD catalog numbers for the forced demo pair now imported from config (BUG-13 fix)
 
 def fail(msg: str) -> None:
     print(f"::error::{msg}")

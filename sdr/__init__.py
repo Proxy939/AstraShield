@@ -17,14 +17,12 @@ After changes: report explicitly for Graphify + GitPusher.
 """
 
 from .passes import get_predicted_passes, TARGETS
-from .decode import decode_pipeline, list_decoders
-from .serial_link import SerialRotorLink, send_rotor_command
+# decode and serial_link imports removed from package __init__ (BUG-26).
+# They are only imported directly where needed (e.g. sdr/decode.py __main__, or future guarded use).
+# This + BUG-18 prevents mkdir side-effect on any `import sdr` or `from sdr.passes import ...`
+# (which happens at server/timeline.py load and CI).
 
 __all__ = [
     "get_predicted_passes",
     "TARGETS",
-    "decode_pipeline",
-    "list_decoders",
-    "SerialRotorLink",
-    "send_rotor_command",
 ]

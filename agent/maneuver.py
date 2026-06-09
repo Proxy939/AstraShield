@@ -17,12 +17,12 @@ except ImportError:
     from agent.trace import get_rationale
 
 try:
-    from config import PC_HIGH_RISK
+    from config import PC_HIGH_RISK, IRIDIUM_33_NORAD
 except ImportError:
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from config import PC_HIGH_RISK
+    from config import PC_HIGH_RISK, IRIDIUM_33_NORAD
 
 
 def choose_maneuver_object_id(event: dict, catalog: list[dict]) -> int:
@@ -48,7 +48,7 @@ def choose_maneuver_object_id(event: dict, catalog: list[dict]) -> int:
         return int(prim)
     if sec is not None:
         return int(sec)
-    return 24946
+    return IRIDIUM_33_NORAD
 
 
 def generate_recommendation(event: dict, catalog: list[dict] | None = None) -> dict:

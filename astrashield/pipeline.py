@@ -23,7 +23,13 @@ from typing import Any
 
 import numpy as np
 
-from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM
+from config import (
+    PC_HIGH_RISK, SCREEN_DISTANCE_KM,
+    IRIDIUM_33_NORAD, COSMOS_2251_NORAD,
+    SIM_START_UTC, SIM_END_UTC,
+    PROPAGATION_STEP_SECONDS,
+    PROPAGATION_DAYS,
+)
 
 TIMELINE_PATH = Path("data/golden/timeline.json")
 
@@ -110,10 +116,10 @@ def _write_skeleton_with_catalog(catalog: list[dict[str, Any]]) -> dict[str, Any
     tl: dict[str, Any] = {
         "meta": {
             "generated_utc": now,
-            "sim_start_utc": "2026-06-12T00:00:00Z",
-            "sim_end_utc": "2026-06-19T00:00:00Z",
-            "step_seconds": 60,
-            "propagation_days": 7,
+            "sim_start_utc": SIM_START_UTC,
+            "sim_end_utc": SIM_END_UTC,
+            "step_seconds": PROPAGATION_STEP_SECONDS,
+            "propagation_days": PROPAGATION_DAYS,
             "config": {"PC_HIGH_RISK": PC_HIGH_RISK, "SCREEN_DISTANCE_KM": SCREEN_DISTANCE_KM},
         },
         "catalog": catalog,
@@ -266,7 +272,7 @@ def _ensure_golden_iridium_cosmos_event() -> None:
     """
     tl = _load_timeline()
     events: list[dict[str, Any]] = tl.get("events", []) or []
-    ir_pair = {24946, 22675}
+    ir_pair = {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
     has_ir = any(
         {int(e.get("primary", -1)), int(e.get("secondary", -1))} == ir_pair for e in events
     )
@@ -274,8 +280,8 @@ def _ensure_golden_iridium_cosmos_event() -> None:
         # stub from design (high-risk golden event)
         stub: dict[str, Any] = {
             "event_id": "evt-0001",
-            "primary": 24946,
-            "secondary": 22675,
+            "primary": IRIDIUM_33_NORAD,
+            "secondary": COSMOS_2251_NORAD,
             "tca_utc": "2026-06-14T11:32:07Z",
             "miss_distance_km": 0.42,
             "relative_velocity_km_s": 11.7,
@@ -313,7 +319,7 @@ def _ensure_golden_iridium_cosmos_event() -> None:
             e["rank"] = rank
         tl["events"] = events
         _save_timeline(tl)
-        print("  [fixture] ensured Iridium-Cosmos (24946 × 22675) is rank #1")
+        print(f"  [fixture] ensured Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) is rank #1")
 
 
 def verify() -> int:
@@ -356,13 +362,13 @@ def verify() -> int:
         else:
             top = sorted(events, key=lambda e: e.get("rank", 99))[0]
             pair = {int(top.get("primary", -1)), int(top.get("secondary", -1))}
-            if pair != {24946, 22675} or top.get("rank") != 1:
+            if pair != {IRIDIUM_33_NORAD, COSMOS_2251_NORAD} or top.get("rank") != 1:
                 failures.append(
                     f"ml rank check: top={top.get('primary')}/{top.get('secondary')} rank={top.get('rank')} "
-                    "(expected 24946/22675 rank 1)"
+                    f"(expected {IRIDIUM_33_NORAD}/{COSMOS_2251_NORAD} rank 1)"
                 )
             else:
-                print("  SUCCESS: Iridium-Cosmos (24946 × 22675) ranks #1")
+                print(f"  SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) ranks #1")
     except (FileNotFoundError, json.JSONDecodeError, ValueError, KeyError, TypeError, OSError) as e:
         failures.append(f"ml rank check: {e}")
 

@@ -137,7 +137,7 @@ def _perigee_apogee_alt_km(l1: str, l2: str) -> tuple[float, float]:
         rp = a * (1.0 - e) - EARTH_RADIUS_KM
         ra = a * (1.0 + e) - EARTH_RADIUS_KM
         return rp, ra
-    except (ValueError, TypeError, ZeroDivisionError, AttributeError, Exception) as exc:
+    except Exception:  # noqa: BLE001
         # data/calc issue for perigee (bad TLE elements etc); sentinel return per design
         return -9999.0, -9999.0
 

@@ -45,7 +45,9 @@ from typing import Any
 
 # Sample dir (committed placeholder so paths resolve even if no real capture)
 SDR_SAMPLES_DIR = Path("data/sdr_samples")
-SDR_SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
+
+def _ensure_sdr_dir() -> None:
+    SDR_SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
 
 PLACEHOLDER_PNG = SDR_SAMPLES_DIR / "noaa19_apt_placeholder.png"
 SAMPLE_IQ = SDR_SAMPLES_DIR / "sample_noaa19_iq_2026-06-12.wav"  # .wav or .cu8 in real use
@@ -53,6 +55,7 @@ SAMPLE_IQ = SDR_SAMPLES_DIR / "sample_noaa19_iq_2026-06-12.wav"  # .wav or .cu8 
 
 def _ensure_placeholder() -> Path:
     """Create a tiny placeholder PNG marker (text file pretending to be image for demo)."""
+    _ensure_sdr_dir()
     if not PLACEHOLDER_PNG.exists():
         # Minimal valid-ish PNG header + comment (won't render as photo but proves path + offline flow)
         # Real captures would be actual 8-bit grayscale or RGB APT image from SatDump.
@@ -67,6 +70,7 @@ def _ensure_placeholder() -> Path:
 
 def _ensure_sample_iq() -> Path:
     """Ensure a sample IQ/wav marker exists for offline decode path."""
+    _ensure_sdr_dir()
     if not SAMPLE_IQ.exists():
         SAMPLE_IQ.write_text(
             "# Placeholder for recorded baseband / IQ sample (11.025 kHz or 40 kHz FM demod WAV, or raw .cu8 IQ).\n"
@@ -107,6 +111,7 @@ def decode_pipeline(
     Returns dict with status + output_png (may be placeholder) + note.
     Never raises on missing hw; always returns a result.
     """
+    _ensure_sdr_dir()
     if offline is None:
         offline = os.environ.get("SDR_OFFLINE", "1").lower() in ("1", "true", "yes", "on")
 
