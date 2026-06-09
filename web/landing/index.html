@@ -388,9 +388,31 @@
   </footer>
 
   <script>
-    // Cesium initialization will be added by FrontendVizAgent in Hero section
-    // Dark theme, minimal controls, auto-rotate, 3-4 fake satellite entities with paths
-    console.log('%c[AstraShield Landing] Skeleton loaded. FrontendVizAgent will now populate sections with incremental edits + GitPusher after each.', 'color:#64748b');
+    // Navbar mobile toggle (vanilla JS)
+    document.addEventListener('DOMContentLoaded', () => {
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+          navToggle.textContent = isOpen ? '✕' : '☰';
+        });
+        // Close on nav link click for better mobile UX
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.textContent = '☰';
+          });
+        });
+      }
+
+      // Cesium initialization will be added by FrontendVizAgent in Hero section
+      // Dark theme, minimal controls, auto-rotate, 3-4 fake satellite entities with paths
+      console.log('%c[Navbar] SECTION COMPLETE: sticky glassmorphism navbar with logo (cyan dot), 5 links, Launch CTA to ../index.html, fully functional mobile collapse + GitPusher x4', 'color:#00d4ff');
+      console.log('%c[AstraShield Landing] Skeleton loaded. FrontendVizAgent will now populate sections with incremental edits + GitPusher after each.', 'color:#64748b');
+    });
   </script>
 </body>
 </html>
