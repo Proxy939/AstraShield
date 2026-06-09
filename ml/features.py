@@ -19,13 +19,24 @@ FEAT_NAMES: list[str] = ["miss_distance_km", "rel_velocity_km_s", "object_size"]
 
 
 def object_size_proxy(object_type: str | None) -> float:
-    """Scalar proxy for object size / tracking uncertainty used in features + labels."""
+    """Scalar proxy for object size / tracking uncertainty used in features + labels.
+    object_type values come from ingest/_classify_object_type(), which returns:
+    "PAYLOAD"      — operational satellites
+    "DEBRIS"       — fragmentation debris
+    "ROCKET BODY"  — spent upper stages  ← space-separated, not underscore
+    "UNKNOWN"      — unclassified
+    Size proxies reflect approximate RCS / hard-body radius for Foster Pc:
+    PAYLOAD     = 1.00  (largest — active satellite bus)
+    ROCKET BODY = 0.80  (large — spent stage)
+    DEBRIS      = 0.60  (small — fragment)
+    default     = 0.70  (unknown / unclassified)
+    """
     t = (object_type or "UNKNOWN").upper()
     if t == "PAYLOAD":
         return 1.0
     if t == "DEBRIS":
         return 0.60
-    if t == "ROCKET_BODY":
+    if t == "ROCKET BODY":       # ← FIXED: was "ROCKET_BODY" (underscore) — never matched
         return 0.80
     return 0.70
 
