@@ -187,6 +187,7 @@
       });
 
       // Fallback if NaturalEarthII not available (strict offline or asset path) - set baseColor so globe never black
+      let tilesEverLoaded = false;
       viewer.scene.globe.tileLoadProgressEvent.addEventListener((count) => {
         if (count === 0) {
           // If no tiles loaded (e.g. bundle incomplete), ensure non-black usable globe
