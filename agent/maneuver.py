@@ -87,10 +87,11 @@ def generate_recommendation(event: dict, catalog: list[dict] | None = None) -> d
         # Use committed trace for the rationale (hybrid: numbers from tools,
         # narration from trace/cached "LLM" output). Rule-based template fallback.
         rationale = get_rationale(event.get("event_id", ""))
-        if not rationale or "Rule-based" in rationale and len(rationale) < 20:
+        # Use inline fallback if rationale is empty OR is the generic rule-based fallback (not mission-specific)
+        if not rationale or rationale.startswith("Rule-based fallback:"):   # ← FIXED: correct sentinel
             # ultra-safe inline fallback (still fully deterministic, no LLM)
             rationale = (
-                f"High-risk event (Pc={event.get('probability_of_collision'):.2e}). "
+                f"High-risk event (Pc={event.get('probability_of_collision', 0.0):.2e}). "
                 f"Selected {oid} for {dv} m/s {direction} burn T-{lead}h. "
                 f"Drift model gives +{sim.get('delta_miss_km', 0)} km miss. "
                 f"Rescreened Pc={pred_pc:.2e} (below {PC_HIGH_RISK})."

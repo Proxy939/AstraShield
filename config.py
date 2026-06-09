@@ -1,4 +1,4 @@
-﻿# Global locked configuration - single source of truth
+# Global locked configuration - single source of truth
 # Risk / screening thresholds
 PC_HIGH_RISK = 1e-4
 SCREEN_DISTANCE_KM = 5.0
