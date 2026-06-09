@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SDR Ground Station Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#c4c5db",
+                        "surface-tint": "#c1c1ff",
+                        "on-tertiary-container": "#3f2300",
+                        "secondary-fixed-dim": "#c4c5db",
+                        "secondary-fixed": "#e1e1f7",
+                        "on-secondary-fixed": "#181a2b",
+                        "on-tertiary": "#492900",
+                        "inverse-primary": "#4d4cd0",
+                        "surface-container": "#1f1f25",
+                        "on-surface": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "orbit-path": "#4a4a6a",
+                        "solar-orange": "#ff8c00",
+                        "primary-fixed-dim": "#c1c1ff",
+                        "on-surface-variant": "#c7c4d6",
+                        "on-background": "#e4e1e9",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-secondary": "#2d2f40",
+                        "tertiary-container": "#cd7f0c",
+                        "inverse-surface": "#e4e1e9",
+                        "surface-container-low": "#1b1b20",
+                        "pulsar-red": "#ff3333",
+                        "on-secondary-container": "#b3b3c9",
+                        "deep-slate": "#161b22",
+                        "secondary-container": "#444558",
+                        "inverse-on-surface": "#303036",
+                        "tertiary-fixed": "#ffdcbc",
+                        "surface": "#131318",
+                        "surface-container-highest": "#35343a",
+                        "on-error": "#690005",
+                        "outline": "#918fa0",
+                        "cyber-lime": "#ccff00",
+                        "surface-variant": "#35343a",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#342fb7",
+                        "on-primary-container": "#130094",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary": "#ffb86a",
+                        "surface-container-high": "#2a292f",
+                        "primary-container": "#8283ff",
+                        "on-primary-fixed": "#0b006b",
+                        "error": "#ffb4ab",
+                        "background": "#131318",
+                        "primary": "#c1c1ff",
+                        "tertiary-fixed-dim": "#ffb86a",
+                        "surface-dim": "#131318",
+                        "outline-variant": "#464554",
+                        "on-secondary-fixed-variant": "#444558",
+                        "on-primary": "#1906a3",
+                        "surface-bright": "#39383e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "breakpoint-desktop": "1440px",
+                        "container-padding": "24px",
+                        "panel-gap": "16px",
+                        "grid-unit": "4px",
+                        "data-row": "8px",
+                        "breakpoint-tablet": "1024px",
+                        "breakpoint-mobile": "600px"
+                    },
+                    fontFamily: {
+                        "display-hero": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "telemetry-data": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "status-label": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "display-hero": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "telemetry-data": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "status-label": ["12px", { lineHeight: "16px", fontWeight: "700" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(232, 232, 255, 0.05); /* #e8e8ff15 equivalent */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(122, 122, 255, 0.3); /* base.stroke */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .status-stripe-green { border-left: 4px solid #ccff00; }
+        .status-stripe-yellow { border-left: 4px solid #ff8c00; }
+        .status-stripe-red { border-left: 4px solid #ff3333; }
+        
+        /* Grid Overlay */
+        .grid-bg {
+            background-size: 100px 100px;
+            background-image: 
+                linear-gradient(to right, rgba(145, 143, 160, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(145, 143, 160, 0.1) 1px, transparent 1px);
+        }
+
+        .waterfall-anim {
+            background: linear-gradient(180deg, 
+                #050508 0%, 
+                #131318 20%, 
+                #342fb7 40%, 
+                #ccff00 50%, 
+                #ff8c00 60%, 
+                #ff3333 80%, 
+                #050508 100%);
+            background-size: 100% 200%;
+            animation: waterfallMove 8s linear infinite;
+        }
+
+        @keyframes waterfallMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        /* Scrim for 3D background */
+        .scrim-overlay {
+            background: radial-gradient(circle, transparent 40%, #050508 100%);
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(204,255,0,0.1) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            animation: scanline 6s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% { transform: translateY(-100px); }
+            100% { transform: translateY(500px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen overflow-x-hidden selection:bg-cyber-lime selection:text-surface">
+<!-- Ambient Background Layer (Simulating 3D space/black bg) -->
+<div class="fixed inset-0 z-[-2] bg-[#050508]"></div>
+<!-- Grid Overlay -->
+<div class="fixed inset-0 z-[-1] grid-bg pointer-events-none opacity-50"></div>
+<!-- Scrim overlay -->
+<div class="fixed inset-0 z-[-1] scrim-overlay pointer-events-none"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface-container/60 backdrop-blur-xl dark:bg-surface-container/60 border-b border-outline-variant/30 shadow-none transition-all duration-300 ease-in-out flex justify-between items-center px-6 h-16">
+<div class="font-display-hero text-headline-md tracking-tighter text-primary dark:text-primary">
+            ORBITAL COLLISION AVOIDANCE
+        </div>
+<div class="flex items-center gap-6">
+<!-- Search placeholder if needed on right -->
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-secondary-container/20 hover:text-surface-tint p-2 rounded-full transition-colors" data-icon="satellite_alt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-secondary-container/20 hover:text-surface-tint p-2 rounded-full transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-secondary-container/20 hover:text-surface-tint p-2 rounded-full transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-surface-container-low/80 backdrop-blur-lg dark:bg-surface-container-low/80 border-r border-outline-variant/20 shadow-none flex flex-col pt-20 pb-8 px-4">
+<!-- Header Info -->
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="person">person</span>
+</div>
+<div>
+<div class="font-headline-md text-[16px] text-surface-tint">MC-01 OPS</div>
+<div class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">Orbital Analyst Alpha</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 space-y-2">
+<!-- Phase 01 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 01: Pre-Launch</span>
+</a>
+<!-- Phase 02 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="altitude">altitude</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 02: Ascent</span>
+</a>
+<!-- Phase 03 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 03: Injection</span>
+</a>
+<!-- Phase 04 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="space_dashboard">space_dashboard</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 04: Deployment</span>
+</a>
+<!-- Phase 05 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="radar">radar</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 05: Station-Keep</span>
+</a>
+<!-- Phase 06 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="collision">cognition</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 06: Conjunction</span>
+</a>
+<!-- Phase 07 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 07: Avoidance</span>
+</a>
+<!-- Phase 08 (Active) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm bg-primary-container/20 text-cyber-lime border-l-4 border-cyber-lime scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="query_stats">query_stats</span>
+<span class="font-status-label text-status-label uppercase tracking-widest text-cyber-lime">Phase 08: Monitoring</span>
+</a>
+<!-- Phase 09 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings_backup_restore">settings_backup_restore</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 09: Recovery</span>
+</a>
+<!-- Phase 10 -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete_sweep">delete_sweep</span>
+<span class="font-status-label text-status-label uppercase tracking-widest">Phase 10: EOL</span>
+</a>
+</nav>
+<!-- CTA -->
+<button class="mt-6 mb-4 w-full border border-pulsar-red text-pulsar-red font-status-label text-status-label uppercase tracking-widest py-3 px-4 hover:bg-pulsar-red/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+            EMERGENCY MANEUVER
+        </button>
+<!-- Footer Tabs -->
+<div class="mt-auto space-y-2 border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+<span class="font-status-label text-status-label uppercase tracking-widest text-[10px]">System Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help">help</span>
+<span class="font-status-label text-status-label uppercase tracking-widest text-[10px]">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 px-container-padding pb-8 min-h-screen flex flex-col gap-panel-gap">
+<!-- Header Row -->
+<header class="flex justify-between items-end mb-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-surface-tint">SDR Ground Station Monitor</h1>
+<p class="font-telemetry-data text-telemetry-data text-on-surface-variant">VHF APT Downlink / 137.x MHz</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="glass-panel px-4 py-2 flex items-center gap-3 status-stripe-green">
+<span class="material-symbols-outlined text-cyber-lime" data-icon="satellite_alt">satellite_alt</span>
+<div>
+<div class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">Next AOS</div>
+<div class="font-telemetry-data text-telemetry-data text-cyber-lime">NOAA-15 in 00:14:22</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-12 gap-panel-gap flex-1">
+<!-- Left Column: Signal & Waterfall (8 cols) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-panel-gap">
+<!-- Tuner & RF Controls -->
+<section class="glass-panel p-4 flex flex-col gap-4">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<h2 class="font-status-label text-status-label uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="settings_input_antenna">settings_input_antenna</span>
+                            RF Front-End
+                        </h2>
+<span class="font-status-label text-[10px] bg-cyber-lime text-background px-2 py-0.5 rounded-sm shadow-[0_0_8px_rgba(204,255,0,0.4)]">ACTIVE</span>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Frequency -->
+<div class="bg-surface-container-high/50 border border-outline-variant/50 p-3 flex flex-col gap-1">
+<label class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">Center Freq</label>
+<div class="flex items-center justify-between">
+<input class="bg-transparent border-none text-surface-tint font-telemetry-data text-headline-md p-0 focus:ring-0 w-24" type="text" value="137.620"/>
+<span class="font-telemetry-data text-telemetry-data text-on-surface-variant">MHz</span>
+</div>
+</div>
+<!-- LNA Gain -->
+<div class="bg-surface-container-high/50 border border-outline-variant/50 p-3 flex flex-col gap-1">
+<label class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">LNA Gain</label>
+<div class="flex items-center justify-between">
+<input class="w-full accent-surface-tint h-1 bg-outline-variant appearance-none rounded-none" max="49.6" min="0" type="range" value="38.6"/>
+</div>
+<div class="flex justify-between font-telemetry-data text-[10px] text-on-surface-variant mt-1">
+<span class="">0</span>
+<span class="text-surface-tint">38.6 dB</span>
+<span class="">49.6</span>
+</div>
+</div>
+<!-- Bias-Tee & Status -->
+<div class="bg-surface-container-high/50 border border-outline-variant/50 p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">Bias-Tee</span>
+<button class="w-10 h-5 bg-cyber-lime/20 border border-cyber-lime rounded-full relative transition-colors focus:outline-none shadow-[0_0_10px_rgba(204,255,0,0.2)]">
+<span class="absolute right-1 top-0.5 w-3 h-3 bg-cyber-lime rounded-full shadow-[0_0_8px_rgba(204,255,0,0.8)]"></span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest">SNR</span>
+<span class="font-telemetry-data text-telemetry-data text-cyber-lime">24.2 dB</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Waterfall Display -->
+<section class="glass-panel flex-1 flex flex-col min-h-[400px] overflow-hidden border-outline-variant/40">
+<div class="flex justify-between items-center p-3 border-b border-outline-variant/30 bg-surface-container-low/80 backdrop-blur-md z-20">
+<h2 class="font-status-label text-status-label uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="waterfall_chart">waterfall_chart</span>
+                            Baseband Waterfall
+                        </h2>
+<div class="flex gap-4 font-telemetry-data text-[10px] text-on-surface-variant">
+<span class="">BW: 120 kHz</span>
+<span class="">FFT: 4096</span>
+<span class="">FPS: 30</span>
+</div>
+</div>
+<!-- Spectrum High-Fidelity Vis -->
+<div class="h-28 bg-[#050508] border-b border-outline-variant/50 relative overflow-hidden flex items-end px-4 z-10 shadow-[inset_0_-10px_20px_rgba(0,0,0,0.8)]">
+<!-- Grid overlay -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(204,255,0,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(204,255,0,0.05)_1px,transparent_1px)] bg-[size:10px_10px]"></div>
+<!-- Simulated FFT peaks -->
+<svg class="w-full h-full relative z-10 drop-shadow-[0_0_6px_rgba(204,255,0,0.6)]" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="fftGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ccff00" stop-opacity="0.6"></stop>
+<stop offset="100%" stop-color="#ccff00" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,100 L0,80 Q5,80 10,70 T20,80 T30,90 T40,40 T45,10 T50,40 T60,85 T70,90 T80,75 T90,85 T100,80 L100,100 Z" fill="url(#fftGrad)"></path>
+<path d="M0,100 L0,85 Q5,85 10,75 T20,85 T30,95 T40,45 T45,15 T50,45 T60,90 T70,95 T80,80 T90,90 T100,85" fill="none" stroke="#ccff00" stroke-width="1.5"></path>
+<!-- Carrier Marker -->
+<line stroke="#ff3333" stroke-dasharray="2,2" stroke-width="1" x1="45" x2="45" y1="0" y2="100"></line>
+<polygon fill="#ff3333" points="41,0 49,0 45,6"></polygon>
+</svg>
+</div>
+<!-- Waterfall Anim -->
+<div class="flex-1 relative bg-black overflow-hidden waterfall-anim mix-blend-screen">
+<div class="scanline"></div>
+<!-- Filter overlay for grain -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgoJPHJlY3Qgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjEiLz4KPC9zdmc+')] opacity-40 mix-blend-overlay pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 to-transparent pointer-events-none"></div>
+</div>
+</section>
+</div>
+<!-- Right Column: Rotator, Schedule, Gallery (4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-panel-gap">
+<!-- Az/El Rotator Control -->
+<section class="glass-panel p-4 flex flex-col gap-4 status-stripe-green">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<h2 class="font-status-label text-status-label uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="explore">explore</span>
+                            Antenna Tracking
+                        </h2>
+<span class="font-status-label text-[10px] text-cyber-lime animate-pulse">TRACKING NOAA-15</span>
+</div>
+<div class="grid grid-cols-2 gap-4 text-center">
+<!-- Azimuth 3D Gauge -->
+<div class="relative bg-surface-container-high/30 border border-outline-variant/30 p-4 rounded-full aspect-square flex flex-col justify-center items-center shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]">
+<div class="absolute inset-2 border-2 border-dashed border-outline-variant/40 rounded-full animate-[spin_60s_linear_infinite]"></div>
+<div class="absolute inset-4 border border-outline-variant/20 rounded-full"></div>
+<!-- Needle -->
+<div class="absolute top-1/2 left-1/2 w-0.5 h-1/2 bg-solar-orange z-10 origin-top" style="transform: rotate(142.5deg) translateY(-100%); box-shadow: 0 0 8px #ff8c00;"></div>
+<div class="relative z-20 bg-background/60 backdrop-blur-sm p-2 rounded-full">
+<div class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Azimuth</div>
+<div class="font-telemetry-data text-headline-md text-surface-tint drop-shadow-[0_0_8px_rgba(193,193,255,0.4)]">142.5°</div>
+<div class="font-telemetry-data text-[10px] text-solar-orange mt-1">CMD: 142.5°</div>
+</div>
+</div>
+<!-- Elevation 3D Gauge -->
+<div class="relative bg-surface-container-high/30 border border-outline-variant/30 p-4 rounded-full aspect-square flex flex-col justify-center items-center shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]">
+<div class="absolute inset-2 border-2 border-dashed border-outline-variant/40 rounded-full"></div>
+<div class="absolute inset-4 border border-outline-variant/20 rounded-full"></div>
+<!-- Needle -->
+<div class="absolute top-1/2 left-1/2 w-0.5 h-1/2 bg-solar-orange z-10 origin-top" style="transform: rotate(34.1deg) translateY(-100%); box-shadow: 0 0 8px #ff8c00;"></div>
+<div class="relative z-20 bg-background/60 backdrop-blur-sm p-2 rounded-full">
+<div class="font-status-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Elevation</div>
+<div class="font-telemetry-data text-headline-md text-surface-tint drop-shadow-[0_0_8px_rgba(193,193,255,0.4)]">34.1°</div>
+<div class="font-telemetry-data text-[10px] text-solar-orange mt-1">CMD: 34.2°</div>
+</div>
+</div>
+</div>
+<!-- Hardware Status -->
+<div class="flex justify-between items-center px-3 py-2 bg-[#050508] border border-outline-variant/30 rounded-sm">
+<span class="font-telemetry-data text-[10px] text-on-surface-variant">HW: Arduino Nano + SG90</span>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-cyber-lime shadow-[0_0_6px_rgba(204,255,0,0.8)]"></div>
+<span class="font-telemetry-data text-[10px] text-cyber-lime font-bold">LINK OK</span>
+</div>
+</div>
+</section>
+<!-- Pass Schedule -->
+<section class="glass-panel p-4 flex flex-col gap-3 flex-1 max-h-[300px]">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<h2 class="font-status-label text-status-label uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span>
+                            Upcoming Passes
+                        </h2>
+</div>
+<div class="flex flex-col gap-2 overflow-y-auto pr-1 custom-scrollbar">
+<!-- Pass Item 1 -->
+<div class="bg-primary-container/10 border border-primary/30 p-2 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="font-status-label text-[12px] text-cyber-lime">NOAA-15</span>
+<span class="font-telemetry-data text-[10px] text-cyber-lime">AOS: 14:22:10Z</span>
+</div>
+<div class="flex justify-between font-telemetry-data text-[10px] text-on-surface-variant">
+<span class="">Max El: 68°</span>
+<span class="">Freq: 137.620 MHz</span>
+</div>
+</div>
+<!-- Pass Item 2 -->
+<div class="bg-surface-container-high/50 border border-outline-variant/30 p-2 flex flex-col gap-1 opacity-70">
+<div class="flex justify-between items-center">
+<span class="font-status-label text-[12px] text-surface-tint">NOAA-19</span>
+<span class="font-telemetry-data text-[10px] text-on-surface">AOS: 16:05:44Z</span>
+</div>
+<div class="flex justify-between font-telemetry-data text-[10px] text-on-surface-variant">
+<span class="">Max El: 42°</span>
+<span class="">Freq: 137.100 MHz</span>
+</div>
+</div>
+<!-- Pass Item 3 -->
+<div class="bg-surface-container-high/50 border border-outline-variant/30 p-2 flex flex-col gap-1 opacity-50">
+<div class="flex justify-between items-center">
+<span class="font-status-label text-[12px] text-surface-tint">METEOR-M2</span>
+<span class="font-telemetry-data text-[10px] text-on-surface">AOS: 18:30:00Z</span>
+</div>
+<div class="flex justify-between font-telemetry-data text-[10px] text-on-surface-variant">
+<span class="">Max El: 81°</span>
+<span class="">Freq: 137.900 MHz (LRPT)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Decoded Image Gallery -->
+<section class="glass-panel flex flex-col gap-2 p-4">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2 mb-2">
+<h2 class="font-status-label text-status-label uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="image">image</span>
+                            Latest Decodes (APT)
+                        </h2>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Image Thumb 1 -->
+<div class="relative group cursor-pointer p-1 bg-surface-container-highest/20 border border-outline-variant/20 hover:border-primary/50 transition-colors">
+<!-- Corner brackets -->
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary/70"></div>
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-primary/70"></div>
+<div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-primary/70"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary/70"></div>
+<div class="relative overflow-hidden aspect-square bg-[#050508]">
+<!-- Placeholder for APT image -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzExMSIvPgo8bGluZSB4MT0iMCIgeTE9IjAiIHgyPSI0MCIgeTI9IjQwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4=')] opacity-50"></div>
+<img alt="Satellite APT Image" class="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-90" data-alt="A highly detailed black and white satellite weather image of Earth from orbit, showing distinct cloud formations and continental outlines over Europe. The image has a grainy, technical aesthetic typical of NOAA APT radio transmissions. The styling is monochromatic with high contrast, fitting a dark mode technical interface. The mood is scientific and observational." src="https://lh3.googleusercontent.com/aida/AP1WRLvQCTT9JIk9w-Lks4ZsL2olNKZ0VK6urMaWwhutfHaclm4Bfnjqb_V0esb6jC_NOPvJl5MXBfyTKgTn6RSyCE2I8imY_zJ338ulrFXrS6BidBL4V9xiwo1zl2WP5L0EAFI4g3p5rQTVPtEY6R6kb52GvHAKevX-U3ZRYWn_5IpcxxPmMggBNt6mp5jLlNEyGOLcxGplPu-m-xzUFD-74Pv9tow3yrV4Cxx6DEFasInSQEoTmEfPaGuRgyk"/>
+<div class="absolute inset-0 border border-white/10 z-10 pointer-events-none"></div>
+<div class="absolute top-1 right-1 bg-black/60 px-1 py-0.5 z-20">
+<span class="font-telemetry-data text-[6px] text-cyber-lime">CH: A/B</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-2 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+<div class="font-telemetry-data text-[9px] text-surface-tint font-bold drop-shadow-md">NOAA-19</div>
+<div class="font-telemetry-data text-[8px] text-on-surface-variant">2023-10-24 14:00Z</div>
+</div>
+</div>
+</div>
+<!-- Image Thumb 2 -->
+<div class="relative group cursor-pointer p-1 bg-surface-container-highest/20 border border-outline-variant/20 hover:border-primary/50 transition-colors">
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary/70"></div>
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-primary/70"></div>
+<div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-primary/70"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary/70"></div>
+<div class="relative overflow-hidden aspect-square bg-[#050508]">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzExMSIvPgo8bGluZSB4MT0iMCIgeTE9IjAiIHgyPSI0MCIgeTI9IjQwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4=')] opacity-50"></div>
+<img alt="Satellite APT Image" class="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-90" data-alt="A dense, technical black and white satellite imagery decode showing a severe weather system over the Atlantic ocean. The image features horizontal scanning lines and static noise characteristic of analog radio signals. The lighting is harsh and analytical, designed for a dark space-themed dashboard. The mood is tense and data-driven." src="https://lh3.googleusercontent.com/aida/AP1WRLtaS7tQ6Y5i9Q0m1tws-GOKQlp9BvFMTUGI7N59gvnNAjCKvA-AU1EZBJcEUwma2e_CcGusqxOCc9PXvESWH26ACo80u-bxlE0YFNmSDO8bK9f9rbVeKziepr-UqHBNffTN3R-YN1EiQuMtnF8Xh344O5cakGr4JT6AlWXxd-AlHEDk-dJ4L29np8xuWEHtHbKu5dgQiHtzHY-4hd4uBdbK0GV_PUtppTYoXANXn0Vs_YIUV3bywnUVvOQ"/>
+<div class="absolute inset-0 border border-white/10 z-10 pointer-events-none"></div>
+<div class="absolute top-1 right-1 bg-black/60 px-1 py-0.5 z-20">
+<span class="font-telemetry-data text-[6px] text-cyber-lime">CH: A/B</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-2 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+<div class="font-telemetry-data text-[9px] text-surface-tint font-bold drop-shadow-md">NOAA-15</div>
+<div class="font-telemetry-data text-[8px] text-on-surface-variant">2023-10-24 08:30Z</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
