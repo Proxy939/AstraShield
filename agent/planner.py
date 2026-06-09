@@ -62,21 +62,14 @@ def plan_maneuvers(
     recommendations: list[dict] = []
 
     for event in events:
-        pc = float(event.get("probability_of_collision", 0.0))
-        if pc >= PC_HIGH_RISK:
-            # Hybrid path (locked): tools for numbers + trace for narration.
-            # generate_recommendation internally calls compute_cam + simulate_maneuver
-            # (the latter always rescreens) and pulls rationale from committed trace.
-            rec = generate_recommendation(event, catalog)
-            # NOTE: _trace intentionally NOT attached here. The public recommendation
-            # schema written to timeline.json (and served by Phase 7) must be exactly
-            # the fields listed in architectural-design.md. Callers that need the
-            # internal trace can use get_decision_trace directly (tests, debug, future UI).
-            recommendations.append(rec)
-        else:
-            # Still emit a MONITOR rec so the UI always has coverage for every event.
-            rec = generate_recommendation(event, catalog)
-            recommendations.append(rec)
+        # generate_recommendation internally handles MANEUVER vs MONITOR via compute_cam()
+        # No need for outer Pc check — the distinction lives in tools.py:compute_cam()
+        rec = generate_recommendation(event, catalog)   # ← FIXED: simplified, no dead if/else
+        # NOTE: _trace intentionally NOT attached here. The public recommendation
+        # schema written to timeline.json (and served by Phase 7) must be exactly
+        # the fields listed in architectural-design.md. Callers that need the
+        # internal trace can use get_decision_trace directly (tests, debug, future UI).
+        recommendations.append(rec)
 
     return recommendations
 
