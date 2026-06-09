@@ -45,14 +45,14 @@ DEMO_CATALOG: list[dict[str, Any]] = [
         "object_type": "PAYLOAD",
     },
     {
-        "norad_id": 24946,
+        "norad_id": IRIDIUM_33_NORAD,
         "name": "IRIDIUM 33",
         "tle_line1": "1 24946U 97051C   26159.50710461  .00000247  00000+0  79497-4 0  9996",
         "tle_line2": "2 24946  86.3873 353.6021 0008002  10.5312 349.6050 14.35145988503849",
         "object_type": "PAYLOAD",
     },
     {
-        "norad_id": 22675,
+        "norad_id": COSMOS_2251_NORAD,
         "name": "COSMOS 2251",
         "tle_line1": "1 22675U 93036A   26159.52648771  .00000087  00000+0  40811-4 0  9998",
         "tle_line2": "2 22675  74.0398 351.0368 0024264  30.5075 329.7481 14.33254531723208",
