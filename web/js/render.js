@@ -43,6 +43,9 @@
   };
 
   // Web Worker for propagation (offload per design)
+  // BUG-08 FIXED (per report Fixed Code): single pendingWorkerResolve + workerRequestId slot
+  // replaced by pendingWorkerResolves = new Map() + reqId plumbing (pass/echo/resolve-by-reqId + timeout).
+  // Includes worker blob echo of reqId. Prevents race at ~12Hz concurrent propagateBatchViaWorker calls.
   let propWorker = null;
   let workerRequestId = 0;
   const pendingWorkerResolves = new Map();
@@ -114,10 +117,7 @@
     propWorker.onmessage = function(e) {
       if (e.data.type === 'positions') {
         const resolve = pendingWorkerResolves.get(e.data.reqId);
-        if (resolve) {
-          resolve(e.data);
-          pendingWorkerResolves.delete(e.data.reqId);
-        }
+        if (resolve) { resolve(e.data); pendingWorkerResolves.delete(e.data.reqId); }
       }
       // catalogLoaded etc. handled elsewhere or fire-and-forget
     };
@@ -128,13 +128,7 @@
     const reqId = ++workerRequestId;
     return new Promise((resolve) => {
       pendingWorkerResolves.set(reqId, resolve);
-      propWorker.postMessage({
-        type: 'propagate',
-        reqId: reqId,
-        norads: noradList,
-        dateISO: date.toISOString()
-      });
-      // Safety timeout (longer for large catalogs; worker should not force main fallback)
+      propWorker.postMessage({ type: 'propagate', reqId, norads: noradList, dateISO: date.toISOString() });
       setTimeout(() => {
         if (pendingWorkerResolves.has(reqId)) {
           pendingWorkerResolves.get(reqId)({ type: 'positions', results: [], dateISO: date.toISOString() });
