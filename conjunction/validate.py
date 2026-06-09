@@ -5,11 +5,7 @@ Per Definition of Done: deterministic event list where the injected Iridium-Cosm
 """
 
 import json
-from config import SCREEN_DISTANCE_KM
-
-
-IRIDIUM = 24946
-COSMOS = 22675
+from config import SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD as IRIDIUM, COSMOS_2251_NORAD as COSMOS
 
 
 def validate_conjunctions(timeline_path: str = "data/golden/timeline.json") -> bool:
