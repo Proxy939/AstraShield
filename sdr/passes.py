@@ -48,6 +48,7 @@ try:
 except ImportError as exc:
     # Hard defaults if config not importable (defensive, keeps CI green). Log per rules.
     print(f"[sdr/passes] config import failed (ImportError), using hard defaults: {exc}")
+    EARTH_RADIUS_KM = 6378.137
     SDR_OBSERVER_LAT_DEG = 28.6139
     SDR_OBSERVER_LON_DEG = 77.2090
     SDR_OBSERVER_ALT_KM = 0.0
