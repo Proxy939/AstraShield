@@ -11,7 +11,7 @@ Per docs/architectural-design.md:
 - All constants from config.py (never hardcoded).
 - Uses sgp4==2.23 Satrec.twoline2rv for parsing.
 - Deterministic output order (sorted by norad_id) for stable indexing into Phase 3 arrays.
-- Does NOT touch events/recommendations/sdr_passes (later phases own those).
+- Does NOT touch events/recommendations/sdr_passes (later phases own those). Phase 9 (sdr/) owns + feeds sdr_passes via pipeline + live get in server.
 
 Entry: python -m ingest
 

@@ -8,38 +8,27 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-    - name: Run offline build on golden fixture (Phases 2-6)
-      run: |
-        python -m astrashield build --fixture data/golden/fixtures
+      - name: Run offline build on golden fixture (Phases 2-6)
+        run: python -m astrashield build --fixture data/golden/fixtures
 
-    - name: Run tests (Phases 3-6)
-      run: |
-        pytest tests/ -q --tb=line
+      - name: Run tests (Phases 3-6)
+        run: pytest tests/ -q --tb=line
 
-    - name: Verify Iridium-Cosmos ranks #1 in timeline
-      run: |
-        python -c "
-import json
-tl = json.load(open('data/golden/timeline.json'))
-events = tl.get('events', [])
-recs = tl.get('recommendations', [])
-print('Events:', len(events))
-print('Recommendations:', len(recs))
-if events:
-    top = sorted(events, key=lambda e: e.get('rank', 99))[0]
-    print('Top event rank:', top.get('rank'), 'id:', top.get('event_id'))
-"
+      - name: Verify Iridium-Cosmos ranks #1 in timeline
+        run: python scripts/verify_timeline.py
