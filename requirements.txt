@@ -1,4 +1,4 @@
-﻿sgp4==2.23
+sgp4==2.23
 numpy==1.26.4
 scipy==1.13.1
 pandas==2.2.2
@@ -10,3 +10,5 @@ flask==3.0.3
 flask-socketio==5.3.6
 pyserial==3.5
 pytest>=8.0
+# Note: For local LLM (optional for narration only, never in build): ollama (or cached traces)
+# Cesium and satellite.js are served statically in web/ (no pip)

@@ -1,16 +1,41 @@
 {
   "meta": {
-    "generated_utc": "2026-06-12T00:00:00Z",
+    "generated_utc": "2026-06-08T22:22:26.986346Z",
     "sim_start_utc": "2026-06-12T00:00:00Z",
     "sim_end_utc": "2026-06-19T00:00:00Z",
     "step_seconds": 60,
     "propagation_days": 7,
-    "config": { "PC_HIGH_RISK": 1e-4, "SCREEN_DISTANCE_KM": 5.0 }
+    "config": {
+      "PC_HIGH_RISK": 0.0001,
+      "SCREEN_DISTANCE_KM": 5.0
+    },
+    "ml_metrics": {
+      "n_events": 1,
+      "note": "insufficient events for full metrics"
+    }
   },
   "catalog": [
-    { "norad_id": 25544, "name": "ISS (ZARYA)", "tle_line1": "1 25544U 98067A   26163.00000000  .00000000  00000-0  00000-0 0  9999", "tle_line2": "2 25544  51.6400  10.0000 0001000  00.0000  00.0000 15.50000000 00000", "object_type": "PAYLOAD" },
-    { "norad_id": 24946, "name": "IRIDIUM-33", "tle_line1": "1 24946U 97051A   26163.00000000  .00000000  00000-0  00000-0 0  9998", "tle_line2": "2 24946  86.4000  10.0000 0001000  00.0000  00.0000 14.30000000 00000", "object_type": "PAYLOAD" },
-    { "norad_id": 22675, "name": "COSMOS-2251", "tle_line1": "1 22675U 93036A   26163.00000000  .00000000  00000-0  00000-0 0  9997", "tle_line2": "2 22675  74.0000  10.0000 0001000  00.0000  00.0000 14.10000000 00000", "object_type": "PAYLOAD" }
+    {
+      "norad_id": 25544,
+      "name": "ISS (ZARYA)",
+      "tle_line1": "1 25544U 98067A   26163.00000000  .00000000  00000-0  00000-0 0  9999",
+      "tle_line2": "2 25544  51.6400  10.0000 0001000  00.0000  00.0000 15.50000000 00000",
+      "object_type": "PAYLOAD"
+    },
+    {
+      "norad_id": 24946,
+      "name": "IRIDIUM-33",
+      "tle_line1": "1 24946U 97051A   26163.00000000  .00000000  00000-0  00000-0 0  9998",
+      "tle_line2": "2 24946  86.4000  10.0000 0001000  00.0000  00.0000 14.30000000 00000",
+      "object_type": "PAYLOAD"
+    },
+    {
+      "norad_id": 22675,
+      "name": "COSMOS-2251",
+      "tle_line1": "1 22675U 93036A   26163.00000000  .00000000  00000-0  00000-0 0  9997",
+      "tle_line2": "2 22675  74.0000  10.0000 0001000  00.0000  00.0000 14.10000000 00000",
+      "object_type": "PAYLOAD"
+    }
   ],
   "events": [
     {
@@ -20,10 +45,14 @@
       "tca_utc": "2026-06-14T11:32:07Z",
       "miss_distance_km": 0.42,
       "relative_velocity_km_s": 11.7,
-      "probability_of_collision": 3.2e-4,
-      "risk_score": 0.87,
+      "probability_of_collision": 0.00028470375383116337,
+      "risk_score": 0.7908786535263062,
       "rank": 1,
-      "shap": { "miss_distance_km": -0.41, "rel_velocity_km_s": 0.22, "object_size": 0.10 }
+      "shap": {
+        "miss_distance_km": 0.0,
+        "rel_velocity_km_s": 0.0,
+        "object_size": 0.0
+      }
     }
   ],
   "recommendations": [
@@ -35,12 +64,19 @@
       "burn_direction": "along-track",
       "lead_time_hours": 18.0,
       "predicted_miss_km": 10.17,
-      "predicted_pc": 8.275e-8,
+      "predicted_pc": 8.275432467092934e-08,
       "rationale": "High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 (24946) and COSMOS-2251 (22675) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. CARA red threshold crossed (PC_HIGH_RISK=1e-4). Rule-based planner (deterministic, no live LLM) selects MANEUVER on the active asset (Iridium-33). A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces an along-track separation growth of ~9.75 km (260 km/day per m/s drift model, equivalent to the documented 2.6 km/day per cm/s rule of thumb). Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma 2.5 km) yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders of magnitude below the red line and safely inside the green zone. Burn direction along-track chosen because it maximizes B-plane effect for minimal propellant; radial/cross-track alternatives are less efficient for this geometry. Confidence 0.85 (large margin after rescreen + model validated against the 3·Δv·t approximation). No secondary conjunctions introduced per rescreen. Action: MANEUVER (small, cheap, effective).",
       "confidence": 0.85
     }
   ],
   "sdr_passes": [
-    { "satellite": "NOAA-19", "aos_utc": "2026-06-12T12:00:00Z", "los_utc": "2026-06-12T12:15:00Z", "max_elevation_deg": 72, "frequency_mhz": 137.100, "mode": "APT" }
+    {
+      "satellite": "NOAA-19",
+      "aos_utc": "2026-06-12T12:00:00Z",
+      "los_utc": "2026-06-12T12:15:00Z",
+      "max_elevation_deg": 72,
+      "frequency_mhz": 137.1,
+      "mode": "APT"
+    }
   ]
 }
