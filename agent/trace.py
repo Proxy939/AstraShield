@@ -21,15 +21,15 @@ from config import (
     DEMO_FORCED_NORADS,
     DRIFT_KM_PER_MPS_PER_DAY,
     PC_HIGH_RISK,
+    IRIDIUM_33_NORAD, COSMOS_2251_NORAD,   # ← added per exact AI Prompt for BUG-27
 )
 
-_norads = sorted(DEMO_FORCED_NORADS)
-_irid = _norads[0]
-_cos = _norads[1]
+# Removed the _norads = sorted(DEMO_FORCED_NORADS) / _irid / _cos lines entirely (they swapped IDs due to sort order).
+# Use the named constants directly from config (IRIDIUM_33_NORAD=24946, COSMOS_2251_NORAD=22675).
 CACHED_RATIONALES: dict[str, str] = {
     "evt-0001": (
-        f"High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 ({_irid}) "
-        f"and COSMOS-2251 ({_cos}) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. "
+        f"High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 ({IRIDIUM_33_NORAD}) "
+        f"and COSMOS-2251 ({COSMOS_2251_NORAD}) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. "
         f"CARA red threshold crossed (PC_HIGH_RISK={PC_HIGH_RISK}). Rule-based planner (deterministic, "
         "no live LLM) selects MANEUVER on the active asset (Iridium-33). "
         "A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces "
