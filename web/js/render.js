@@ -491,7 +491,7 @@
         const lat = satellite.degreesLat(gd.latitude);
         const h = gd.height;
         const cart = Cesium.Cartesian3.fromDegrees(lon, lat, h * 1000);
-        entity.position = cart; // for the point (removed if (entity.position) guard per BUG-23 AI Prompt; createHeroEntity now ensures position: ZERO so heroes move from center)
+        entity.position = cart;  // direct (no if (entity.position) guard; createHeroEntity ensures the property exists)
         if (entity.point) { /* already configured */ }
 
         // Also keep inertial polyline in sync
