@@ -24,6 +24,16 @@ python -m server
 
 The new `web/landing/index.html` is a fully self-contained modern landing page (HTML + CSS + Vanilla JS + Cesium via CDN) with live rotating globe, animated counters, features, architecture diagram, and tech stack. Perfect for demos and first impressions.
 
+## Key Features
+
+- **Real-time Conjunction Assessment** — SGP4 propagation + broad/narrow CPA screening
+- **Explainable ML Risk** — XGBoost models with SHAP values for risk_score
+- **Agentic Maneuver Planner** — Rule-based + traceable recommendations (MANEUVER / MONITOR)
+- **Offline CesiumJS Visualization** — No Ion dependency, fully bundled globe with satellite entities
+- **SDR Pass Prediction** — Predicts satellite passes for custom ground station (QFH antenna + RTL-SDR)
+- **Reproducible Golden Data** — `data/golden/timeline.json` contract for all phases
+- **Stunning Self-Contained Landing Page** — `web/landing/index.html` (see Quick Start)
+
 ## Architecture (Phases 1-10)
 
 - Phase 1 — Foundation & Config (config.py + frozen timeline.json)
