@@ -94,9 +94,9 @@
         Astra.render.highlightRisk(objId, 'low');
       }
       if (Astra.render.createGhostOrbit) {
-        const dodge = { predicted_miss_km: rec.predicted_miss_km || 10 };
+        const dodgeKm = Number(rec.predicted_miss_km) || 10;   // ← FIXED: extract number
         try {
-          Astra.render.createGhostOrbit(objId, dodge);
+            Astra.render.createGhostOrbit(objId, dodgeKm);     // ← FIXED: pass number
         } catch (e) { /* render handles */ }
       }
     }
