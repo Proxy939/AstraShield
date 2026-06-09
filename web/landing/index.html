@@ -408,10 +408,29 @@
 
   <!-- The rest of the page will be built section-by-section by FrontendVizAgent -->
 
-  <!-- STATS BAR PLACEHOLDER -->
-  <div id="stats" class="placeholder-section">
-    [Stats Bar with 4 animated counters will be inserted here]
-  </div>
+  <!-- STATS BAR: 4 glassmorphism cards with IntersectionObserver-triggered count-up animations -->
+  <section id="stats" class="stats fade-in-up">
+    <div class="section">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-number mono" data-target="14892" data-decimals="0" data-suffix="">0</span>
+          <span class="stat-label">Objects Tracked</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-number mono" data-target="2147" data-decimals="0" data-suffix="">0</span>
+          <span class="stat-label">Conjunctions Analyzed (30d)</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-number mono" data-target="99.2" data-decimals="1" data-suffix="%">0</span>
+          <span class="stat-label">Model Accuracy (hold-out)</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-number mono" data-target="1.8" data-decimals="1" data-suffix="s">0</span>
+          <span class="stat-label">Avg. Propagation Latency</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FEATURES GRID PLACEHOLDER -->
   <div id="features" class="placeholder-section">
