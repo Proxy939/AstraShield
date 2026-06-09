@@ -9,15 +9,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <!-- Custom CSS and local CesiumJS + satellite.js for offline compliance -->
 <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../assets/cesium/Build/Cesium/Widgets/widgets.css">
-<script src="../assets/cesium/Build/Cesium/Cesium.js"></script>
+<link rel="stylesheet" href="../assets/cesium/Build/Cesium/Widgets/widgets.css" onerror="this.href='https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css'">
 <script src="../assets/satellite.min.js"></script>
-<script src="/socket.io/socket.io.js"></script>
 <script>
-  if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
-    Cesium.buildModuleUrl.setBaseUrl('../assets/cesium/Build/Cesium/');
-    if (Cesium.Ion) Cesium.Ion.defaultAccessToken = '';
+(function() {
+  var LOCAL_JS = '../assets/cesium/Build/Cesium/Cesium.js';
+  var CDN_JS   = 'https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js';
+  function onCesiumLoad() {
+    if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
+      Cesium.buildModuleUrl.setBaseUrl('../assets/cesium/Build/Cesium/');
+      if (Cesium.Ion) Cesium.Ion.defaultAccessToken = undefined;
+    }
+    document.dispatchEvent(new Event('cesium-ready'));
   }
+  var s = document.createElement('script');
+  s.src = LOCAL_JS;
+  s.onload = onCesiumLoad;
+  s.onerror = function() {
+    console.warn('[AstraShield] Local Cesium bundle missing. Falling back to CDN.');
+    var s2 = document.createElement('script');
+    s2.src = CDN_JS;
+    s2.onload = onCesiumLoad;
+    document.head.appendChild(s2);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = '/socket.io/socket.io.js';
+    s.onerror = function() {
+      var s2 = document.createElement('script');
+      s2.src = 'https://cdn.socket.io/4.7.5/socket.io.min.js';
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s);
+  })();
 </script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -173,31 +201,31 @@
             EMERGENCY MANEUVER
         </button>
 <div class="flex-1 overflow-y-auto pr-2 space-y-1">
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_1_foundation_configuration/index.html" onclick="openPhaseOverlay('../assets/screens/phase_1_foundation_configuration/index.html', 'Phase 01: Foundation Configuration'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_1_foundation_configuration/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="rocket_launch">rocket_launch</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 01: Foundation</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_2_data_ingestion_curation/index.html" onclick="openPhaseOverlay('../assets/screens/phase_2_data_ingestion_curation/index.html', 'Phase 02: Data Ingestion & Curation'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_2_data_ingestion_curation/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="altitude">altitude</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 02: Ingestion</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_3_orbit_propagation/index.html" onclick="openPhaseOverlay('../assets/screens/phase_3_orbit_propagation/index.html', 'Phase 03: Orbit Propagation'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_3_orbit_propagation/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 03: Propagation</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_4_conjunction_detection/index.html" onclick="openPhaseOverlay('../assets/screens/phase_4_conjunction_detection/index.html', 'Phase 04: Conjunction Detection'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_4_conjunction_detection/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="space_dashboard">space_dashboard</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 04: Conjunction</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_5_ml_collision_risk_prediction/index.html" onclick="openPhaseOverlay('../assets/screens/phase_5_ml_collision_risk_prediction/index.html', 'Phase 05: ML Collision Risk Prediction'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_5_ml_collision_risk_prediction/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="radar">radar</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 05: ML Risk</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_6_agentic_maneuver_planner/index.html" onclick="openPhaseOverlay('../assets/screens/phase_6_agentic_maneuver_planner/index.html', 'Phase 06: Agentic Maneuver Planner'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_6_agentic_maneuver_planner/index.html">
 <span class="material-symbols-outlined text-[20px]">smart_toy</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 06: Planner</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_7_backend_real_time_monitor/index.html" onclick="openPhaseOverlay('../assets/screens/phase_7_backend_real_time_monitor/index.html', 'Phase 07: Backend Real-time Monitor'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_7_backend_real_time_monitor/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 07: Backend</span>
 </a>
@@ -206,11 +234,11 @@
 <span class="material-symbols-outlined text-[20px]" data-icon="query_stats" data-weight="fill">query_stats</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 08: Monitoring (Globe)</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_9_sdr_ground_station_monitor/index.html" onclick="openPhaseOverlay('../assets/screens/phase_9_sdr_ground_station_monitor/index.html', 'Phase 09: SDR Ground Station Monitor'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_9_sdr_ground_station_monitor/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="settings_backup_restore">settings_backup_restore</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 09: SDR</span>
 </a>
-<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_10_integration_demo_dashboard/index.html" onclick="openPhaseOverlay('../assets/screens/phase_10_integration_demo_dashboard/index.html', 'Phase 10: Integration Demo Dashboard'); return false;">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-primary transition-colors scale-95 active:scale-90 duration-150" href = "../assets/screens/phase_10_integration_demo_dashboard/index.html">
 <span class="material-symbols-outlined text-[20px]" data-icon="delete_sweep">delete_sweep</span>
 <span class="font-status-label text-status-label uppercase tracking-widest">Phase 10: Demo</span>
 </a>

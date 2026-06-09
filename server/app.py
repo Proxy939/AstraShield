@@ -105,6 +105,8 @@ def create_app() -> tuple[Flask, Any]:
     def serve_landing(filename: str):
         return send_from_directory(WEB_DIR / "landing", filename)
 
+
+
     # Catch-all for other static files that may live at web/ root in future
     @app.route("/<path:path>", methods=["GET"])
     def serve_any_static(path: str):

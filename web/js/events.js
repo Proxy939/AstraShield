@@ -67,7 +67,7 @@
     // Optionally fly
     if (Astra.render && Astra.render.viewer) {
       const v = Astra.render.viewer();
-      if (v && evt.primary) {
+      if (v && evt.primary && typeof Cesium !== 'undefined') {
         const obj = Astra.catalog && Astra.catalog.getObject(evt.primary);
         if (obj) {
           // light fly (demo camera coord for event select; narrative only, not from data/fixture; see config.py notes on fly coords)

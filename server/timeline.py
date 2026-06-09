@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-TIMELINE_PATH = Path("data/golden/timeline.json")
+TIMELINE_PATH = Path(__file__).resolve().parent.parent / "data" / "golden" / "timeline.json"
 
 # Simple TTL cache for load_timeline per BUG-22 fix (reduces repeated disk I/O
 # on every get_* and during replay loops in realtime.py).

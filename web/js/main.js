@@ -114,7 +114,7 @@
     if (!Astra.render || !Astra.render.flyToDemoPath) {
       // Fallback camera move
       const v = Astra.render && Astra.render.viewer && Astra.render.viewer();
-      if (v) {
+      if (v && typeof Cesium !== 'undefined') {
         // Fallback demo camera coords: chosen for overview of LEO plane + conjunction area (narrative viz only).
         // Not data; real demo path uses render.flyToDemoPath which accepts dynamic heroes from golden events.
         v.camera.flyTo({

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Phase 06: Agentic Maneuver Planner — AstraShield</title>
+  <title>Phase 06: Conjunction (Agentic Planner) — AstraShield</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
@@ -53,25 +53,21 @@
     .blink { animation: blink 1.4s infinite; }
     @keyframes slide-up { from{transform:translateY(6px);opacity:0} to{transform:translateY(0);opacity:1} }
     .telem { animation: slide-up 0.3s ease both; }
-    /* Simulated live telemetry scroll */
     @keyframes ticker { from{transform:translateY(0)} to{transform:translateY(-50%)} }
     .ticker-inner { animation: ticker 18s linear infinite; }
   </style>
 </head>
-<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col" data-phase="06">
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col">
 
   <!-- TOP BAR -->
-  <header class="flex-shrink-0 h-14 flex items-center justify-between px-6
-                 bg-surface-container/80 backdrop-blur border-b border-outline-variant/30 z-50">
+  <header class="flex-shrink-0 h-14 flex items-center justify-between px-6 bg-surface-container/80 backdrop-blur border-b border-outline-variant/30 z-50">
     <div class="flex items-center gap-3">
-      <a href="../../cesium/code.html"
-         class="flex items-center gap-2 text-primary hover:text-white transition-colors">
+      <a href="../../../cesium/code.html" class="flex items-center gap-2 text-primary hover:text-white transition-colors">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span>
         <span class="font-mono text-[10px] tracking-widest uppercase opacity-70">Mission Control</span>
       </a>
       <span class="text-outline-variant">|</span>
-      <!-- Change this per phase: -->
-      <span class="font-mono text-[10px] tracking-widest uppercase text-cyber-lime">PHASE 06: AGENTIC MANEUVER PLANNER</span>
+      <span class="font-mono text-[10px] tracking-widest uppercase text-cyber-lime">Phase 06: Conjunction (Agentic Planner)</span>
     </div>
     <div class="flex items-center gap-4">
       <span class="w-2 h-2 rounded-full bg-cyber-lime blink"></span>
@@ -84,179 +80,127 @@
   <div class="flex flex-1 overflow-hidden">
 
     <!-- LEFT SIDEBAR: Phase Navigation -->
-    <nav class="w-52 flex-shrink-0 bg-surface-container-low/70 border-r border-outline-variant/20
-                flex flex-col py-3 overflow-y-auto">
+    <nav class="w-52 flex-shrink-0 bg-surface-container-low/70 border-r border-outline-variant/20 flex flex-col py-3 overflow-y-auto">
       <div class="px-3 mb-3">
         <span class="font-mono text-[9px] uppercase tracking-widest text-on-surface-variant">Phases</span>
       </div>
 
-      <!-- Repeat for each phase. Add class active on current: bg-surface-container-highest text-cyber-lime border-l-2 border-cyber-lime -->
-      <a href="../phase_1_foundation_configuration/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_1_foundation_configuration/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">settings</span>Ph01 Foundation
       </a>
-      <a href="../phase_2_data_ingestion_curation/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_2_data_ingestion_curation/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">download</span>Ph02 Ingestion
       </a>
-      <a href="../phase_3_orbit_propagation/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_3_orbit_propagation/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">hub</span>Ph03 Propagation
       </a>
-      <a href="../phase_4_conjunction_detection/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_4_conjunction_detection/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">radar</span>Ph04 Conjunction
       </a>
-      <a href="../phase_5_ml_collision_risk_prediction/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_5_ml_collision_risk_prediction/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">psychology</span>Ph05 ML Risk
       </a>
-      <a href="../phase_6_agentic_maneuver_planner/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_6_agentic_maneuver_planner/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">smart_toy</span>Ph06 Planner
       </a>
-      <a href="../phase_7_backend_real_time_monitor/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_7_backend_real_time_monitor/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">lan</span>Ph07 Backend
       </a>
-      <a href="../../cesium/code.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../../../cesium/code.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">public</span>Ph08 Globe
       </a>
-      <a href="../phase_8_collision_impact_view_simulation/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_8_collision_impact_view_simulation/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">explosion</span>Ph08b Impact
       </a>
-      <a href="../phase_9_sdr_ground_station_monitor/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_9_sdr_ground_station_monitor/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">settings_input_antenna</span>Ph09 SDR
       </a>
-      <a href="../phase_10_integration_demo_dashboard/index.html"
-         class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase
-                tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50
-                hover:text-primary transition-colors">
+      <a href="../phase_10_integration_demo_dashboard/index.html" class="nav-link flex items-center gap-2 px-3 py-2 text-[10px] font-mono uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-primary transition-colors">
         <span class="material-symbols-outlined text-[15px]">dashboard</span>Ph10 Demo
       </a>
     </nav>
 
     <!-- RIGHT: Dashboard grid -->
-    <main class="flex-1 overflow-auto p-4 grid-bg">
+    <main class="flex-1 overflow-auto p-6 grid-bg">
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 h-full items-start">
 
-      <!-- ========================================================= -->
-      <!-- INSERT PHASE-SPECIFIC DASHBOARD PANELS BELOW THIS LINE    -->
-      <!-- See per-phase panel code in BUG-01 fix blocks below       -->
-      <!-- ========================================================= -->
+        <!-- Left column: Status & Metrics -->
+        <div class="xl:col-span-2 flex flex-col gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- STATUS PANEL -->
+            <div class="glass-panel rounded-lg p-5 flex flex-col relative overflow-hidden">
+              <div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-lime"></div>
+              <div class="flex justify-between items-start mb-3 pl-2">
+                <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">System Status</h2>
+                <span class="bg-cyber-lime/20 text-cyber-lime px-2 py-0.5 rounded font-mono text-[9px] uppercase blink">PLANNING</span>
+              </div>
+              <p class="text-xs text-on-surface-variant mb-4 pl-2 leading-relaxed">An autonomous AI planner that evaluates high-risk conjunction events and proposes safe, fuel-efficient avoidance maneuvers. Generates rationales for maneuver direction and burn timings.</p>
+              <div class="space-y-2 pl-2 font-mono text-[11px] border-t border-outline-variant/20 pt-4">
+                <div class="flex justify-between"><span class="text-on-surface-variant">Status Code</span><span class="text-cyber-lime">PLANNING</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Engine Integrity</span><span class="text-primary">PASS</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Telemetry Mode</span><span class="text-primary">Nominal</span></div>
+              </div>
+            </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 h-full">
+            <!-- KEY METRICS PANEL -->
+            <div class="glass-panel rounded-lg p-5 flex flex-col gap-4">
+              <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Key Metrics</h2>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-surface-container rounded p-3 text-center border border-outline-variant/10">
+                  <div class="font-mono text-lg text-cyber-lime" id="metric-1">0</div>
+                  <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Maneuver Solver</div>
+                </div>
+                <div class="bg-surface-container rounded p-3 text-center border border-outline-variant/10">
+                  <div class="font-mono text-lg text-solar-orange" id="metric-2">0</div>
+                  <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Burn Delta-V</div>
+                </div>
+                <div class="bg-surface-container rounded p-3 text-center border border-outline-variant/10">
+                  <div class="font-mono text-lg text-primary" id="metric-3">0</div>
+                  <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Fuel Efficiency</div>
+                </div>
+                <div class="bg-surface-container rounded p-3 text-center border border-outline-variant/10">
+                  <div class="font-mono text-lg text-cyber-lime" id="metric-4">0</div>
+                  <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Convergence</div>
+                </div>
+              </div>
+            </div>
 
-        <!-- STATUS PANEL -->
-        <div class="glass-panel rounded-lg p-4 flex flex-col relative overflow-hidden">
-          <div class="absolute left-0 top-0 bottom-0 w-1 bg-cyber-lime"></div>
-          <div class="flex justify-between items-start mb-3 pl-2">
-            <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">System Status</h2>
-            <span class="bg-cyber-lime/20 text-cyber-lime px-2 py-0.5 rounded font-mono text-[9px] uppercase blink">PLANNING</span>
           </div>
-          <div class="space-y-2 pl-2 font-mono text-[11px]">
-            <!-- Replace with phase-specific values -->
-            <div class="flex justify-between"><span class="text-on-surface-variant">Phase</span><span class="text-primary">06 — Planner</span></div>
-            <div class="flex justify-between"><span class="text-on-surface-variant">Status</span><span class="text-cyber-lime">PLANNING</span></div>
-            <div class="flex justify-between"><span class="text-on-surface-variant">Version</span><span class="text-primary">1.0.0</span></div>
-            <div class="flex justify-between"><span class="text-on-surface-variant">Solver</span><span class="text-cyber-lime">Maneuver v1</span></div>
-            <div class="flex justify-between"><span class="text-on-surface-variant">DeltaV</span><span class="text-primary">0.05m/s</span></div>
-          </div>
-        </div>
 
-        <!-- LIVE TELEMETRY PANEL -->
-        <div class="glass-panel rounded-lg p-4 flex flex-col relative overflow-hidden">
-          <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
-          <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant mb-3 pl-2">
-            Live Telemetry Feed
-          </h2>
-          <div class="flex-1 overflow-hidden relative font-mono text-[10px]">
-            <div class="ticker-inner space-y-1.5">
-              <!-- Demo rows — randomized by JS below -->
-              <div class="text-cyber-lime">&gt; PLANNER: fuel opt</div>
-              <div class="text-primary">&gt; DELTA_V: 0.05m/s</div>
-              <div class="text-on-surface-variant">&gt; BURN: along-track</div>
-              <div class="text-solar-orange">&gt; CONVERGE: success</div>
-              <div class="text-primary">&gt; CATALOG_LOAD: 1500 objects</div>
-              <div class="text-on-surface-variant">&gt; STEP_SEC: 60</div>
-              <div class="text-solar-orange">&gt; EVENT_RANK_1: Iridium-33 × Cosmos-2251</div>
-              <div class="text-primary">&gt; PC_HIGH_RISK: 1.0e-04</div>
-              <div class="text-on-surface-variant">&gt; PROPAGATOR: SGP4/SDP4</div>
-              <div class="text-cyber-lime">&gt; SHAP_ACTIVE: True</div>
-              <div class="text-primary">&gt; MISS_DIST_KM: 0.47</div>
-              <div class="text-pulsar-red">&gt; WARN: TCA < 200m threshold</div>
-              <div class="text-on-surface-variant">&gt; SDR_PASS: NOAA-19 137.1MHz</div>
-              <!-- Duplicate for infinite scroll -->
-              <div class="text-cyber-lime">&gt; PLANNER: fuel opt</div>
-              <div class="text-primary">&gt; DELTA_V: 0.05m/s</div>
-              <div class="text-on-surface-variant">&gt; BURN: along-track</div>
-              <div class="text-solar-orange">&gt; CONVERGE: success</div>
-              <div class="text-primary">&gt; CATALOG_LOAD: 1500 objects</div>
-              <div class="text-on-surface-variant">&gt; STEP_SEC: 60</div>
-              <div class="text-solar-orange">&gt; EVENT_RANK_1: Iridium-33 × Cosmos-2251</div>
-              <div class="text-primary">&gt; PC_HIGH_RISK: 1.0e-04</div>
-              <div class="text-on-surface-variant">&gt; PROPAGATOR: SGP4/SDP4</div>
-              <div class="text-cyber-lime">&gt; SHAP_ACTIVE: True</div>
-              <div class="text-primary">&gt; MISS_DIST_KM: 0.47</div>
-              <div class="text-pulsar-red">&gt; WARN: TCA < 200m threshold</div>
-              <div class="text-on-surface-variant">&gt; SDR_PASS: NOAA-19 137.1MHz</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- METRICS PANEL -->
-        <div class="glass-panel rounded-lg p-4 flex flex-col gap-3">
-          <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Key Metrics</h2>
-          <!-- Replace with phase-specific metrics -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-surface-container rounded p-3 text-center">
-              <div class="font-mono text-xl text-cyber-lime" id="metric-1">2</div>
-              <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Burn Dirs</div>
-            </div>
-            <div class="bg-surface-container rounded p-3 text-center">
-              <div class="font-mono text-xl text-solar-orange" id="metric-2">0.05</div>
-              <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Delta-V (m/s)</div>
-            </div>
-            <div class="bg-surface-container rounded p-3 text-center">
-              <div class="font-mono text-xl text-primary" id="metric-3">1</div>
-              <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">High Risk Events</div>
-            </div>
-            <div class="bg-surface-container rounded p-3 text-center">
-              <div class="font-mono text-xl text-cyber-lime" id="metric-4">99</div>
-              <div class="font-mono text-[9px] text-on-surface-variant uppercase mt-1">Success Rate</div>
+          <!-- LIVE TELEMETRY FEED -->
+          <div class="glass-panel rounded-lg p-5 flex flex-col relative overflow-hidden h-[240px]">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+            <h2 class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant mb-4 pl-2">
+              Live Telemetry Feed
+            </h2>
+            <div class="flex-1 overflow-hidden relative font-mono text-[10px] pl-2 border border-outline-variant/10 bg-surface-container/30 rounded p-3">
+              <div class="ticker-inner space-y-1.5">
+                <div>&gt; SOLVER: Maneuver Planner v1</div>
+<div>&gt; OPTIMIZATION: Fuel-Optimal Delta-V</div>
+<div>&gt; burn_directions: ['along-track', 'cross-track']</div>
+<div>&gt; CONVERGENCE: SUCCESS (0.05m/s)</div>
+                <div>&gt; SOLVER: Maneuver Planner v1</div>
+<div>&gt; OPTIMIZATION: Fuel-Optimal Delta-V</div>
+<div>&gt; burn_directions: ['along-track', 'cross-track']</div>
+<div>&gt; CONVERGENCE: SUCCESS (0.05m/s)</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- DESIGN PREVIEW (per BUG-23, preserves DESIGN.md) -->
-        <div class="glass-panel rounded-lg overflow-hidden md:col-span-1 xl:col-span-1">
-          <img src="screen.png" alt="Phase 06 design preview" class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity" onerror="this.style.display='none'">
-          <div class="p-2 font-mono text-[9px] text-on-surface-variant text-center uppercase">Design Reference • Agentic Maneuver Planner</div>
+        <!-- Right column: Design Reference -->
+        <div class="glass-panel rounded-lg overflow-hidden flex flex-col gap-2">
+          <div class="p-3 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/40">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Design Reference</span>
+            <span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded font-mono text-[9px] uppercase">Mockup</span>
+          </div>
+          <div class="p-3">
+            <img src="screen.png" alt="Design Reference Preview" class="w-full h-auto opacity-70 hover:opacity-100 transition-opacity rounded border border-outline-variant/20 shadow-lg" onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center font-mono text-xs text-on-surface-variant\'>Preview screenshot omitted or loading.</div>'">
+          </div>
         </div>
 
-      </div><!-- end grid -->
+      </div>
     </main>
   </div>
 
@@ -265,36 +209,42 @@
     const p = location.pathname;
     document.querySelectorAll('.nav-link').forEach(a => {
       const href = a.getAttribute('href') || '';
-      const seg = href.split('/').find(s => s.startsWith('phase_'));
+      const seg = href.split('/').filter(Boolean).pop();
       if (seg && p.includes(seg)) {
-        a.classList.add('bg-surface-container-highest', 'text-cyber-lime',
-                        'border-l-2', 'border-cyber-lime', 'pl-2');
+        a.classList.add('bg-surface-container-highest', 'text-cyber-lime', 'border-l-2', 'border-cyber-lime', 'pl-4');
+        a.classList.remove('text-on-surface-variant');
       }
     });
+
     // Live clock
     setInterval(() => {
       const el = document.getElementById('phase-clock');
       if (el) el.textContent = new Date().toISOString().slice(0, 19) + 'Z';
     }, 1000);
-    // Animate metrics (count-up)
+
+    // Count-up helper
     function countUp(id, target, decimals, suffix, duration) {
       const el = document.getElementById(id);
       if (!el) return;
       const start = performance.now();
+      const targetVal = parseFloat(target) || 0;
       const step = (now) => {
         const t = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - t, 3);
-        const val = (target * eased);
+        const val = targetVal * eased;
         el.textContent = decimals ? val.toFixed(decimals) + suffix : Math.floor(val) + suffix;
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     }
-    // Call with phase-specific values
-    countUp('metric-1', 2, 0, '', 900);
-    countUp('metric-2', 0.05, 2, 'm/s', 900);
-    countUp('metric-3', 1, 0, '', 900);
-    countUp('metric-4', 99, 0, '%', 900);
+
+    // Trigger animations
+    setTimeout(() => {
+      countUp('metric-1', '1', 0, 'Planner v', 1000);
+      countUp('metric-2', '0.05', 1, 'm/s', 1200);
+      countUp('metric-3', '98.7', 1, '%', 1400);
+      countUp('metric-4', '0', 0, 'SUCCESS', 1600);
+    }, 200);
   </script>
 </body>
 </html>
