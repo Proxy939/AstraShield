@@ -44,7 +44,8 @@
 
   // Web Worker for propagation (offload per design)
   let propWorker = null;
-  let pendingWorkerResolve = null;
+  let workerRequestId = 0;
+  const pendingWorkerResolves = new Map();
 
   function initWorker() {
     if (propWorker) return;
@@ -102,7 +103,7 @@
             // ignore bad
           }
         }
-        self.postMessage({ type: 'positions', results, dateISO: msg.dateISO });
+        self.postMessage({ type: 'positions', reqId: msg.reqId, results, dateISO: msg.dateISO });
       };
     `;
     const blob = new Blob([workerSrc], { type: 'application/javascript' });
@@ -111,27 +112,33 @@
     URL.revokeObjectURL(url);
 
     propWorker.onmessage = function(e) {
-      if (e.data.type === 'positions' && pendingWorkerResolve) {
-        pendingWorkerResolve(e.data);
-        pendingWorkerResolve = null;
+      if (e.data.type === 'positions') {
+        const resolve = pendingWorkerResolves.get(e.data.reqId);
+        if (resolve) {
+          resolve(e.data);
+          pendingWorkerResolves.delete(e.data.reqId);
+        }
       }
+      // catalogLoaded etc. handled elsewhere or fire-and-forget
     };
   }
 
   async function propagateBatchViaWorker(noradList, date) {
     if (!propWorker) initWorker();
+    const reqId = ++workerRequestId;
     return new Promise((resolve) => {
-      pendingWorkerResolve = resolve;
+      pendingWorkerResolves.set(reqId, resolve);
       propWorker.postMessage({
         type: 'propagate',
+        reqId: reqId,
         norads: noradList,
         dateISO: date.toISOString()
       });
       // Safety timeout (longer for large catalogs; worker should not force main fallback)
       setTimeout(() => {
-        if (pendingWorkerResolve) {
-          pendingWorkerResolve({ type: 'positions', results: [], dateISO: date.toISOString() });
-          pendingWorkerResolve = null;
+        if (pendingWorkerResolves.has(reqId)) {
+          pendingWorkerResolves.get(reqId)({ type: 'positions', results: [], dateISO: date.toISOString() });
+          pendingWorkerResolves.delete(reqId);
         }
       }, 3000);
     });
