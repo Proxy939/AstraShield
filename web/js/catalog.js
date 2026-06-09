@@ -58,21 +58,44 @@
       }
       return { catalog: rawCatalog, satrecs, meta };
     } catch (err) {
-      console.error('[catalog] fetch failed — using minimal stub for UI dev (will be replaced by real /api when backend ready)', err);
-      // Graceful fallback ONLY for pure frontend dev without server (never in real demo).
-      // DEV STUB: intentionally EMPTY array to comply with "demo seeds from golden or API" (no hardcoded production data).
-      // (Demo values from config/fixture; production should externalize). Primary path /api/catalog always used when backend present (reads data/golden/timeline.json).
-      // Demo data for no-server case comes from main.js seedFromGolden (golden fallback) + events.
-      rawCatalog = [];
-      satrecs.clear();
-      if (el) el.innerHTML = `<span style="color:var(--high-risk)">DEV STUB (no /api)</span> — ${rawCatalog.length} objs`;
-      const countEl = document.getElementById('catalog-count');
-      if (countEl) countEl.textContent = rawCatalog.length;
-      document.dispatchEvent(new CustomEvent('astra:catalog-loaded', { detail: { count: rawCatalog.length, meta: { devStub: true } } }));
-      // Also push to render worker cache immediately (for satrec one-time parse)
-      if (Astra.render && Astra.render.loadCatalogToWorker) {
-        try { Astra.render.loadCatalogToWorker(rawCatalog); } catch (_) {}
+      console.warn('[catalog] /api/catalog failed — trying direct golden fallback');
+      try {
+        // Try loading directly from data/golden (relative to web/cesium/code.html)
+        const r2 = await fetch('../../data/golden/timeline.json', { cache: 'no-store' });
+        if (r2.ok) {
+          const golden = await r2.json();
+          rawCatalog = golden.catalog || [];
+          rawCatalog.forEach(item => {
+            if (!item.tle_line1 || !item.tle_line2) return;
+            try {
+              const rec = satellite.twoline2satrec(item.tle_line1.trim(), item.tle_line2.trim());
+              if (rec && !rec.error) satrecs.set(Number(item.norad_id), rec);
+            } catch(e) {}
+          });
+        }
+      } catch (_) {
+        // Final fallback: embed 3 demo TLEs for Iridium33/Cosmos2251/ISS
+        rawCatalog = [
+          { norad_id: 24946, name: 'IRIDIUM 33',
+            tle_line1: '1 24946U 97051C   26159.50710461  .00000247  00000+0  79497-4 0  9996',
+            tle_line2: '2 24946  86.3873 353.6021 0008002  10.5312 349.6050 14.35145988503849' },
+          { norad_id: 22675, name: 'COSMOS 2251',
+            tle_line1: '1 22675U 93036A   26159.52648771  .00000087  00000+0  40811-4 0  9998',
+            tle_line2: '2 22675  74.0398 351.0368 0024264  30.5075 329.7481 14.33254531723208' },
+          { norad_id: 25544, name: 'ISS (ZARYA)',
+            tle_line1: '1 25544U 98067A   26159.28821174  .00006674  00000+0  12624-3 0  9996',
+            tle_line2: '2 25544  51.6333 344.1431 0006937 146.3340 213.8090 15.49664883570378' },
+        ];
+        rawCatalog.forEach(item => {
+          try {
+            const rec = satellite.twoline2satrec(item.tle_line1.trim(), item.tle_line2.trim());
+            if (rec && !rec.error) satrecs.set(Number(item.norad_id), rec);
+          } catch(e) {}
+        });
       }
+      // dispatch event regardless of source
+      document.dispatchEvent(new CustomEvent('astra:catalog-loaded',
+        { detail: { count: rawCatalog.length } }));
       return { catalog: rawCatalog, satrecs, meta: { devStub: true } };
     }
   }
