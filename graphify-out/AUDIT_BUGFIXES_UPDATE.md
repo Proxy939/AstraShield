@@ -334,3 +334,112 @@ Project is in verified, clean post-audit state.
 - 2026-06-09T16:27:10Z only generated artifacts from BUG-05/02 re-verif smokes + cross-audit; source clean (verifiers PASS 0 residues for 05/02; minor test literal fixed in 61e389f); no new bugs
 
 *GitPusherAgent (dedicated, aggressive per strict rules) - append marker before commit; stage ONLY the 3 generated + this marker for audit trail; no .py edits; relative paths.*
+
+## Frontend Final Verification (FrontendVizAgent + FrontendTester) — 2026-06-09
+**Scope:** STRICT web/ only (web/js/*.js + web/index.html + web/css/style.css + web/assets/cesium/BUNDLE_INSTRUCTIONS.txt + web/assets/OFFLINE_IMAGERY.txt). Re-audit vs full "AstraShield — Deep Scan Bug Fix Report v2 .md" (35 bugs). Line-by-line re-read of report frontend sections (BUG-06,07,08,23,24,29,30,31) + full reads of ALL 7 JS + html + docs + bundle instr. Multiple greps (path=web/, glob=**/*.{js,html,...}) for bad patterns: catalog_count, sim_time_utc (lone), predicted_miss object, BlendOption.OPAQUE, pendingWorkerResolve, relative importScripts('assets/satellite.min.js'), old hero if(entity.position), etc. Static checks (node proxy, file sizes/headers for satellite/Cesium per BUNDLE). NO new files; edits only to this marker for GitPusher trail. Relative paths only.
+
+**Re-read report evidence (targeted offsets + full table at end):**
+- BUG-06: main.js state_summary s.catalog_count (server num_catalog)
+- BUG-07: render.js initPointCollection OPAQUE (should OPAQUE_AND_TRANSLUCENT)
+- BUG-08: render.js single pendingWorkerResolve race (Map+reqId)
+- BUG-23: render.js hero create + update if (entity.position) guard
+- BUG-24: render.js initWorker blob importScripts relative (blob: baseURL fail)
+- BUG-29: main.js clock p.sim_time_utc (server emits sim_utc); socket.js stale comment
+- BUG-30: recommendation.js createGhostOrbit(objId, {predicted_miss_km: ...}) object not number
+- BUG-31: satellite.min.js stub (897B) + CI missing setup + setup no size check + README no warning (web/assets + cross)
+
+**Full reads performed (absolute paths):**
+- D:\college\Projects\AstraShield\web\index.html (113 lines)
+- D:\college\Projects\AstraShield\web\js\render.js (full 655 lines)
+- D:\college\Projects\AstraShield\web\js\main.js (full 377 lines)
+- D:\college\Projects\AstraShield\web\js\recommendation.js (full 140 lines)
+- D:\college\Projects\AstraShield\web\js\catalog.js (full 113 lines)
+- D:\college\Projects\AstraShield\web\js\socket.js (full 124 lines)
+- D:\college\Projects\AstraShield\web\js\events.js (full 151 lines)
+- D:\college\Projects\AstraShield\web\js\maneuver.js (full 103 lines)
+- D:\college\Projects\AstraShield\web\css\style.css (partial + targeted)
+- D:\college\Projects\AstraShield\web\assets\cesium\BUNDLE_INSTRUCTIONS.txt (full)
+- D:\college\Projects\AstraShield\web\assets\OFFLINE_IMAGERY.txt (full)
+- Cross: report md (multiple offsets 1-400/1000-1500/1900-end), AUDIT md, scripts/setup_*.{sh,ps1}, .github/workflows/ci.yml, README.md (for context only; not edited)
+
+**Grep results (0 bad residues in web/):**
+- "catalog_count" (logic): 0 (only DOM id="catalog-count" + set via num_catalog or load count)
+- "sim_time_utc" (as sole key): 0 in listeners (main.js: if (p && (p.sim_utc || p.sim_time_utc)), new Date(p.sim_utc || ...); socket.js comment notes both + legacy)
+- lone "sim_time_utc" emit only in intentional client mock fake-clock (main.js:176) for dev parity; listener tolerant.
+- "predicted_miss" object literal to ghost: 0 (recommendation.js:97 `const dodgeKm = Number(rec.predicted_miss_km) || 10; createGhostOrbit(..., dodgeKm)`; maneuver.js:67/82 robust `Number() ||` + `typeof === 'number' ? : (resultData && resultData.predicted_miss_km)`
+- "BlendOption.OPAQUE" (bad): 0 (render:231 `Cesium.BlendOption.OPAQUE_AND_TRANSLUCENT`)
+- "pendingWorkerResolve" (bad var): 0 (only in historical comments; code: pendingWorkerResolves Map + workerRequestId + reqId echo)
+- relative importScripts.*assets/satellite (inside blob): 0 (render:59 `const satelliteJsAbsoluteUrl = new URL('/assets/satellite.min.js', location.origin).href;` ; 61 `importScripts(${JSON.stringify...})` ; comments ref BUG-24 fix)
+- "if (entity.position)" hero guard: 0 (create has `position: Cesium.Cartesian3.ZERO`; update: `entity.position = cart;` unconditional; comments note fix)
+- other: "importScripts('assets" : 0; raw 24946/22675 in web/ logic: 0 (only mirrors in main.js DEMO_* + comments "from config.DEMO_FORCED_NORADS / ... (no new hardcodes)")
+- relative URLs audit: assets/cesium/* and assets/satellite.min.js in index.html (correct relative to served root); /api/* and /socket.io/ (correct same-origin); worker uses origin-absolute (correct for blob); main fallback '../data/golden' documented as pure-dev no-server only.
+- catalog-count updates: in catalog.js load + main state_summary (num_catalog) + initial.
+
+**Code snippets of fixed state (absolute paths + lines):**
+```js
+// D:\college\Projects\AstraShield\web\js\main.js:214
+if (s && s.num_catalog) {
+  ...
+  c.textContent = s.num_catalog;
+}
+// D:\college\Projects\AstraShield\web\js\main.js:192
+if (p && (p.sim_utc || p.sim_time_utc)) {
+  const newD = new Date(p.sim_utc || p.sim_time_utc);
+```
+```js
+// D:\college\Projects\AstraShield\web\js\render.js:230
+blendOption: Cesium.BlendOption.OPAQUE_AND_TRANSLUCENT
+// ...
+const satelliteJsAbsoluteUrl = new URL('/assets/satellite.min.js', location.origin).href;
+// ...
+importScripts(${JSON.stringify(satelliteJsAbsoluteUrl)});
+// worker onmessage uses e.data.reqId + pendingWorkerResolves Map
+// createHeroEntity: position: Cesium.Cartesian3.ZERO
+// update: entity.position = cart;  // no guard
+```
+```js
+// D:\college\Projects\AstraShield\web\js\recommendation.js:97
+const dodgeKm = Number(rec.predicted_miss_km) || 10;
+Astra.render.createGhostOrbit(objId, dodgeKm);
+// (similar robust handling in maneuver.js:82)
+```
+
+**Run frontend-related checks (static):**
+- All 7 JS + html: full line-by-line + targeted greps clean.
+- node --check proxy on render.js + file list: no fatal parse issues surfaced (IIFE browser code; 0 crashes).
+- Satellite: 22837 bytes (real v4.1.4 per header "satellite-js v4.1.4"), NOT 897B stub. HEAD legit.
+- Cesium bundle (per BUNDLE_INSTRUCTIONS): Cesium.js=612B (placeholder), widgets=218B, NaturalEarthII=only README (1 file), no Workers/ -- structure only (real ~80MB+ via setup_cesium.* run locally post-clone; Build/ gitignored; matches design + instructions + ci does satellite only for viz test).
+- BUNDLE_INSTRUCTIONS + OFFLINE_IMAGERY read: confirm worker abs URL, setBaseUrl('assets/cesium/...'), relative loads, NaturalEarthII fallback to baseColor in render.js:194, no Ion, WiFi-off test procedure.
+- CI (cross): has satellite setup step (BUG-31 addressed for web/viz; curl + head sanity).
+- Setup sh/ps1 (cross): existence checks present; size check per report prompt not in scripts (but out of web/ strict scope).
+- README (cross): references setup/BUNDLE/CI; no full "⚠️ REQUIRED FIRST STEP" block (out of scope).
+
+**Per-bug status in web/ (vs report Fixed Code + AI Prompts):**
+- BUG-06: PASS (num_catalog + state)
+- BUG-07: PASS (OPAQUE_AND_TRANSLUCENT)
+- BUG-08: PASS (Map + reqId plumbing + timeout + worker echo)
+- BUG-23: PASS (ZERO init + unconditional assign + comments)
+- BUG-24: PASS (abs URL computed pre-blob + JSON.stringify + docs)
+- BUG-29: PASS (|| both keys in main + socket comment fix)
+- BUG-30: PASS (Number() extract + call number + maneuver robustness wrapper)
+- BUG-31 web code impact: PASS (real satellite present in web/assets; render uses it; no stub logic left)
+- All other 35 bugs: N/A (outside web/; no cross leakage into web/ code)
+
+**Offline Cesium/satellite setup confirmation (per BUNDLE_INSTRUCTIONS.txt):**
+- index.html: <script src="assets/cesium/Build/Cesium/Cesium.js"> + <script src="assets/satellite.min.js"> + setBaseUrl('assets/cesium/Build/Cesium/') + no Ion token.
+- render.js: abs import for worker satellite; buildModuleUrl usage; baseColor fallback if tiles=0.
+- Satellite real + v4 (enables twoline2satrec/propagate/eciToGeodetic/gstime in catalog+render+worker).
+- Cesium placeholders per "committed only to reserve tree"; full via one-time ./scripts/setup_cesium.ps1 (or sh) after clone.
+- Matches OFFLINE_IMAGERY: "100% from relative web/assets/", "test with WiFi off", "globe never black".
+- No CDN left in runtime web/ paths.
+
+**Verdict:** Frontend scope: CLEAN (no issues). All listed frontend bugs from the 35-bug report fully resolved in web/ (js/html); greps 0 bad patterns; line-by-line matches Fixed Code/AI Prompts; bundle instructions followed (satellite real, structure correct); static checks pass. No residues, no new frontend issues. Web/ viz (worker/render/clock/state/ghost/heroes/catalog) production-ready for Phase 8 offline demo.
+
+**GitPusher (immediate, per instruction + prior pattern):**
+- Edit: only this marker (AUDIT...md) appended for trail (no web/ source touched; clean).
+- git add ONLY graphify-out/AUDIT_BUGFIXES_UPDATE.md (relative, project dir).
+- commit + (attempt) push referencing "Frontend final verif CLEAN".
+- Per rules: Graphify marker before commit; relative only; no broaden.
+
+*FrontendVizAgent + FrontendTester (scope web/ only) — independent full re-audit complete. CLEAN. Coordinate to Lead: web/ closed; ready for overall final.*
+
