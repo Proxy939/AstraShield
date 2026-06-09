@@ -430,6 +430,42 @@
       }
     }
 
+    /* Tech Stack - flowing glassmorphism pills / badges, mono + themed */
+    .tech {
+      padding: 56px 0 64px;
+    }
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .tech-pill {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      color: var(--text);
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    .tech-pill:hover {
+      border-color: var(--cyan);
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 212, 255, 0.12);
+    }
+    .tech-pill.mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      letter-spacing: -0.01em;
+    }
+    .tech-pill.accent {
+      border-color: rgba(0, 212, 255, 0.4);
+      color: #e0f7ff;
+    }
+
     /* Placeholder for remaining sections (replaced incrementally by FrontendVizAgent) */
     .placeholder-section {
       padding: 120px 0;
