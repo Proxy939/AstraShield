@@ -56,7 +56,7 @@
     // Import from LOCAL BUNDLE (assets/satellite.min.js) - fully static/offline, no CDN.
     // Compute absolute URL here (main thread / page context) before embedding in blob string.
     // Blob worker's importScripts relative would resolve against the blob: URL (not page), so satellite undefined -> [] results -> ZERO sats.
-    const satelliteJsAbsoluteUrl = new URL('/assets/satellite.min.js', location.origin).href;
+    const satelliteJsAbsoluteUrl = new URL('../assets/satellite.min.js', location.href).href;
     const workerSrc = `
       importScripts(${JSON.stringify(satelliteJsAbsoluteUrl)});
 
