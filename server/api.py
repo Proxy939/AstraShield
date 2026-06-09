@@ -189,14 +189,15 @@ def api_simulate_maneuver():
                 from datetime import datetime, timezone
                 now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
                 sio.emit("clock", {"wall_utc": now, "sim_utc": event.get("tca_utc"), "note": "simulate_maneuver result"})
-        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        except Exception as exc:   # ← FIXED: catches all errors including RuntimeError, IndexError, etc. (was narrow 4 types)
+            print(f"[api] simulate_maneuver worker failed: {type(exc).__name__}: {exc}")
             # Best-effort: emit an error event so the UI can surface it. (data/calc issues)
             sio = get_socketio()
             if sio is not None:
                 sio.emit("recommendation", {
                     "event_id": event_id,
                     "action": "SIMULATE_ERROR",
-                    "error": str(exc),
+                    "error": f"{type(exc).__name__}: {exc}",
                 })
 
     threading.Thread(
