@@ -573,6 +573,51 @@
       gap: 6px;
     }
 
+    /* Footer - clean, minimal with logo, tagline, links, copyright */
+    .site-footer {
+      padding: 48px 0 36px;
+      border-top: 1px solid var(--glass-border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .site-footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .site-footer .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .site-footer .footer-tagline {
+      font-size: 12px;
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+    .site-footer .footer-links {
+      display: flex;
+      gap: 18px;
+      font-size: 12.5px;
+    }
+    .site-footer .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .site-footer .footer-links a:hover {
+      color: var(--cyan);
+    }
+    .site-footer .footer-copy {
+      font-size: 12px;
+      text-align: right;
+    }
+
     /* Placeholder for remaining sections (replaced incrementally by FrontendVizAgent) */
     .placeholder-section {
       padding: 120px 0;
