@@ -1963,7 +1963,7 @@ void homePosition() {
 24. **BUG-18 → BUG-20, BUG-22** — Cleanup / performance
 
 
-After all the bugs have been fixed, here is the updated bug report:Download the two required offline asset libraries for the AstraShield web frontend and place them at the correct paths relative to the repository root.
+here is the updated bug report:Download the two required offline asset libraries for the AstraShield web frontend and place them at the correct paths relative to the repository root.
 1. satellite.js v4.1.4
 - Download URL: https://cdn.jsdelivr.net/npm/satellite.js@4.1.4/dist/satellite.min.js
 - Save to: web/assets/satellite.min.js (overwrite the existing placeholder)
