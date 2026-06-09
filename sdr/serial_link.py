@@ -13,6 +13,7 @@ Guarded:
 - Import of this module NEVER opens ports or requires hardware.
 - Use: link = SerialRotorLink(port="COM3" or "/dev/ttyUSB0", baud=9600); link.point(az, el)
 - Safe in CI / `python -m sdr` / server start.
+- Port via env (DEFAULT_PORT_ENV=SDR_ROTOR_PORT); demo values fall back gracefully (production: externalize config).
 
 Ties to:
 - hardware/firmware/rotator_controller or hardware/firmware/ (Arduino Nano + 2x SG90)
@@ -33,7 +34,9 @@ try:
 
     serial = _serial
     SERIAL_AVAILABLE = True
-except Exception:
+except ImportError as exc:
+    # optional import per rules (keep fallback no-op)
+    print(f"[sdr/serial_link] pyserial not available (ImportError), SERIAL_AVAILABLE=False: {exc}")
     SERIAL_AVAILABLE = False
 
 
@@ -68,7 +71,8 @@ class SerialRotorLink:
             # brief settle
             # self._ser.write(b"H\n")  # optional home on connect
             return True
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError, TypeError) as exc:
+            # hardware serial specific (SerialException is often OSError subclass)
             self._last_error = f"open failed: {exc}"
             self._ser = None
             return False
@@ -77,8 +81,9 @@ class SerialRotorLink:
         if self._ser is not None:
             try:
                 self._ser.close()
-            except Exception:
-                pass
+            except (OSError, AttributeError) as exc:
+                # guarded close, non-silent for dev
+                self._last_error = f"close warn (ignored): {exc}"
             self._ser = None
 
     def send_command(self, cmd: str) -> tuple[bool, str]:
@@ -96,10 +101,11 @@ class SerialRotorLink:
                 raw = self._ser.readline()
                 if raw:
                     resp = raw.decode("ascii", errors="ignore").strip()
-            except Exception:
+            except (OSError, UnicodeError) as exc:
                 resp = "(no resp)"
             return True, resp or "OK"
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError) as exc:
+            # hw serial specific
             self._last_error = str(exc)
             return False, self._last_error
 
@@ -134,8 +140,9 @@ def send_rotor_command(port: str | None = None, cmd: str = "H") -> tuple[bool, s
         if len(parts) >= 3:
             try:
                 return link.point(float(parts[1]), float(parts[2]))
-            except Exception:
-                pass
+            except (ValueError, TypeError, IndexError) as exc:
+                # avoid silent 'pass' in core helper; log + fallthrough to home/stop
+                print(f"[sdr/serial_link] rotor cmd parse failed (non-fatal): {exc}")
     if cmd.strip().upper() == "S":
         return link.stop()
     return link.home()

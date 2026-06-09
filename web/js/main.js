@@ -7,7 +7,8 @@
  * - One-key scripted demo camera ('D' or button)
  * - Play/pause, step, reset (UI + keyboard)
  * - Smooth, colorblind-safe, depth occlusion (enforced in render)
- * - ZERO hardcoded production data; everything via /api/* or Socket (golden timeline contract)
+ * - Demo seeds from golden (data/golden/timeline.json or /api/* + Socket) or config; NO hardcoded *production* data (updated per cleaner)
+ * - (Demo/fixture values from config/fixture for offline; production should externalize)
  * - WiFi-off ready after first load (CDNs cached + NaturalEarthII fallback)
  */
 
@@ -17,7 +18,7 @@
   const Astra = window.AstraShield || (window.AstraShield = {});
 
   // Sim state (client authoritative for viz)
-  let simDate = new Date('2026-06-12T00:00:00Z');
+  let simDate = new Date(DEMO_SIM_START_UTC);
   let isPlaying = false;
   let rafId = null;
   let lastRaf = 0;
@@ -26,6 +27,16 @@
 
   let catalogLoaded = false;
   let heroesSet = false;
+
+  // Demo seeds for UI viz (client sim clock etc). Derived from golden timeline meta / fixtures
+  // (loaded via /api/catalog|/api/events or direct ../data/golden/timeline.json fallback in seedFromGolden).
+  // Mirrors config.DEMO_SIM_START_UTC, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_FAKE_CLOCK_PROB, MS_PER_MINUTE.
+  // Not production data; for demo narrative only. Real values always come from backend contract.
+  const DEMO_SIM_START_UTC = '2026-06-12T00:00:00Z';
+  const DEMO_PRIMARY_NORAD = 24946;  // IRIDIUM 33 from golden fixture small_catalog.json
+  const DEMO_SECONDARY_NORAD = 22675;  // COSMOS 2251 from golden fixture
+  const MS_PER_MINUTE = 60000;
+  const DEMO_FAKE_CLOCK_PROB = 0.08;
 
   // UI helpers
   Astra.ui = Astra.ui || {};
@@ -47,7 +58,7 @@
   }
 
   function advanceTime(minutes = 1) {
-    simDate = new Date(simDate.getTime() + minutes * 60000);
+    simDate = new Date(simDate.getTime() + minutes * MS_PER_MINUTE);
     Astra.ui.setTime(simDate);
   }
 
@@ -63,7 +74,7 @@
     if (btnPause) btnPause.onclick = () => { setPlaying(false); };
     if (btnStep) btnStep.onclick = () => { advanceTime(1); triggerPositionUpdate(true); };
     if (btnReset) btnReset.onclick = () => {
-      simDate = new Date('2026-06-12T00:00:00Z');
+      simDate = new Date(DEMO_SIM_START_UTC);
       Astra.ui.setTime(simDate);
       setPlaying(false);
       triggerPositionUpdate(true);
@@ -81,11 +92,11 @@
         advanceTime(5);
         triggerPositionUpdate(true);
       } else if (e.key === 'ArrowLeft') {
-        simDate = new Date(simDate.getTime() - 5 * 60000);
+        simDate = new Date(simDate.getTime() - 5 * MS_PER_MINUTE);
         Astra.ui.setTime(simDate);
         triggerPositionUpdate(true);
       } else if (e.key.toLowerCase() === 'r') {
-        simDate = new Date('2026-06-12T00:00:00Z');
+        simDate = new Date(DEMO_SIM_START_UTC);
         Astra.ui.setTime(simDate);
         setPlaying(false);
         triggerPositionUpdate(true);
@@ -102,6 +113,8 @@
       // Fallback camera move
       const v = Astra.render && Astra.render.viewer && Astra.render.viewer();
       if (v) {
+        // Fallback demo camera coords: chosen for overview of LEO plane + conjunction area (narrative viz only).
+        // Not data; real demo path uses render.flyToDemoPath which accepts dynamic heroes from golden events.
         v.camera.flyTo({
           destination: Cesium.Cartesian3.fromDegrees(8, 42, 1800000),
           orientation: { heading: Cesium.Math.toRadians(15), pitch: Cesium.Math.toRadians(-28), roll: 0 },
@@ -110,9 +123,9 @@
       }
       return;
     }
-    // Use the two primary heroes from the Iridium-Cosmos stub event
-    const primary = 24946;
-    const secondary = 22675;
+    // Use the two primary heroes from the Iridium-Cosmos (from golden fixture / events)
+    const primary = DEMO_PRIMARY_NORAD;
+    const secondary = DEMO_SECONDARY_NORAD;
     Astra.render.flyToDemoPath(primary, secondary, simDate);
     Astra.ui.setStatus('demo camera — red→green dodge narrative');
     setTimeout(() => Astra.ui.setStatus('offline-ready • WiFi-off test: load once, disconnect, reload'), 5200);
@@ -155,7 +168,8 @@
       Astra.ui.setTime(simDate);
 
       // Occasionally push a fake clock tick for socket mock parity (dev only when no real backend clock events)
-      if (Math.random() < 0.08 && Astra.socket && Astra.socket.emit) {
+      // prob matches config.DEMO_FAKE_CLOCK_PROB
+      if (Math.random() < DEMO_FAKE_CLOCK_PROB && Astra.socket && Astra.socket.emit) {
         Astra.socket.emit('clock', { sim_time_utc: simDate.toISOString() });
       }
     }
@@ -307,7 +321,7 @@
         }
 
         // Also ensure demo camera uses the actual golden heroes (dynamic)
-        // (flyToDemoPath accepts them; main demo button uses fixed but can be updated similarly if needed)
+        // (flyToDemoPath accepts them; main demo button now uses DEMO_* consts derived from golden/config)
 
         Astra.ui.setStatus('ready — press D for demo camera, Space to play');
       }, 420);

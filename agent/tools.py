@@ -6,7 +6,7 @@ Hybrid: these compute the numbers; planner + trace supply narration.
 Key rules from architectural-design.md:
 - Always rescreen after simulated burn (a burn can create new conjunctions).
 - Optimize Pc (B-plane), not raw distance.
-- Use along-track rule-of-thumb: ~260 km/day separation growth per 1 m/s Δv
+- Use along-track rule-of-thumb: ~DRIFT_KM_PER_MPS_PER_DAY km/day separation growth per 1 m/s Δv (see config)
   (equivalent to doc's "≈2.6 km/day per 1 cm/s").
 - CARA red line = PC_HIGH_RISK from config.
 """
@@ -14,7 +14,7 @@ Key rules from architectural-design.md:
 import math
 
 try:
-    from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM
+    from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM
 except ImportError:
     # Fallback so the module runs when executed directly (python agent/tools.py)
     # or under test harnesses. When run as `python -m agent` the parent path
@@ -22,11 +22,11 @@ except ImportError:
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM
+    from config import CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, PC_HIGH_RISK, SCREEN_DISTANCE_KM
 
 
 def predict_new_pc(
-    pc0: float, miss0_km: float, miss1_km: float, sigma_km: float = 2.5
+    pc0: float, miss0_km: float, miss1_km: float, sigma_km: float = CPA_SIGMA_KM
 ) -> float:
     """B-plane Pc estimator (Gaussian miss-distance model).
 
@@ -75,8 +75,8 @@ def simulate_maneuver(
     miss0 = float(event.get("miss_distance_km", 0.0))
     # pc0 not needed directly; rescreen will use original
     t_days = float(lead_time_hours) / 24.0
-    # growth: 260 km per (m/s * day) for along-track (and conservative for others)
-    growth = 260.0 * abs(float(delta_v_m_s)) * t_days
+    # growth: DRIFT_KM_PER_MPS_PER_DAY km per (m/s * day) for along-track (and conservative for others)
+    growth = DRIFT_KM_PER_MPS_PER_DAY * abs(float(delta_v_m_s)) * t_days
     pred_miss = miss0 + growth
     # ALWAYS RESCREEN
     pred_pc = rescreen(event, pred_miss)
@@ -126,7 +126,7 @@ def compute_cam(event: dict, catalog: list[dict] | None = None) -> dict:
         "delta_v_m_s": dv,
         "burn_direction": direction,
         "lead_time_hours": lead,
-        "reason": f"CARA red (Pc={pc:.2e}, miss={miss} km); 260*dv*t growth model",
+        "reason": f"CARA red (Pc={pc:.2e}, miss={miss} km); {DRIFT_KM_PER_MPS_PER_DAY}*dv*t growth model",
     }
 
 
@@ -152,4 +152,4 @@ def _select_maneuver_object(event: dict, catalog: list[dict]) -> int:
         return int(prim)
     if sec is not None:
         return int(sec)
-    return 24946  # golden Iridium-33 fallback
+    return next(iter(DEMO_FORCED_NORADS))  # golden Iridium-33 fallback (from config DEMO_FORCED_NORADS)

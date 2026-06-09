@@ -7,7 +7,7 @@ Entry point: python -m conjunction
 - Broad-phase (cKDTree) + narrow CPA refine.
 - Writes ONLY the "events" array (and updates meta.generated_utc) back into timeline.json.
 - Follows exactly the Architecture/What to do/What NOT in docs/architectural-design.md
-- All constants from config.py (no hard-coded numbers).
+- All production constants from config.py (demo/fixture values from config/fixture for offline/CI; production should externalize; no hard-coded numbers in core logic).
 - Deterministic; Iridium-Cosmos must be detectable once P2/P3 inject real pre-collision TLEs.
 
 After significant .py change: report to Lead Orchestrator (GitPusher handles Graphify before commit).

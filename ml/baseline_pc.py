@@ -18,10 +18,12 @@ import numpy as np
 from config import PC_HIGH_RISK  # not used directly here
 
 # Tuned proxies so that a ~0.42 km miss on payload×payload yields Pc ~3e-4 (matches stub example scale)
+# Keys match object_type values from ingest/celestrak._classify_object_type() and ml/features.py
+# (e.g. "ROCKET BODY" with space, not underscore; "PAYLOAD", "DEBRIS", "UNKNOWN").
 TYPE_SIGMA_KM: dict[str, float] = {
     "PAYLOAD": 0.180,
     "DEBRIS": 0.550,
-    "ROCKET_BODY": 0.420,
+    "ROCKET BODY": 0.420,
     "UNKNOWN": 0.450,
 }
 DEFAULT_SIGMA_KM = 0.400

@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import R_COARSE_KM, SCREEN_DISTANCE_KM
+from config import R_COARSE_KM, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_SIM_START_UTC
 from conjunction.broadphase import find_close_pairs_at_timestep, run_broadphase
 from conjunction.events import dedup_and_filter_events
 from conjunction.refine import compute_linear_cpa, refine_cpa
@@ -76,14 +76,14 @@ def test_conjunction_cpa_from_synthetic_states_and_dedup(tmp_path):
     # Load fixture for norad ids (from #4)
     catalog = json.loads(Path("data/golden/fixtures/small_catalog.json").read_text(encoding="utf-8"))
     norads = [int(c["norad_id"]) for c in catalog]
-    assert 24946 in norads and 22675 in norads
+    assert IRIDIUM_33_NORAD in norads and COSMOS_2251_NORAD in norads
 
     # Synthetic close states at one step for pair 1,2 (Iridium-Cosmos)
     n = len(norads)
     positions = np.zeros((n, 2, 3))  # 2 times for simplicity
     velocities = np.zeros((n, 2, 3))
-    # At t=0, Iridium idx1 and Cosmos idx2 close
-    i, j = norads.index(24946), norads.index(22675)
+    # At t=0, Iridium idx1 and Cosmos idx2 close (ids from config)
+    i, j = norads.index(IRIDIUM_33_NORAD), norads.index(COSMOS_2251_NORAD)
     positions[i, 0] = [100.0, 0, 0]
     positions[j, 0] = [100.1, 0.05, 0]
     velocities[i, 0] = [7.5, 0, 0]
@@ -100,10 +100,10 @@ def test_conjunction_cpa_from_synthetic_states_and_dedup(tmp_path):
 
     # Build cpa_results as conjunction main would
     cpa_results = [(i, j, 0, t_star, d, v)]
-    events = dedup_and_filter_events(cpa_results, norads, "2026-06-12T00:00:00Z", 60)
+    events = dedup_and_filter_events(cpa_results, norads, DEMO_SIM_START_UTC, 60)
     assert len(events) == 1
     ev = events[0]
-    assert {ev["primary"], ev["secondary"]} == {24946, 22675}
+    assert {ev["primary"], ev["secondary"]} == {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
     assert ev["miss_distance_km"] == approx(d, abs=0.001)
     assert ev["relative_velocity_km_s"] == approx(v, abs=0.01)
 

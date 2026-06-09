@@ -11,6 +11,7 @@ Constraints (per task):
 - Reuses config + sgp4 (no new pip deps; pyserial already in requirements.txt).
 - python -m sdr : prints computed passes (offline).
 - Independent of live hardware; real vs placeholder documented in hardware/.
+- Demo/fallback values (observer, targets, embedded TLEs, placeholders) from config/fixture for offline; production should externalize.
 
 After changes: report explicitly for Graphify + GitPusher.
 """

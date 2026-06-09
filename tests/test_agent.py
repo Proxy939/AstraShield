@@ -15,7 +15,7 @@ from pytest import approx
 from agent.maneuver import generate_recommendation
 from agent.planner import plan_maneuvers, plan_and_attach
 from agent.tools import compute_cam
-from config import PC_HIGH_RISK
+from config import PC_HIGH_RISK, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 
 
 def _load_demo_catalog() -> list[dict]:
@@ -25,11 +25,11 @@ def _load_demo_catalog() -> list[dict]:
 def test_agent_deterministic_decision_high_pc_maneuver():
     """Core deterministic rule (in tools.compute_cam): Pc > PC_HIGH_RISK (or >=) yields MANEUVER."""
     catalog = _load_demo_catalog()
-    high_pc = PC_HIGH_RISK * 3.0  # > 1e-4
+    high_pc = PC_HIGH_RISK * 3.0  # > config.PC_HIGH_RISK (demo from golden fixture)
     event = {
         "event_id": "evt-high",
-        "primary": 24946,
-        "secondary": 22675,
+        "primary": IRIDIUM_33_NORAD,
+        "secondary": COSMOS_2251_NORAD,
         "miss_distance_km": 0.05,
         "probability_of_collision": high_pc,
     }
@@ -52,7 +52,7 @@ def test_agent_deterministic_decision_low_pc_monitor():
     event = {
         "event_id": "evt-low",
         "primary": 25544,
-        "secondary": 24946,
+        "secondary": IRIDIUM_33_NORAD,
         "miss_distance_km": 50.0,
         "probability_of_collision": low_pc,
     }
@@ -72,8 +72,8 @@ def test_agent_plan_maneuvers_uses_threshold_from_config():
     catalog = _load_demo_catalog()
     tl = {
         "events": [
-            {"event_id": "e1", "primary": 24946, "secondary": 22675, "miss_distance_km": 0.1, "probability_of_collision": PC_HIGH_RISK + 1e-5},
-            {"event_id": "e2", "primary": 25544, "secondary": 24946, "miss_distance_km": 30.0, "probability_of_collision": PC_HIGH_RISK * 0.01},
+            {"event_id": "e1", "primary": IRIDIUM_33_NORAD, "secondary": COSMOS_2251_NORAD, "miss_distance_km": 0.1, "probability_of_collision": PC_HIGH_RISK + 1e-5},
+            {"event_id": "e2", "primary": 25544, "secondary": IRIDIUM_33_NORAD, "miss_distance_km": 30.0, "probability_of_collision": PC_HIGH_RISK * 0.01},
         ],
         "catalog": catalog,
     }
@@ -88,3 +88,4 @@ def test_agent_config_threshold_import():
     """Must import PC_HIGH_RISK from config (locked)."""
     assert PC_HIGH_RISK == approx(1e-4)
     assert PC_HIGH_RISK > 0
+    # norad seeds now from config too (avoids literals; fixture-driven tests use small_catalog.json)

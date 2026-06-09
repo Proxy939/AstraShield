@@ -27,8 +27,9 @@ def main(port: int = 5000) -> int:
     """Launch the Flask + Socket.IO server.
 
     port: default 5000 to match the original hard-coded value and the
-          printed endpoints in the Phase 7 banner.  The CLI (astrashield serve --port)
-          passes a value; direct `python -m server` continues to use the default.
+          printed endpoints in the Phase 7 banner (demo default for compatibility).
+          The CLI (astrashield serve --port) passes a value; direct `python -m server` continues to use the default.
+          (Production: externalize via env/CLI; demo values from fixture.)
     """
     print("=" * 60)
     print("AstraShield Phase 7 — Flask + Socket.IO Backend")

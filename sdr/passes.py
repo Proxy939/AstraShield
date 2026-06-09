@@ -9,6 +9,7 @@ Computes AOS/LOS + max elevation for weather sats + ISS.
     server/timeline.py:get_sdr_passes, server/realtime.py (sdr_pass emit),
     web/js/main.js (p.satellite etc), astrashield/pipeline.py DEMO_SDR,
     /api/sdr/passes , golden timeline.json .
+- Fallback/hard defaults + _FALLBACK_TLES are demo values from config/fixture (for offline/CI when config import fails); production should externalize.
 
 API:
     get_predicted_passes(min_elev=None, start_utc=None, days=None) -> list[dict]
@@ -34,6 +35,7 @@ from sgp4.api import Satrec, jday
 # Config-driven (single source of truth). Import inside func for robust -m usage.
 try:
     from config import (
+        EARTH_RADIUS_KM,
         SDR_MIN_ELEVATION_DEG,
         SDR_OBSERVER_ALT_KM,
         SDR_OBSERVER_LAT_DEG,
@@ -41,9 +43,11 @@ try:
         SDR_PREDICT_DAYS,
         SDR_PREDICT_STEP_SEC,
         SDR_TARGETS,
+        SIM_START_UTC,
     )
-except Exception:
-    # Hard defaults if config not importable (defensive, keeps CI green)
+except ImportError as exc:
+    # Hard defaults if config not importable (defensive, keeps CI green). Log per rules.
+    print(f"[sdr/passes] config import failed (ImportError), using hard defaults: {exc}")
     SDR_OBSERVER_LAT_DEG = 28.6139
     SDR_OBSERVER_LON_DEG = 77.2090
     SDR_OBSERVER_ALT_KM = 0.0
@@ -98,8 +102,8 @@ def _load_tle_from_cache(norad: int) -> tuple[str, str] | None:
                 if ln.startswith("1 ") and str(norad) in ln:
                     if i + 1 < len(lines) and lines[i + 1].startswith("2 "):
                         return ln, lines[i + 1]
-        except Exception:
-            pass
+        except (OSError, UnicodeError) as exc:
+            print(f"[sdr/passes] stations TLE cache read failed (non-fatal): {exc}")
     # 2. timeline catalog (may contain ISS or others if full ingest ran)
     if TIMELINE_PATH.exists():
         try:
@@ -110,8 +114,8 @@ def _load_tle_from_cache(norad: int) -> tuple[str, str] | None:
                     l2 = c.get("tle_line2", "").strip()
                     if l1.startswith("1 ") and l2.startswith("2 "):
                         return l1, l2
-        except Exception:
-            pass
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"[sdr/passes] timeline catalog TLE load failed (non-fatal): {exc}")
     return None
 
 
@@ -153,7 +157,7 @@ def _elevation_at(sat: Satrec, t: datetime, lat: float, lon: float, alt: float) 
     # Site ECEF (WGS84 approx)
     latr = math.radians(lat)
     lonr = math.radians(lon)
-    re = 6378.137
+    re = EARTH_RADIUS_KM
     f = 1.0 / 298.257223563
     e2 = f * (2.0 - f)
     sinp = math.sin(latr)
@@ -273,10 +277,11 @@ def get_predicted_passes(
         try:
             if TIMELINE_PATH.exists():
                 meta = json.loads(TIMELINE_PATH.read_text(encoding="utf-8")).get("meta", {})
-                start = isoparse(meta.get("sim_start_utc", "2026-06-12T00:00:00Z"))
+                start = isoparse(meta.get("sim_start_utc", SIM_START_UTC))
             else:
                 start = datetime.now(timezone.utc)
-        except Exception:
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"[sdr/passes] timeline start_utc load failed, falling back to now: {exc}")
             start = datetime.now(timezone.utc)
     if start.tzinfo is None:
         start = start.replace(tzinfo=timezone.utc)
@@ -290,7 +295,9 @@ def get_predicted_passes(
         l1, l2 = _get_tle(norad, name)
         try:
             sat = Satrec.twoline2rv(l1, l2)
-        except Exception:
+        except (ValueError, TypeError) as exc:
+            # avoid silent continue in core sat loop; print for dev visibility
+            print(f"[sdr/passes] invalid TLE for {name} (norad={norad}), skipping: {exc}")
             continue
         ps = _find_passes_for_sat(name, freq, mode, sat, start, ndays, step, min_e, lat, lon, alt)
         all_passes.extend(ps)

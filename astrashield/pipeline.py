@@ -10,6 +10,8 @@ We just sequence them and add progress/summary.
 Phase 9 (SDR) feeds sdr_passes independently (parallel track) via guarded import of sdr.passes.
 Supports --fixture for small deterministic CI runs (3-object Iridium-Cosmos demo).
 Fully offline after data/cache/ TLEs are present.
+
+Note: contains inline DEMO_CATALOG / DEMO_SDR / golden event stubs for fixture/offline fallback (demo values from config/fixture; production should externalize secrets/overrides via env).
 """
 
 from __future__ import annotations
@@ -74,8 +76,10 @@ def _get_sdr_passes() -> list[dict[str, Any]]:
         computed = get_predicted_passes()
         if computed:
             return computed
-    except Exception:
-        pass
+    except ImportError as exc:
+        print(f"[pipeline] sdr.passes optional (ImportError), using DEMO_SDR: {exc}")
+    except Exception as exc:
+        print(f"[pipeline] sdr.passes _get failed (non-fatal), using DEMO_SDR: {exc}")
     return DEMO_SDR
 
 
@@ -157,7 +161,8 @@ def build(fixture: str | None = None) -> None:
                         "object_type": _classify_object_type(name),
                     })
                 print(f"  Loaded TLE catalog from fixture small_golden.tle ({len(catalog)} objects)")
-            except Exception as exc:
+            except (ImportError, ValueError, OSError, json.JSONDecodeError) as exc:
+                # data/parse issue for fixture TLE; fallback + log (not silent)
                 print(f"  WARN: failed to parse TLE fixture ({exc}); falling back to DEMO")
                 catalog = DEMO_CATALOG
         else:
@@ -221,6 +226,7 @@ def build(fixture: str | None = None) -> None:
         _save_timeline(tl)
         print(f"  [sdr] injected {len(sdr_passes)} predicted passes (SGP4, min 20°)")
     except Exception as exc:
+        # guarded sdr inject in build (keep resilient, already logs); broad ok for top level orchestration but specific where possible inside
         print(f"  [sdr] WARNING: could not inject (using prior): {exc}")
 
     # Final summary / contract check
@@ -327,7 +333,7 @@ def verify() -> int:
         from propagate.propagate import validate_vallado
 
         validate_vallado()
-    except Exception as e:
+    except (ImportError, RuntimeError, AttributeError, ValueError) as e:
         failures.append(f"propagate validate_vallado: {e}")
 
     # 2. Conjunction gates (requires timeline + npy from prior phases)
@@ -337,7 +343,7 @@ def verify() -> int:
 
         if not validate_conjunctions(str(TIMELINE_PATH)):
             failures.append("conjunction.validate_conjunctions: Iridium-Cosmos pair not present")
-    except Exception as e:
+    except (ImportError, RuntimeError, AttributeError, ValueError) as e:
         failures.append(f"conjunction validate: {e}")
 
     # 3. ML rank #1 requirement (DoD)
@@ -357,7 +363,7 @@ def verify() -> int:
                 )
             else:
                 print("  SUCCESS: Iridium-Cosmos (24946 × 22675) ranks #1")
-    except Exception as e:
+    except (FileNotFoundError, json.JSONDecodeError, ValueError, KeyError, TypeError, OSError) as e:
         failures.append(f"ml rank check: {e}")
 
     if failures:

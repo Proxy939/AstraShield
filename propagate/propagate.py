@@ -16,9 +16,11 @@ from dateutil.parser import isoparse
 from sgp4.api import Satrec, SatrecArray, jday
 
 from config import (
+    EARTH_RADIUS_KM,
     POSITIONS_NPY,
     PROPAGATION_DAYS,
     PROPAGATION_STEP_SECONDS,
+    SIM_START_UTC,
     VELOCITIES_NPY,
 )
 
@@ -88,7 +90,7 @@ def propagate_states(sats: list[Satrec]) -> tuple[np.ndarray, np.ndarray]:
     # Load sim window from timeline meta (frozen contract)
     with open(TIMELINE_PATH, "r", encoding="utf-8") as f:
         meta = json.load(f).get("meta", {})
-    sim_start = meta.get("sim_start_utc", "2026-06-12T00:00:00Z")
+    sim_start = meta.get("sim_start_utc", SIM_START_UTC)
     jds, frs = build_time_grid(sim_start)
     print(f"  [propagate] time grid: {len(jds)} steps @ {PROPAGATION_STEP_SECONDS}s over {PROPAGATION_DAYS}d")
     err, r, v = arr.sgp4(jds, frs)  # err (n,nt), r/v (n,nt,3) km km/s TEME
@@ -132,7 +134,7 @@ def validate_iss_sanity(pos: np.ndarray, norads: list[int]) -> None:
         return
     r0 = pos[idx, 0]
     v0 = pos[idx, 0] if pos.shape[2] == 3 else pos[idx, 0, :3]  # defensive
-    alt = float(np.linalg.norm(r0) - 6378.137)
+    alt = float(np.linalg.norm(r0) - EARTH_RADIUS_KM)
     speed = float(np.linalg.norm(pos[idx, 0]))
     print(f"  [validate] ISS sanity (row {idx}): alt={alt:.1f} km (target 400-420), |v|={speed:.2f} km/s (target ~7.66)")
     if not (380 < alt < 450):

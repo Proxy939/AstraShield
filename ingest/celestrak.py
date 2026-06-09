@@ -13,11 +13,11 @@ from typing import Iterable
 import requests
 from sgp4.api import Satrec
 
-from config import ALTITUDE_FILTER_KM, CACHE_DIR, MAX_OBJECTS
+from config import ALTITUDE_FILTER_KM, CACHE_DIR, DEMO_FORCED_NORADS, EARTH_RADIUS_KM, MAX_OBJECTS, MU_KM3_S2
 
 
 # Demo ground-truth NORADs that must be forced in (even if alt band marginal)
-FORCED_NORADS: set[int] = {24946, 22675}  # IRIDIUM-33, COSMOS-2251
+FORCED_NORADS: set[int] = DEMO_FORCED_NORADS  # from config (was {24946, 22675})
 
 # Focused LEO + debris groups (public CelesTrak, no auth). See docs/architectural-design.md
 # Using verified group slugs from CelesTrak /NORAD/elements/ (2026-06).
@@ -132,12 +132,13 @@ def _perigee_apogee_alt_km(l1: str, l2: str) -> tuple[float, float]:
         if n <= 0.0:
             return -9999.0, -9999.0
         n_rad_s = n / 60.0
-        mu = 398600.4418  # km^3/s^2
+        mu = MU_KM3_S2
         a = (mu / (n_rad_s * n_rad_s)) ** (1.0 / 3.0)
-        rp = a * (1.0 - e) - 6378.137
-        ra = a * (1.0 + e) - 6378.137
+        rp = a * (1.0 - e) - EARTH_RADIUS_KM
+        ra = a * (1.0 + e) - EARTH_RADIUS_KM
         return rp, ra
-    except Exception:
+    except (ValueError, TypeError, ZeroDivisionError, AttributeError, Exception) as exc:
+        # data/calc issue for perigee (bad TLE elements etc); sentinel return per design
         return -9999.0, -9999.0
 
 
@@ -184,6 +185,7 @@ def curate_catalog(
                         "object_type": _classify_object_type(name),
                     }
         except Exception as exc:
+            # fetch/curate group fail (network, parse, data issues); WARN + continue per original resilience
             print(f"  [celestrak] WARN: group {g} failed ({exc}); continuing")
 
     # 2. force the critical pair via direct CATNR (guarantees presence + fresh TLE)
@@ -202,6 +204,7 @@ def curate_catalog(
                         print(f"  [celestrak] forced CATNR {nid} injected: {name}")
                         break
             except Exception as exc:
+                # CATNR fetch fail (data/network); log WARN (non-fatal for other objects)
                 print(f"  [celestrak] WARN: CATNR {nid} fetch failed ({exc})")
 
     # 3. assemble, prioritize forced, cap, sort by norad (stable for array indexing)

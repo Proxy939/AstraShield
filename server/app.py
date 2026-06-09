@@ -11,6 +11,7 @@ Per spec: server only reads timeline.json; simulate_maneuver is async/scoped.
 
 from pathlib import Path
 from typing import Any
+import os
 
 from flask import Flask, jsonify, send_from_directory, request
 
@@ -36,7 +37,8 @@ def create_app() -> tuple[Flask, Any]:
     Returns (app, socketio) so __main__.py can call socketio.run().
     """
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = "astrashield-phase7-demo-only"
+    # Use ASTRASHIELD_SECRET_KEY env var in production; fallback only for local/demo (never commit real secrets).
+    app.config["SECRET_KEY"] = os.environ.get('ASTRASHIELD_SECRET_KEY', 'dev-only-insecure-key-for-demo')
     # Do not use Flask's own static_folder for web/; we control it below so
     # that /js, /css, /assets, and / map cleanly to the Phase 8 sources.
 
@@ -77,7 +79,7 @@ def create_app() -> tuple[Flask, Any]:
             "<code>recommendation</code>, <code>sdr_pass</code>, <code>state_summary</code>.</p>"
             "<p>When Phase 8 lands, open <code>/</code> for the 3D globe.</p>"
             "<p>Golden timeline recommendations are served from <code>data/golden/timeline.json</code> "
-            "(Phase 6 output).</p>"
+            "(Phase 6 output; demo seeds from fixtures + config, not hardcoded production data).</p>"
             "</body></html>",
             200,
             {"Content-Type": "text/html; charset=utf-8"},

@@ -3,7 +3,7 @@
  * SHAP "why" panel + recommendation display.
  * Data arrives exclusively via Socket 'recommendation' or /api/recommendations.
  * Renders colorblind-safe horizontal bars for SHAP values (miss_distance, rel_velocity, object_size etc).
- * No data hard-coded.
+ * No production data hard-coded (demo values from config/fixture; production should externalize).
  */
 
 (function () {

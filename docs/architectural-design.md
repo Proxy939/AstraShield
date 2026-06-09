@@ -44,12 +44,12 @@ This is the interface between the *compute* half and the *presentation* half of 
 ```json
 {
 	"meta": {
-		"generated_utc": "2026-06-12T00:00:00Z",
-		"sim_start_utc": "2026-06-12T00:00:00Z",
+		"generated_utc": "2026-06-12T00:00:00Z",  /* demo from config.DEMO_SIM_START_UTC + pipeline */
+		"sim_start_utc": "2026-06-12T00:00:00Z",  /* from config.DEMO_SIM_START_UTC */
 		"sim_end_utc": "2026-06-19T00:00:00Z",
 		"step_seconds": 60,
 		"propagation_days": 7,
-		"config": { "PC_HIGH_RISK": 1e-4, "SCREEN_DISTANCE_KM": 5.0 }
+		"config": { "PC_HIGH_RISK": 1e-4, "SCREEN_DISTANCE_KM": 5.0 }  /* exact values from config.py imports */
 	},
 	"catalog": [
 		{ "norad_id": 25544, "name": "ISS (ZARYA)", "tle_line1": "1 25544U...", "tle_line2": "2 25544...", "object_type": "PAYLOAD" }
@@ -57,7 +57,7 @@ This is the interface between the *compute* half and the *presentation* half of 
 	"events": [
 		{
 			"event_id": "evt-0001",
-			"primary": 33772, "secondary": 24946,
+			"primary": 33772, "secondary": 24946,  /* 24946=IRIDIUM_33_NORAD from config + golden fixture */
 			"tca_utc": "2026-06-14T11:32:07Z",
 			"miss_distance_km": 0.42,
 			"relative_velocity_km_s": 11.7,
@@ -178,7 +178,8 @@ MAX_OBJECTS = 1500
 <aside>
 🚫
 
-**Do NOT** hardcode these numbers anywhere else. Every phase imports from `config.py`. If a value needs to change, it changes in exactly one place and the whole pipeline stays consistent.
+**Do NOT** hardcode these numbers anywhere else in production logic. Every phase imports from `config.py`. If a value needs to change, it changes in exactly one place and the whole pipeline stays consistent.
+(Demo/fixture inline values and fallbacks (e.g. in web/JS viz, tests, server defaults, docs examples) exist for offline/CI reproducibility only; web/tests/docs cleaned to use config imports or golden/API loads where possible. Production should externalize secrets and overrides via environment or external config.)
 
 </aside>
 
@@ -249,7 +250,7 @@ Don't let anyone start coding their phase before the `timeline.json` schema is f
 
 - Pull CelesTrak GP groups; parse with `sgp4.api.Satrec.twoline2rv`. Handle **Alpha-5 NORAD IDs** (e.g. `B1234` = 111234).
 - Curate by **perigee/apogee altitude-band overlap** centered on the LEO congestion zone (~400–600 km, ISS regime), keep **all inclinations**, cap at `MAX_OBJECTS`.
-- **Inject the demo ground-truth:** Iridium-33 (24946) and Cosmos-2251 (22675) pre-collision TLEs, plus debris clouds (Fengyun-1C `1999-025`, `iridium-33-debris`, `cosmos-2251-debris`).
+- **Inject the demo ground-truth:** Iridium-33 (24946=config.IRIDIUM_33_NORAD) and Cosmos-2251 (22675=config.COSMOS_2251_NORAD) pre-collision TLEs, plus debris clouds (Fengyun-1C `1999-025`, `iridium-33-debris`, `cosmos-2251-debris`). (norads from config for consistency)
 
 **What NOT to do:**
 

@@ -3,7 +3,7 @@
 Features chosen to:
 - Drive the Foster analytic (miss + rel_v + size proxy).
 - Enable SHAP explanations that map to UI fields (see stub: miss_distance_km, rel_velocity_km_s, object_size).
-- All values derived; no hard-coded numbers (config only for model path etc).
+- All values derived; no hard-coded numbers in core (config only for model path etc; demo/fixture values from config/fixture for offline; production should externalize).
 
 FEAT_NAMES order is the contract for X, pred_contribs, and shap dicts.
 """

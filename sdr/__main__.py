@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
                     aos = datetime.fromisoformat(p["aos_utc"].replace("Z", "+00:00"))
                     los = datetime.fromisoformat(p["los_utc"].replace("Z", "+00:00"))
                     dur = f"  dur={(los-aos).total_seconds()/60:.1f}min"
-                except Exception:
+                except (ValueError, TypeError, KeyError):
                     pass
                 print(
                     f"  {i}. {p['satellite']:12s} "

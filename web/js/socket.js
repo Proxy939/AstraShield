@@ -4,8 +4,8 @@
  * Listens ONLY for events defined in architectural-design.md Phase 7:
  *   clock, conjunction_alert, recommendation, sdr_pass, state_summary
  * On reconnect: expects server to emit a state snapshot.
- * NEVER hardcodes data — all from backend (which reads data/golden/timeline.json).
- * Same-origin served by Flask-SocketIO.
+ * NEVER hardcodes production data — all from backend (which reads data/golden/timeline.json).
+ * Demo/fallbacks (e.g. mocks) for pure-frontend dev only; production data from config/fixture via backend. Same-origin served by Flask-SocketIO.
  */
 
 (function () {
@@ -49,7 +49,7 @@
 
       // Core listeners per design
       socket.on('clock', (payload) => {
-        // payload example: { sim_time_utc: "2026-06-14T11:30:00Z", speed: 60 }
+        // payload example: { sim_time_utc: "2026-06-14T11:30:00Z" (demo from golden), speed: 60 }  -- sim times from timeline meta / config.DEMO_*
         fire('clock', payload);
       });
 

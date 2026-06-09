@@ -23,6 +23,7 @@ Constraints:
 - No hard dependency on satdump binary (documented TODO for real runs).
 - Sample files live under data/sdr_samples/ (we create a README placeholder here).
 - Real decode is opt-in; the software demo / golden timeline never depends on live success (pre-record backup per design).
+- Placeholder / sample paths are demo fixtures for offline (production paths externalized via env/files).
 
 Ties to hardware/: see hardware/README.md for PCB + antenna + firmware. serial_link separate for rotor.
 
@@ -150,6 +151,8 @@ def decode_pipeline(
             status = "stub"  # or "success" once you wire the subprocess + validate a real PNG
             note_parts.append("Fell back to placeholder (replace with actual SatDump product for submission).")
         except Exception as exc:
+            # hardware (sdr/decode real path): keep guarded no-op fallback to stub (never raise).
+            # Use specific (ImportError for opt imports, OSError/.. for hw) when wiring real code; Exception ensures contract.
             output = _ensure_placeholder()
             status = "error"
             note_parts.append(f"Real decode attempt failed safely: {exc}. Using offline placeholder.")

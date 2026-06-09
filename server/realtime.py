@@ -30,6 +30,7 @@ try:
         get_timeline_summary,
         load_timeline,
     )
+    from config import DEMO_SIM_START_UTC
 except ImportError:
     import sys
     from pathlib import Path
@@ -41,6 +42,7 @@ except ImportError:
         get_timeline_summary,
         load_timeline,
     )
+    from config import DEMO_SIM_START_UTC
 
 
 # Module-level reference so api.py and others can reach the running SocketIO
@@ -82,11 +84,12 @@ def create_socketio(app: Flask) -> SocketIO:
             # a heartbeat + cue for the scripted demo).
             now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
             meta = load_timeline().get("meta", {})
-            sim_ref = meta.get("sim_start_utc", "2026-06-12T00:00:00Z")
+            sim_ref = meta.get("sim_start_utc", DEMO_SIM_START_UTC)
             sio.emit("clock", {"wall_utc": now, "sim_utc": sim_ref, "note": "connect snapshot"})
-        except Exception:
-            # Never let a socket handler bring the server down.
-            pass
+        except Exception as exc:
+            # Never let a socket handler bring the server down. Log for dev (non-silent).
+            print(f"[realtime] on_connect handler error (non-fatal): {exc}")
+            pass  # keep resilient for UI socket
 
     @sio.on("disconnect")
     def on_disconnect() -> None:
@@ -139,8 +142,9 @@ def _scripted_replay_loop(sio: SocketIO, stop_event: threading.Event) -> None:
             # Periodic state summary (lightweight)
             sio.emit("state_summary", get_timeline_summary())
 
-        except Exception:
-            # Resilient: keep the thread alive even if one emit fails.
+        except Exception as exc:
+            # Resilient: keep the thread alive even if one emit fails. Non-silent for dev.
+            print(f"[realtime] replay loop emit error (non-fatal, continuing): {exc}")
             pass
 
         # Slow the outer loop so we don't spam in a live demo.

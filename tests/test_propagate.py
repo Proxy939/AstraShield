@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import PROPAGATION_DAYS, PROPAGATION_STEP_SECONDS
+from config import PROPAGATION_DAYS, PROPAGATION_STEP_SECONDS, DEMO_SIM_START_UTC, EARTH_RADIUS_KM
 from propagate.propagate import (
     VALLADO_CASES,
     load_catalog,
@@ -52,7 +52,7 @@ def test_propagate_iss_sanity_on_fixture_states(tmp_path, monkeypatch):
     tmp_tl = tmp_golden / "timeline.json"
     tl = {
         "meta": {
-            "sim_start_utc": "2026-06-12T00:00:00Z",
+            "sim_start_utc": DEMO_SIM_START_UTC,
             "step_seconds": 60,
             "propagation_days": 7,
         },
@@ -76,7 +76,7 @@ def test_propagate_iss_sanity_on_fixture_states(tmp_path, monkeypatch):
     idx = norads.index(25544)
     r0 = positions[idx, 0]
     v0 = velocities[idx, 0]
-    alt = float(np.linalg.norm(r0) - 6378.137)
+    alt = float(np.linalg.norm(r0) - EARTH_RADIUS_KM)
     speed = float(np.linalg.norm(v0))
 
     # Use pytest.approx per constraints
@@ -98,3 +98,4 @@ def test_propagate_config_imports_and_grid_size():
     assert n_steps == 10081
     # load_catalog uses timeline but fixture-driven in other tests
     assert PROPAGATION_DAYS == 7
+    # DEMO_SIM_START_UTC / EARTH_RADIUS_KM now imported to eliminate date/radius literals (from config)

@@ -8,7 +8,7 @@ Per docs/architectural-design.md:
 - Caps at MAX_OBJECTS; keeps all inclinations (inclination only facet, never cull).
 - Writes ONLY the "catalog" array (and meta.generated_utc) into data/golden/timeline.json — the sole contract.
 - Supports offline reproducibility via data/cache/ raw TLE files (first run needs net; subsequent use cache).
-- All constants from config.py (never hardcoded).
+- All production constants from config.py (demo/fixture values from config or inline for offline reproducibility; production should externalize secrets/overrides via env or config).
 - Uses sgp4==2.23 Satrec.twoline2rv for parsing.
 - Deterministic output order (sorted by norad_id) for stable indexing into Phase 3 arrays.
 - Does NOT touch events/recommendations/sdr_passes (later phases own those). Phase 9 (sdr/) owns + feeds sdr_passes via pipeline + live get in server.

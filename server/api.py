@@ -20,6 +20,15 @@ from typing import Any
 
 from flask import Blueprint, jsonify, request
 
+# Import drift/sigma to de-dupe the shim (was 260/2.5 literals); use same path hack as agent/tools for direct run.
+try:
+    from config import CPA_SIGMA_KM, DRIFT_KM_PER_MPS_PER_DAY
+except ImportError:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config import CPA_SIGMA_KM, DRIFT_KM_PER_MPS_PER_DAY
+
 try:
     from .timeline import (
         get_catalog,
@@ -51,18 +60,19 @@ def _get_simulate_maneuver():
     try:
         from agent.tools import simulate_maneuver as _sm
         return _sm
-    except Exception:
+    except ImportError as exc:
         # Fallback shim so server can still run before Phase 6 artifacts exist.
-        # The shim still "rescreens" using a trivial model.
+        # The shim still "rescreens" using a trivial model. (optional import)
+        print(f"[api] agent.tools unavailable (ImportError), using shim fallback: {exc}")
         import math
         def _shim(event: dict, maneuver_object_id: int, delta_v_m_s: float,
                   burn_direction: str, lead_time_hours: float) -> dict:
             miss0 = float(event.get("miss_distance_km", 0.0))
             pc0 = float(event.get("probability_of_collision", 0.0))
-            growth = 260.0 * abs(float(delta_v_m_s)) * (float(lead_time_hours) / 24.0)
+            growth = DRIFT_KM_PER_MPS_PER_DAY * abs(float(delta_v_m_s)) * (float(lead_time_hours) / 24.0)
             pm = miss0 + growth
             # very rough rescreen
-            factor = math.exp(- (pm**2 - miss0**2) / (2 * 2.5**2)) if pm > miss0 else 1.0
+            factor = math.exp(- (pm**2 - miss0**2) / (2 * CPA_SIGMA_KM**2)) if pm > miss0 else 1.0
             return {
                 "predicted_miss_km": round(pm, 2),
                 "predicted_pc": max(1e-12, pc0 * factor),
@@ -118,7 +128,7 @@ def api_simulate_maneuver():
     Request JSON (all optional except event_id):
         {
           "event_id": "evt-0001",
-          "maneuver_object_id": 24946,
+          "maneuver_object_id": 24946,  # e.g. from config.IRIDIUM_33_NORAD or golden timeline event.primary
           "delta_v_m_s": 0.05,
           "burn_direction": "along-track",
           "lead_time_hours": 18.0
@@ -179,8 +189,8 @@ def api_simulate_maneuver():
                 from datetime import datetime, timezone
                 now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
                 sio.emit("clock", {"wall_utc": now, "sim_utc": event.get("tca_utc"), "note": "simulate_maneuver result"})
-        except Exception as exc:
-            # Best-effort: emit an error event so the UI can surface it.
+        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+            # Best-effort: emit an error event so the UI can surface it. (data/calc issues)
             sio = get_socketio()
             if sio is not None:
                 sio.emit("recommendation", {

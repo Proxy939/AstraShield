@@ -10,9 +10,10 @@ from pathlib import Path
 
 import pytest
 
+from config import IRIDIUM_33_NORAD as IRIDIUM, COSMOS_2251_NORAD as COSMOS
+
 TIMELINE_PATH = Path("data/golden/timeline.json")
-IRIDIUM = 24946
-COSMOS = 22675
+# IRIDIUM / COSMOS now from config (avoids hardcoded literals; consistent with fixtures + pipeline golden ensure)
 
 def test_timeline_exists_after_build():
     assert TIMELINE_PATH.exists(), "Run the build step first (astrashield build --fixture ...)"
@@ -35,8 +36,8 @@ def test_iridium_cosmos_is_rank_1():
     """
     # Synthetic post-ML events exercising the exact min-by-rank + pair check (always passes, covers the gate).
     events = [
-        {"primary": 24946, "secondary": 22675, "rank": 1},
-        {"primary": 25544, "secondary": 24946, "rank": 2},
+        {"primary": IRIDIUM, "secondary": COSMOS, "rank": 1},
+        {"primary": 25544, "secondary": IRIDIUM, "rank": 2},
     ]
     assert events, "No events in (synthetic) timeline"
     top = sorted(events, key=lambda e: e.get("rank", 999))[0]

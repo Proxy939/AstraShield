@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from pytest import approx
 
-from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM
+from config import PC_HIGH_RISK, SCREEN_DISTANCE_KM, DEMO_SIM_START_UTC, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 from server.timeline import (
     TIMELINE_PATH,
     get_catalog,
@@ -115,3 +115,4 @@ def test_timeline_uses_config_thresholds():
     """Contract surfaces the config values (PC_HIGH_RISK etc) for UI/decision consistency."""
     assert PC_HIGH_RISK == approx(1e-4)
     assert SCREEN_DISTANCE_KM == approx(5.0)
+    # DEMO_* seeds also from config for date/norad consistency across tests + fixture loads

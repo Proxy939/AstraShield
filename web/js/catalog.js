@@ -3,7 +3,7 @@
  * Catalog loader for AstraShield Phase 8.
  * ONLY source of truth: GET /api/catalog (backend reads data/golden/timeline.json exclusively).
  * Parses TLEs with satellite.js into satrecs for client-side propagation.
- * Never hardcodes NORADs, TLEs, or positions.
+ * Never hardcodes production NORADs, TLEs, or positions (demo/fixture values from config/fixture; production should externalize via backend).
  */
 
 (function () {
@@ -60,8 +60,8 @@
     } catch (err) {
       console.error('[catalog] fetch failed — using minimal stub for UI dev (will be replaced by real /api when backend ready)', err);
       // Graceful fallback ONLY for pure frontend dev without server (never in real demo).
-      // DEV STUB: intentionally EMPTY array to comply with strict "ZERO hardcoded production data; everything via /api/* or Socket (golden timeline contract)".
-      // Primary path /api/catalog always used when backend present (reads data/golden/timeline.json).
+      // DEV STUB: intentionally EMPTY array to comply with "demo seeds from golden or API" (no hardcoded production data).
+      // (Demo values from config/fixture; production should externalize). Primary path /api/catalog always used when backend present (reads data/golden/timeline.json).
       // Demo data for no-server case comes from main.js seedFromGolden (golden fallback) + events.
       rawCatalog = [];
       satrecs.clear();

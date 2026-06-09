@@ -70,8 +70,12 @@ def get_sdr_passes() -> list[dict[str, Any]]:
         live = get_predicted_passes()
         if live:
             return live
-    except Exception:
-        pass
+    except ImportError as exc:
+        # optional import per rules
+        print(f"[timeline] sdr.passes optional import failed (ImportError), using golden: {exc}")
+    except Exception as exc:
+        # e.g. runtime in pass prediction (data issues etc); non-fatal
+        print(f"[timeline] sdr.passes live computation failed, using golden: {exc}")
     # Golden (static or previously injected by pipeline)
     return load_timeline().get("sdr_passes", [])
 

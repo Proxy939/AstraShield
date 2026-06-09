@@ -10,7 +10,7 @@ Entry point: python -m propagate
 - Validates: embedded Vallado SGP4-VER + tcppver spot checks + ISS (25544) alt/v sanity if present.
 - Updates ONLY meta.generated_utc + n_catalog in timeline.json (states stay in cache; later phases read npy + catalog).
 - Deterministic (catalog order from Phase 2 is authoritative for array rows).
-- All constants from config; fully offline after catalog present; reproducible.
+- All production constants from config; fully offline after catalog present; reproducible (demo/fixture values from config/fixture; production should externalize).
 - Follows EXACTLY Architecture / What to do / What NOT to do / Definition of Done in docs/architectural-design.md.
 
 After run: data/cache/{positions,velocities}.npy exist, validation printed, timeline lightly touched.
@@ -47,7 +47,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {e}")
         print("  Run Phase 2 (python -m ingest) first to populate data/golden/timeline.json catalog.")
         return 2
-    except Exception as e:
+    except (ValueError, RuntimeError, OSError, AttributeError, TypeError) as e:
+        # other propagation errors (data, calc, npy issues); FileNotFound already handled specifically above
         print(f"ERROR during propagation: {e}")
         return 3
 

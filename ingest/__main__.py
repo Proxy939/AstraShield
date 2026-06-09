@@ -11,7 +11,7 @@ Entry point: python -m ingest
 - Caches raw TLEs under data/cache/ (from config.CACHE_DIR) so subsequent runs are fully offline + deterministic.
 - Writes ONLY the "catalog" array (TLEs + names + object_type) + meta.generated_utc back into data/golden/timeline.json (the ONLY interface per §2 and golden contract).
 - Preserves pre-existing events/recommendations/sdr_passes (other phases own them).
-- All numbers from config.py — zero hard-coded literals.
+- All production numbers from config.py (demo/fixture values from config or inline for offline; production should externalize). Zero hard-coded literals in runtime paths.
 - Follows EXACTLY the Architecture / What to do / What NOT to do / Definition of Done in docs/architectural-design.md.
 
 After run: catalog in timeline.json is ~1-2k objects, reproducible, includes the Iridium-Cosmos pair.

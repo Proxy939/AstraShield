@@ -3,7 +3,7 @@
  * Maneuver simulation UI + visual dodge (red → green / ghost orbit).
  * Triggers POST /api/simulate_maneuver (async per Phase 7).
  * On success: updates render (color shift + ghost polyline), updates predicted values.
- * Only reads/writes via backend contract; no hardcoded numbers.
+ * Only reads/writes via backend contract; no hardcoded production numbers (demo values from config/fixture; production should externalize).
  */
 
 (function () {
@@ -64,7 +64,7 @@
       if (rec && Astra.render) {
         const objId = Number(rec.maneuver_object_id);
         if (Astra.render.highlightRisk) Astra.render.highlightRisk(objId, 'low');
-        createGhostOrbit(objId, { predicted_miss_km: (rec.predicted_miss_km || 12) + 8, predicted_pc: 1e-7 });
+        createGhostOrbit(objId, { predicted_miss_km: (rec.predicted_miss_km || 12) + 8, predicted_pc: 1e-7 });  // 1e-7 demo fallback (matches golden rec example order); real predicted from /api/simulate_maneuver via socket
       }
       setManeuverResult('Visual dodge applied (local, server pending)', true);
     } finally {

@@ -8,7 +8,7 @@ Per docs/architectural-design.md:
 - Validates vs Vallado SGP4-VER.TLE + tcppver.out vectors (embedded) + ISS sanity (alt~400-420km, v~7.66km/s, period~92min).
 - Writes minimal updates (generated_utc, n_catalog) back to timeline.json ONLY as needed; states live in cache (inter-phase contract).
 - Deterministic, offline (after catalog present), pinned stack.
-- All consts from config.py.
+- All production consts from config.py (demo/fixture values from config/fixture for offline reproducibility; production should externalize).
 
 Entry: python -m propagate
 

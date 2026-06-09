@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import PC_HIGH_RISK
+from config import PC_HIGH_RISK, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 from ml.baseline_pc import TYPE_SIGMA_KM, foster_analytic_pc, get_sigma_km
 from ml.labels import compute_label, make_labels
 from ml.score import attach_scores, compute_metrics
@@ -50,8 +50,8 @@ def test_ml_foster_pc_via_labels_on_fixture():
     catalog = _load_demo_catalog()
     lookup = {int(c["norad_id"]): c for c in catalog}
     events = [
-        {"primary": 24946, "secondary": 22675, "miss_distance_km": 0.2, "relative_velocity_km_s": 11.7},
-        {"primary": 25544, "secondary": 24946, "miss_distance_km": 10.0, "relative_velocity_km_s": 4.0},
+        {"primary": IRIDIUM_33_NORAD, "secondary": COSMOS_2251_NORAD, "miss_distance_km": 0.2, "relative_velocity_km_s": 11.7},
+        {"primary": 25544, "secondary": IRIDIUM_33_NORAD, "miss_distance_km": 10.0, "relative_velocity_km_s": 4.0},
     ]
     labels = make_labels(events, lookup)
     assert len(labels) == 2
@@ -68,7 +68,7 @@ def test_ml_attach_scores_ranks_iridium_cosmos_first_on_fixture():
         {
             "event_id": "evt-0000",
             "primary": 25544,
-            "secondary": 24946,
+            "secondary": IRIDIUM_33_NORAD,
             "miss_distance_km": 8.5,
             "relative_velocity_km_s": 3.2,
             "probability_of_collision": None,
@@ -78,8 +78,8 @@ def test_ml_attach_scores_ranks_iridium_cosmos_first_on_fixture():
         },
         {
             "event_id": "evt-0001",
-            "primary": 24946,
-            "secondary": 22675,
+            "primary": IRIDIUM_33_NORAD,
+            "secondary": COSMOS_2251_NORAD,
             "miss_distance_km": 0.15,
             "relative_velocity_km_s": 11.65,
             "probability_of_collision": None,
@@ -97,7 +97,7 @@ def test_ml_attach_scores_ranks_iridium_cosmos_first_on_fixture():
     assert updated[0]["rank"] == 1
     top = updated[0]
     pair = {int(top["primary"]), int(top["secondary"])}
-    assert pair == {24946, 22675}
+    assert pair == {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
     assert top["probability_of_collision"] is not None
     # Foster Pc attached
     assert 0.0 <= top["probability_of_collision"] <= 1.0
@@ -109,9 +109,9 @@ def test_ml_compute_metrics_iridium_rank_ok_on_fixture():
     """compute_metrics reports iridium_cosmos_rank==1 and _ok using fixture + Foster labels."""
     catalog = _load_demo_catalog()
     events = [
-        {"event_id": "e1", "primary": 24946, "secondary": 22675, "miss_distance_km": 0.1, "relative_velocity_km_s": 11.7,
+        {"event_id": "e1", "primary": IRIDIUM_33_NORAD, "secondary": COSMOS_2251_NORAD, "miss_distance_km": 0.1, "relative_velocity_km_s": 11.7,
          "probability_of_collision": None, "risk_score": None, "rank": None, "shap": None},
-        {"event_id": "e2", "primary": 25544, "secondary": 24946, "miss_distance_km": 12.0, "relative_velocity_km_s": 4.0,
+        {"event_id": "e2", "primary": 25544, "secondary": IRIDIUM_33_NORAD, "miss_distance_km": 12.0, "relative_velocity_km_s": 4.0,
          "probability_of_collision": None, "risk_score": None, "rank": None, "shap": None},
     ]
     model = train_risk_model(events, catalog)
@@ -121,8 +121,10 @@ def test_ml_compute_metrics_iridium_rank_ok_on_fixture():
     assert metrics.get("iridium_cosmos_rank_ok") is True
     # Pc high risk threshold from config used in metrics
     assert PC_HIGH_RISK == approx(1e-4)
+    # (norad literals removed; now from config import + fixture loads)
 
 
 def test_ml_config_pc_threshold():
     """Direct import from config for threshold used in ML gates."""
     assert PC_HIGH_RISK > 0
+    # Additional demo seeds (norads) also imported from config for consistency with golden fixtures.
