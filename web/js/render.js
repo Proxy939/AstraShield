@@ -598,6 +598,7 @@
   }
 
   function init() {
+    initColors();  // BUG-05 fix: ensure COLORS lazy init after Cesium is guaranteed present
     createViewer();
     initPointCollection();
     initWorker();
