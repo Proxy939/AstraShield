@@ -46,16 +46,15 @@ try:
         SIM_START_UTC,
     )
 except ImportError as exc:
-    # Hard defaults if config not importable (defensive, keeps CI green). Log per rules.
-    print(f"[sdr/passes] config import failed (ImportError), using hard defaults: {exc}")
-    EARTH_RADIUS_KM = 6378.137
-    SIM_START_UTC = "2026-06-12T00:00:00Z"
+    print(f"[sdr/passes] config import failed, using hard defaults: {exc}")
     SDR_OBSERVER_LAT_DEG = 28.6139
     SDR_OBSERVER_LON_DEG = 77.2090
     SDR_OBSERVER_ALT_KM = 0.0
     SDR_MIN_ELEVATION_DEG = 20.0
     SDR_PREDICT_DAYS = 3
     SDR_PREDICT_STEP_SEC = 30
+    EARTH_RADIUS_KM = 6378.137          # ← ADDED
+    SIM_START_UTC = "2026-06-12T00:00:00Z"  # ← ADDED
     SDR_TARGETS = [
         {"name": "NOAA-19", "norad": 28654, "freq_mhz": 137.100, "mode": "APT"},
         {"name": "NOAA-15", "norad": 25338, "freq_mhz": 137.620, "mode": "APT"},
