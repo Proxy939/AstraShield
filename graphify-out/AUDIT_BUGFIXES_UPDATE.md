@@ -318,3 +318,13 @@ Project is in verified, clean post-audit state.
 **Data scope close (this independent run):** Review complete. Evidence + verdict returned to help close the Data batch. Todos updated. (No new edit requiring GitPusher for bugfix; audit marker appended.)
 
 *BackendTesterAgent + DataDynamicsAgent (ingest/propagate/sdr/conj scope) — independent cross-check complete.*
+
+
+## Post-Data-resume-verif side-effect cleanup - 2026-06-09 16:17:16 UTC
+
+- only generated artifacts from verif smokes for Data scope (BUG-17/15/09/18/26 etc.); no source changes; verifiers PASS 0 residues.
+- Dirty files staged: data/cache/positions.npy, data/cache/velocities.npy, data/golden/timeline.json (npy caches from propagate runs in smokes/tests, timeline.json meta.generated_utc bumped by save_timeline in verif flows).
+- Per STRICT RULES: relative paths only; stage ONLY the changed files (generated + this AUDIT marker); commit message includes context; git push immediately; handle locks if any (remove + retry); after push confirm clean. No .py source changes edited.
+- Context: post Data resume subagent + parallel BackendTester+DataDynamics verifiers (confirmed PASS for BUG-17/15/09/18/26/19 etc. in ingest/prop/sdr/conj, 0 residues, full re-reads of report, line-by-line, smokes including python -m ingest/sdr/propagate + pytest, greps clean).
+
+*GitPusherAgent (dedicated, aggressive per strict rules) - side-effect cleanup push.*
