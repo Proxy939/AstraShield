@@ -186,7 +186,11 @@
         })
       });
 
-      // Fallback if NaturalEarthII not available (strict offline or asset path) - set baseColor so globe never black
+      // Nice dark space look + colorblind friendly (set EARLY as hard fallback before tile listener per NEW-BUG-46 fix)
+      viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0a0f1c');
+      viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#112233'); // set early as fallback
+
+      // Fallback if NaturalEarthII not available (strict offline or asset path) - tilesEverLoaded logic to detect load failure
       let tilesEverLoaded = false;
       viewer.scene.globe.tileLoadProgressEvent.addEventListener((count) => {
         if (count > 0) tilesEverLoaded = true;  // tiles did start loading
@@ -199,10 +203,6 @@
 
       // Make sure depth test / occlusion works for points behind globe
       viewer.scene.globe.depthTestAgainstTerrain = true;
-
-      // Nice dark space look + colorblind friendly
-      viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0a0f1c');
-      viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#112233');
 
       // Performance hints
       viewer.scene.fog.enabled = false;
