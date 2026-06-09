@@ -228,7 +228,7 @@
     if (pointCollection) return pointCollection;
 
     pointCollection = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection({
-      blendOption: Cesium.BlendOption.OPAQUE
+      blendOption: Cesium.BlendOption.OPAQUE_AND_TRANSLUCENT
     }));
     return pointCollection;
   }

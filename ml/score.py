@@ -124,7 +124,7 @@ def compute_metrics(events: list[dict], catalog: list[dict]) -> dict:
     prec_k = float(np.mean([y_high[i] for i in top_k_idx])) if k > 0 else 0.0
     out["precision_top5"] = prec_k
 
-    # The critical requirement: Iridium-Cosmos (24946 x 22675) must rank #1
+    # The critical requirement: Iridium-Cosmos (IRIDIUM_33_NORAD x COSMOS_2251_NORAD) must rank #1
     ir_rank = None
     for e in events:
         if {int(e.get("primary", -1)), int(e.get("secondary", -1))} == {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}:
