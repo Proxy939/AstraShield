@@ -189,8 +189,8 @@
     // Socket listeners (from socket.js module)
     if (Astra.socket) {
       Astra.socket.on('clock', (p) => {
-        if (p && p.sim_time_utc) {
-          const newD = new Date(p.sim_time_utc);
+        if (p && (p.sim_utc || p.sim_time_utc)) {
+          const newD = new Date(p.sim_utc || p.sim_time_utc);
           if (!isNaN(newD)) {
             simDate = newD;
             Astra.ui.setTime(simDate);

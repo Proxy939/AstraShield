@@ -49,7 +49,7 @@
 
       // Core listeners per design
       socket.on('clock', (payload) => {
-        // payload example: { sim_time_utc: "2026-06-14T11:30:00Z" (demo from golden), speed: 60 }  -- sim times from timeline meta / config.SIM_START_UTC / DEMO_FORCED_NORADS etc (no new hardcodes)
+        // payload example: { sim_utc: "2026-06-14T11:30:00Z" (server), sim_time_utc (demo/legacy) , speed: 60 }  -- sim times from timeline meta / config.SIM_START_UTC / DEMO_FORCED_NORADS etc (no new hardcodes)
         fire('clock', payload);
       });
 
