@@ -20,7 +20,7 @@ from config import PC_HIGH_RISK, RISK_XGB_MODEL, IRIDIUM_33_NORAD, COSMOS_2251_N
 
 from .baseline_pc import foster_analytic_pc
 from .features import FEAT_NAMES, extract_features
-from .labels import compute_label, make_labels
+from .labels import make_labels
 
 
 def _risk_score_from_logp(logp: float | np.ndarray) -> np.ndarray:

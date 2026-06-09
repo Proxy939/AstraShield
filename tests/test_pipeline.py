@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from config import IRIDIUM_33_NORAD as IRIDIUM, COSMOS_2251_NORAD as COSMOS, PC_HIGH_RISK
+from config import IRIDIUM_33_NORAD as IRIDIUM, COSMOS_2251_NORAD as COSMOS
 
 TIMELINE_PATH = Path("data/golden/timeline.json")
 # IRIDIUM / COSMOS now from config (avoids hardcoded literals; consistent with fixtures + pipeline golden ensure)
