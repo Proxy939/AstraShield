@@ -99,7 +99,7 @@ def _load_tle_from_cache(norad: int) -> tuple[str, str] | None:
             txt = STATIONS_TLE.read_text(encoding="utf-8", errors="ignore")
             lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
             for i, ln in enumerate(lines):
-                if ln.startswith("1 ") and str(norad) in ln:
+                if ln.startswith("1 ") and ln[2:7].strip() == str(norad):
                     if i + 1 < len(lines) and lines[i + 1].startswith("2 "):
                         return ln, lines[i + 1]
         except (OSError, UnicodeError) as exc:
