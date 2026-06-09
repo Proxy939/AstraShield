@@ -328,3 +328,9 @@ Project is in verified, clean post-audit state.
 - Context: post Data resume subagent + parallel BackendTester+DataDynamics verifiers (confirmed PASS for BUG-17/15/09/18/26/19 etc. in ingest/prop/sdr/conj, 0 residues, full re-reads of report, line-by-line, smokes including python -m ingest/sdr/propagate + pytest, greps clean).
 
 *GitPusherAgent (dedicated, aggressive per strict rules) - side-effect cleanup push.*
+
+
+## Post-BUG-05/02 re-verif side-effect cleanup - 2026-06-09 16:27:10 UTC
+- 2026-06-09T16:27:10Z only generated artifacts from BUG-05/02 re-verif smokes + cross-audit; source clean (verifiers PASS 0 residues for 05/02; minor test literal fixed in 61e389f); no new bugs
+
+*GitPusherAgent (dedicated, aggressive per strict rules) - append marker before commit; stage ONLY the 3 generated + this marker for audit trail; no .py edits; relative paths.*
