@@ -7,7 +7,7 @@ Produces events matching the golden timeline.json schema (§2):
 
 from __future__ import annotations
 
-from collections import defaultdict
+
 from datetime import datetime, timedelta, timezone
 
 from config import PROPAGATION_STEP_SECONDS
