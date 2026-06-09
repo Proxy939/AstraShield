@@ -44,7 +44,7 @@ Thumbs.db
 *.temp
 .cache/
 
-# Build outputs (keep graphify-out on purpose)
+# Build outputs
 *.exe
 *.dll
 *.dylib
@@ -53,12 +53,11 @@ Thumbs.db
 .DS_Store
 Thumbs.db
 
-# Keep the shared project memory (graphify knowledge graph)
-# We intentionally do NOT ignore graphify-out so teammates get the same memory on clone/pull.
-# You may add more specific ignores inside graphify-out if some large artifacts grow too big,
-# but graph.json, GRAPH_REPORT.md, and graph.html should stay committed.
-# Example if you ever want to ignore only the HTML viz:
-# graphify-out/graph.html
+# Graphify AI-tooling outputs — never commit these
+graphify-out/
+.graphify_analysis.json
+.graphify_python
+scripts/refresh-memory.ps1
 
 # Add project-specific ignores below
 # e.g. large data dumps, local credentials, etc.
