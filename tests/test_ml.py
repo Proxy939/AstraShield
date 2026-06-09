@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from config import PC_HIGH_RISK, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, CPA_SIGMA_KM, DEMO_FORCED_NORADS, DRIFT_KM_PER_MPS_PER_DAY, EARTH_RADIUS_KM, MU_KM3_S2, SIM_START_UTC, SIM_END_UTC
+from config import PC_HIGH_RISK, IRIDIUM_33_NORAD, COSMOS_2251_NORAD
 from ml.baseline_pc import TYPE_SIGMA_KM, foster_analytic_pc, get_sigma_km
 from ml.labels import compute_label, make_labels
 from ml.score import attach_scores, compute_metrics
