@@ -346,6 +346,18 @@
   function boot() {
     console.log('%c[AstraShield Phase 8] booting Cesium + satellite.js globe (vanilla, offline-first)', 'color:#56b4e9');
 
+    // Offline-bundle sanity check (Phase 8 DoD: must run with WiFi off)
+    if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
+      fetch(Cesium.buildModuleUrl('Assets/approximateTerrainHeights.json'), { method: 'HEAD' })
+        .then(function (r) { if (!r.ok) throw new Error('missing'); })
+        .catch(function () {
+          console.warn(
+            '[AstraShield] Local Cesium bundle not found - globe is using the CDN and will FAIL offline. ' +
+            'Run scripts/setup_cesium.sh (or download_assets.py) to install web/assets/cesium/.'
+          );
+        });
+    }
+
     Astra.ui.setTime(simDate);
 
     wireControls();
