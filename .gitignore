@@ -63,6 +63,4 @@ scripts/refresh-memory.ps1
 # e.g. large data dumps, local credentials, etc.
 
 # CesiumJS binary bundle (large ~80-120MB; one-time download via scripts/setup_cesium.{sh,ps1} for Phase 8 offline compliance; never commit the Build/ dir)
-# web/assets/cesium/Build/
-!web/assets/cesium/Build/
-!web/assets/cesium/Build/**
+web/assets/cesium/Build/
