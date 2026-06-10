@@ -4,9 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Phase 08: Monitoring - Orbital Collision Avoidance</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="../css/spacex.css">
+<link rel="stylesheet" href="../css/spacex-screens.css">
 <!-- Custom CSS and local CesiumJS + satellite.js for offline compliance -->
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../assets/cesium/Build/Cesium/Widgets/widgets.css" onerror="this.href='https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css'">
@@ -169,7 +169,20 @@
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md h-screen w-screen overflow-hidden antialiased flex">
+<body class="sx-screen">
+  <nav class="sx-nav">
+    <div class="sx-nav__brand">ASTRASHIELD</div>
+    <div class="sx-nav__links">
+      <a href="../index.html">MISSION CONTROL</a>
+      <a href="../landing/index.html">OVERVIEW</a>
+    </div>
+    <div class="sx-nav__menu">MENU</div>
+  </nav>
+  <header class="sx-screen__head">
+    <span class="sx-eyebrow">PHASE 08</span>
+    <h1 class="sx-h2">3D VISUALIZATION CESIUMJS</h1>
+  </header>
+  <main class="sx-screen__body">
 <!-- Actual 3D rendering canvas -->
 <div id="cesiumContainer" class="w-full h-full absolute inset-0 z-0"></div>
 <div class="absolute inset-0 grid-overlay z-0"></div>
@@ -459,4 +472,11 @@
 <script src="../js/recommendation.js"></script>
 <script src="../js/maneuver.js"></script>
 <script src="../js/main.js"></script>
+  </main>
+  <footer class="sx-footer">
+    <span>(C) 2026 ASTRASHIELD</span>
+    <div class="sx-footer__links">
+      <a href="../index.html">MISSION CONTROL</a>
+    </div>
+  </footer>
 </body></html>

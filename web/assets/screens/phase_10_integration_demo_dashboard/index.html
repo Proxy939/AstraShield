@@ -4,9 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>AstraShield - Phase 10: EOL</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="../../../css/spacex.css">
+<link rel="stylesheet" href="../../../css/spacex-screens.css">
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -133,7 +133,20 @@
         }
     </style>
 </head>
-<body class="font-body-md text-body-md bg-background text-on-background h-screen overflow-hidden flex relative mission-grid scrim-bg">
+<body class="sx-screen">
+  <nav class="sx-nav">
+    <div class="sx-nav__brand">ASTRASHIELD</div>
+    <div class="sx-nav__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+      <a href="../../../landing/index.html">OVERVIEW</a>
+    </div>
+    <div class="sx-nav__menu">MENU</div>
+  </nav>
+  <header class="sx-screen__head">
+    <span class="sx-eyebrow">PHASE 10</span>
+    <h1 class="sx-h2">INTEGRATION DEMO DASHBOARD</h1>
+  </header>
+  <main class="sx-screen__body">
 <!-- SideNavBar -->
 <aside class="hidden md:flex flex-col pt-20 pb-8 px-4 h-full bg-surface-container-low/80 backdrop-blur-lg border-r border-outline-variant/20 shadow-none fixed left-0 top-0 w-64 z-40 transition-transform duration-300">
   <!-- Header -->
@@ -449,4 +462,11 @@
   setInterval(updateClock, 1000);
   updateClock();
 </script>
+  </main>
+  <footer class="sx-footer">
+    <span>(C) 2026 ASTRASHIELD</span>
+    <div class="sx-footer__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+    </div>
+  </footer>
 </body></html>

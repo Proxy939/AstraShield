@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AstraShield - Mission Control</title>
+  <title>ASTRASHIELD</title>
+  <link rel="stylesheet" href="css/spacex.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/spacex-dashboard.css">
   <link rel="stylesheet"
         href="assets/cesium/Build/Cesium/Widgets/widgets.css"
         onerror="this.href='https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css'">
   <script src="assets/satellite.min.js"></script>
   <script>
-    // Offline-first Cesium loader: local bundle first, CDN only as fallback.
     var LOCAL_JS = 'assets/cesium/Build/Cesium/Cesium.js';
-    var CDN_JS   = 'https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js';
+    var CDN_JS = 'https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js';
     function bootCesium() {
       if (typeof Cesium !== 'undefined' && Cesium.buildModuleUrl) {
         Cesium.buildModuleUrl.setBaseUrl('assets/cesium/Build/Cesium/');
-        if (Cesium.Ion) Cesium.Ion.defaultAccessToken = undefined; // no Ion token
+        if (Cesium.Ion) Cesium.Ion.defaultAccessToken = undefined;
       }
       document.dispatchEvent(new Event('cesium-ready'));
     }
@@ -29,10 +30,102 @@
     };
     document.head.appendChild(s);
   </script>
-  <style>html,body{margin:0;height:100%;background:#0a0f1c;} #cesiumContainer{position:absolute;inset:0;}</style>
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    /* hero overlay sits above the globe until the user enters */
+    #sx-entry {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #sx-entry.is-hidden { opacity: 0; visibility: hidden; }
+    /* globe fills the screen behind everything */
+    #cesiumContainer { z-index: 0; }
+    /* HUD hidden until entry */
+    .hud-hidden #hud,
+    .hud-hidden #left-panel,
+    .hud-hidden #right-panel,
+    .hud-hidden #legend,
+    .hud-hidden #key-hint { display: none !important; }
+  </style>
 </head>
-<body>
+<body class="hud-hidden">
+  <!-- The live Cesium globe is the hero media -->
   <div id="cesiumContainer"></div>
+
+  <!-- SpaceX-style entry overlay -->
+  <div id="sx-entry" class="sx-hero">
+    <div class="sx-hero__media sx-starfield"></div>
+    <div class="sx-hero__scrim"></div>
+
+    <nav class="sx-nav">
+      <div class="sx-nav__brand">ASTRASHIELD</div>
+      <div class="sx-nav__links">
+        <a href="#mission">MISSION</a>
+        <a href="#capabilities">CAPABILITIES</a>
+        <a href="landing/index.html">OVERVIEW</a>
+        <a href="#" id="sx-enter-top">CONSOLE</a>
+      </div>
+      <div class="sx-nav__menu" id="sx-menu">MENU</div>
+    </nav>
+
+    <div class="sx-hero__inner">
+      <span class="sx-eyebrow">AUTONOMOUS ORBITAL COLLISION AVOIDANCE</span>
+      <h1 class="sx-h1">PROTECTING<br>THE ORBITAL DOMAIN</h1>
+      <div class="sx-hero__cta">
+        <button class="sx-btn sx-btn--solid" id="sx-enter">ENTER MISSION CONTROL</button>
+        <a class="sx-btn" href="landing/index.html">LEARN MORE</a>
+      </div>
+    </div>
+    <div class="sx-scroll-cue">LIVE 3D TRACKING</div>
+  </div>
+
+  <!-- existing HUD markup expected by js/*.js stays here -->
+  <!-- (Keep whatever HUD DOM your current index.html had below this line) -->
+  <!-- Minimal functional HUD structure inserted to satisfy js/main.js + events.js + recommendation.js + maneuver.js + catalog.js + original style expectations (all key IDs present; positioning from style.css; reskinned by spacex-dashboard.css) -->
+  <div id="hud">
+    <span class="title">ASTRASHIELD</span>
+    <span id="sim-time" class="time">2026-06-12 00:00:00Z</span>
+    <span id="hud-status" class="status">INITIALIZING</span>
+    <div class="controls">
+      <button id="btn-play">PLAY</button>
+      <button id="btn-pause">PAUSE</button>
+      <button id="btn-step">STEP</button>
+      <button id="btn-reset">RESET</button>
+      <button id="btn-demo">DEMO</button>
+    </div>
+    <span id="catalog-count" class="status" style="margin-left: 8px;"></span>
+    <span id="sdr-status" class="status"></span>
+  </div>
+
+  <div id="left-panel">
+    <h3>EVENTS</h3>
+    <div id="catalog-summary" style="font-size:10px;margin-bottom:4px;"></div>
+    <div id="event-list"></div>
+  </div>
+
+  <div id="right-panel">
+    <div class="panel" id="maneuver-panel">
+      <h3>RECOMMENDATION</h3>
+      <div id="maneuver-content" class="content"></div>
+      <div id="shap-details" style="margin-top:8px;"></div>
+      <button id="btn-simulate-maneuver" disabled>SIMULATE MANEUVER</button>
+      <div id="maneuver-result" style="margin-top:6px;font-size:11px;"></div>
+    </div>
+  </div>
+
+  <div id="legend">
+    <span><span class="legend-dot catalog"></span> catalog</span>
+    <span><span class="legend-dot hero"></span> primary</span>
+    <span><span class="legend-dot high"></span> high risk</span>
+    <span><span class="legend-dot low"></span> low risk</span>
+  </div>
+
+  <div id="key-hint">SPACE play/pause • D demo • ←→ step • R reset</div>
+
+  <div id="toast-container" style="position:absolute;bottom:80px;left:50%;transform:translateX(-50%);z-index:1100;"></div>
+
   <script src="assets/socket.io.min.js"></script>
   <script src="js/socket.js"></script>
   <script src="js/catalog.js"></script>
@@ -41,5 +134,18 @@
   <script src="js/recommendation.js"></script>
   <script src="js/maneuver.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      function enter() {
+        document.getElementById('sx-entry').classList.add('is-hidden');
+        document.body.classList.remove('hud-hidden');
+        window.dispatchEvent(new Event('resize')); // let Cesium relayout
+      }
+      var b = document.getElementById('sx-enter');
+      var t = document.getElementById('sx-enter-top');
+      if (b) b.addEventListener('click', enter);
+      if (t) t.addEventListener('click', function (e) { e.preventDefault(); enter(); });
+    })();
+  </script>
 </body>
 </html>
