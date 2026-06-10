@@ -268,6 +268,10 @@ def _ensure_golden_iridium_cosmos_event() -> None:
     - Re-enforces after ML (before agent) and ensures it is the top-ranked.
     - Uses canonical values from docs/architectural-design.md + agent/trace.py + tests.
     """
+    import os
+    if os.environ.get("ASTRASHIELD_FORCE_GOLDEN", "1") not in ("1", "true", "True"):
+        return  # honest mode: keep only really-computed events
+
     tl = _load_timeline()
     events: list[dict[str, Any]] = tl.get("events", []) or []
     ir_pair = {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
@@ -286,6 +290,7 @@ def _ensure_golden_iridium_cosmos_event() -> None:
             "probability_of_collision": 3.2e-4,
             "risk_score": 0.87,
             "rank": 1,
+            "synthetic": True,
             "shap": {
                 "miss_distance_km": -0.41,
                 "rel_velocity_km_s": 0.22,

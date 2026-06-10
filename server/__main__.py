@@ -38,9 +38,11 @@ def main(port: int = 5000) -> int:
     print("  timeline.json is read-only for this process")
     print()
 
+    import os
     app, socketio = create_app()
 
-    host = "127.0.0.1"
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", port))
 
     print("REST endpoints:")
     print(f"  GET  http://{host}:{port}/api/health")
@@ -55,7 +57,7 @@ def main(port: int = 5000) -> int:
     print("  clock, conjunction_alert, recommendation, sdr_pass, state_summary")
     print()
     print("Web UI (same-origin):")
-    print(f"  http://{host}:{port}/   (will serve web/index.html when Phase 8 present)")
+    print(f"  http://{host}:{port}/   (serves web/index.html)")
     print()
     print(f"Starting on http://{host}:{port} ... (Ctrl+C to stop)")
     print("=" * 60)

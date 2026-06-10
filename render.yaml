@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: astrashield
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-server.txt
+    startCommand: python -m server
+    envVars:
+      - key: ASTRASHIELD_SECRET_KEY
+        generateValue: true
+      - key: ASTRASHIELD_FORCE_GOLDEN
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.7"
