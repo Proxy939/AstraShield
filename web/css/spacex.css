@@ -33,6 +33,36 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Material Symbols Outlined — self-hosted, offline-safe */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("../assets/fonts/MaterialSymbols.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
+/* Alias for screens that use both spellings */
+@font-face {
+  font-family: "Material Icons";
+  src: url("../assets/fonts/MaterialSymbols.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
 
 /* ---- Design tokens ---- */
 :root {
