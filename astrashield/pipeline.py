@@ -200,8 +200,7 @@ def build(fixture: str | None = None) -> None:
     if rc != 0:
         raise RuntimeError(f"conjunction failed with exit code {rc}")
 
-    if fixture:
-        _ensure_golden_iridium_cosmos_event()
+    _ensure_golden_iridium_cosmos_event()
 
     # Phase 5 — ML scoring (updates events + writes model + metrics)
     print("\n--- Phase 5: ml ---")
@@ -211,8 +210,7 @@ def build(fixture: str | None = None) -> None:
     if rc != 0:
         raise RuntimeError(f"ml failed with exit code {rc}")
 
-    if fixture:
-        _ensure_golden_iridium_cosmos_event()
+    _ensure_golden_iridium_cosmos_event()
 
     # Phase 6 — Agent recommendations (writes recommendations)
     print("\n--- Phase 6: agent ---")
