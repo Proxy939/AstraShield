@@ -7,14 +7,39 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { StatChip, TelemetryCard } from "@/components/mission/widgets"
-
-const objects = [
-  { norad: "25544", name: "ISS (ZARYA)", period: "92.7 min", apogee: "421 km", perigee: "413 km", incl: "51.6°" },
-  { norad: "43013", name: "NOAA-20", period: "101.4 min", apogee: "834 km", perigee: "833 km", incl: "98.7°" },
-  { norad: "33591", name: "IRIDIUM 33", period: "100.1 min", apogee: "780 km", perigee: "778 km", incl: "86.4°" },
-]
+import { fetchCatalogObjects, fetchHealth, type CatalogObject, type HealthStatus } from "@/lib/api"
 
 export default function OrbitPropagation() {
+  const [catalog, setCatalog] = React.useState<CatalogObject[]>([])
+  const [health, setHealth] = React.useState<HealthStatus | null>(null)
+
+  React.useEffect(() => {
+    fetchCatalogObjects().then(setCatalog)
+    fetchHealth().then(setHealth)
+  }, [])
+
+  const sampleObjects = React.useMemo(() => {
+    if (catalog && catalog.length > 0) {
+      return catalog.slice(0, 5)
+    }
+    // Fallbacks
+    return [
+      { norad_id: 25544, name: "ISS (ZARYA)", object_type: "PAYLOAD", tle_line1: "1 25544U 98067A...", tle_line2: "" },
+      { norad_id: 43013, name: "NOAA-20", object_type: "PAYLOAD", tle_line1: "1 43013U 17073A...", tle_line2: "" },
+      { norad_id: 33591, name: "IRIDIUM 33", object_type: "PAYLOAD", tle_line1: "1 33591U 97030A...", tle_line2: "" },
+    ]
+  }, [catalog])
+
+  const totalCatalogSize = React.useMemo(() => {
+    return health ? health.total_objects : 1500
+  }, [health])
+
+  // Estimating states computed (total_objects * 7 days * 1440 steps/day)
+  const statesComputedVal = React.useMemo(() => {
+    const states = totalCatalogSize * 7 * 1440
+    return `${(states / 1e6).toFixed(1)}M`
+  }, [totalCatalogSize])
+
   return (
     <MissionShell
       activePhase={3}
@@ -26,7 +51,7 @@ export default function OrbitPropagation() {
         <TelemetryCard label="Propagator" value="SGP4" tier="LOW" />
         <TelemetryCard label="Step Size" value="60 s" tier="LOW" />
         <TelemetryCard label="Horizon" value="7 d" tier="LOW" />
-        <TelemetryCard label="States Computed" value="36.3M" tier="MID" />
+        <TelemetryCard label="States Computed" value={statesComputedVal} tier="MID" />
       </div>
 
       <Card className="mb-6">
@@ -48,13 +73,12 @@ export default function OrbitPropagation() {
       <Card>
         <CardHeader><CardTitle>Sample Ephemerides</CardTitle></CardHeader>
         <CardContent className="space-y-2">
-          {objects.map((o) => (
-            <div key={o.norad} className="grid grid-cols-6 gap-2 border-b border-border/40 py-2 telemetry text-sm">
-              <span className="text-foreground">{o.norad}</span>
+          {sampleObjects.map((o) => (
+            <div key={o.norad_id} className="grid grid-cols-6 gap-2 border-b border-border/40 py-2 telemetry text-sm">
+              <span className="text-foreground">{o.norad_id}</span>
               <span className="col-span-2 text-muted-foreground">{o.name}</span>
-              <span>{o.period}</span>
-              <span>{o.apogee}</span>
-              <span>{o.incl}</span>
+              <span className="text-xs">{o.object_type}</span>
+              <span className="col-span-2 text-xs font-mono text-muted-foreground truncate">{o.tle_line1}</span>
             </div>
           ))}
         </CardContent>

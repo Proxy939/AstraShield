@@ -16,8 +16,23 @@ import {
 } from "@/components/ui/table"
 import { TelemetryCard } from "@/components/mission/widgets"
 import { ingestionSources } from "@/lib/mock-data"
+import { fetchHealth, type HealthStatus } from "@/lib/api"
 
 export default function DataIngestionCuration() {
+  const [health, setHealth] = React.useState<HealthStatus | null>(null)
+
+  React.useEffect(() => {
+    fetchHealth().then(setHealth)
+    const interval = setInterval(() => {
+      fetchHealth().then(setHealth)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const totalObjectsVal = React.useMemo(() => {
+    return health ? health.total_objects.toLocaleString() : "36,342"
+  }, [health])
+
   return (
     <MissionShell
       activePhase={2}
@@ -26,7 +41,7 @@ export default function DataIngestionCuration() {
       actions={<Button size="sm" variant="lume"><RefreshCw className="h-3.5 w-3.5" /> RE-SYNC</Button>}
     >
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <TelemetryCard label="Total Objects" value="36,342" tier="LOW" hint="deduplicated catalog" />
+        <TelemetryCard label="Total Objects" value={totalObjectsVal} tier="LOW" hint="deduplicated catalog" />
         <TelemetryCard label="Curated / Hr" value="4,118" tier="LOW" />
         <TelemetryCard label="Rejected (bad TLE)" value="212" tier="MID" hint="checksum / epoch drift" />
       </div>

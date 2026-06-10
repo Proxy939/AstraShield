@@ -6,6 +6,8 @@ import { MissionShell } from "@/components/mission/MissionShell"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { TelemetryCard } from "@/components/mission/widgets"
+import { fetchHealth, fetchRecommendations, type HealthStatus } from "@/lib/api"
+import { type Recommendation } from "@/lib/mock-data"
 
 const pipeline = [
   "INGEST",
@@ -26,12 +28,32 @@ const checks = [
 ]
 
 export default function IntegrationDemoDashboard() {
+  const [health, setHealth] = React.useState<HealthStatus | null>(null)
+  const [recs, setRecs] = React.useState<Recommendation[]>([])
+
+  React.useEffect(() => {
+    fetchHealth().then(setHealth)
+    fetchRecommendations().then(setRecs)
+  }, [])
+
+  const objectsTrackedStr = React.useMemo(() => {
+    return health ? health.total_objects.toLocaleString() : "1,500"
+  }, [health])
+
+  const eventsDetectedStr = React.useMemo(() => {
+    return health ? health.total_events.toLocaleString() : "148"
+  }, [health])
+
+  const maneuversPlannedStr = React.useMemo(() => {
+    return recs.length > 0 ? String(recs.length) : "3"
+  }, [recs])
+
   return (
     <MissionShell activePhase={10} title="Integration Demo Dashboard" eyebrow="PHASE 10">
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
-        <TelemetryCard label="Objects Tracked" value="1,500" tier="LOW" />
-        <TelemetryCard label="Events Detected" value="148" tier="MID" />
-        <TelemetryCard label="Maneuvers Planned" value="3" tier="LOW" />
+        <TelemetryCard label="Objects Tracked" value={objectsTrackedStr} tier="LOW" />
+        <TelemetryCard label="Events Detected" value={eventsDetectedStr} tier="MID" />
+        <TelemetryCard label="Maneuvers Planned" value={maneuversPlannedStr} tier="LOW" />
         <TelemetryCard label="End-to-End Latency" value="1.8 s" tier="LOW" />
       </div>
 
