@@ -61,8 +61,13 @@
     // Compute absolute URL here (main thread / page context) before embedding in blob string.
     // Blob worker's importScripts relative would resolve against the blob: URL (not page), so satellite undefined -> [] results -> ZERO sats.
     let relPath = '../assets/satellite.min.js';
-    if (location.pathname.includes('/frontend of astrashield/') || location.pathname.includes('/phase_8_3d_')) {
-      relPath = '../../web/assets/satellite.min.js';
+    if (location.protocol !== 'file:') {
+      relPath = '/assets/satellite.min.js';
+    } else {
+      const pathLower = location.pathname.toLowerCase();
+      if (pathLower.includes('/screens/') || pathLower.includes('/phase_')) {
+        relPath = '../../satellite.min.js';
+      }
     }
     const satelliteJsAbsoluteUrl = new URL(relPath, location.href).href;
     const workerSrc = `
@@ -371,7 +376,7 @@
     if (!satrec) return out;
 
     // Approximate period from mean motion (if present)
-    const mm = satrec.no || (2 * Math.PI / (90 * 60)); // fallback ~90min
+    const mm = satrec.no || (2 * Math.PI / 90); // fallback ~90min
     const periodMin = (2 * Math.PI) / mm;
     const stepMin = (periodMin * 1.6) / samples; // a bit more than 1 rev
 

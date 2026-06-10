@@ -56,6 +56,6 @@ def refine_cpa(
         max_miss = float(SCREEN_DISTANCE_KM)
 
     t_star, d, v = compute_linear_cpa(r1, v1, r2, v2)
-    if 0.0 <= t_star <= dt and d < max_miss:
+    if -dt <= t_star <= dt and d < max_miss:
         return t_star, d, v
     return None

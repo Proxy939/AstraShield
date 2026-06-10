@@ -53,7 +53,6 @@ def attach_scores(
         model = load_model_for_scoring()
 
     y_log_pred = model.predict(X)
-    pc_pred_from_model = np.power(10.0, y_log_pred)
 
     # probability_of_collision = analytic (Foster) for contract & Phase 6
     analytic_pc = make_labels(events, lookup)
@@ -65,7 +64,7 @@ def attach_scores(
         ev["risk_score"] = float(risk_scores[i])
 
     # Ranking (stable, highest risk_score → rank 1)
-    order = np.argsort([-ev["risk_score"] for ev in events])
+    order = np.argsort([-ev["risk_score"] for ev in events], kind="stable")
     for rank_1based, idx in enumerate(order, start=1):
         events[idx]["rank"] = rank_1based
 

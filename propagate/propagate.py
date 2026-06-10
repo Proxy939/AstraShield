@@ -126,17 +126,36 @@ def validate_vallado() -> None:
 
 
 def validate_iss_sanity(pos: np.ndarray, vel: np.ndarray, norads: list[int]) -> None:
-    """If ISS (25544) present, check first-step alt ~400-420km, |v|~7.66 km/s (TEME)."""
+    """If ISS (25544) present, check alt ~400-420km, |v|~7.66 km/s (TEME) at its TLE epoch."""
     try:
         idx = norads.index(25544)
     except ValueError:
         print("  [validate] ISS (25544) not in catalog; skipping ISS sanity")
         return
+
+    # Try validating at TLE epoch first to avoid extrapolation drift warnings
+    try:
+        sats, _, _ = load_catalog()
+        sat = sats[idx]
+        err, r0, v0 = sat.sgp4(sat.jdsatepoch, sat.jdsatepochF)
+        if err == 0:
+            alt = float(np.linalg.norm(r0) - EARTH_RADIUS_KM)
+            speed = float(np.linalg.norm(v0))
+            print(f"  [validate] ISS sanity (TLE epoch): alt={alt:.1f} km (target 400-420), |v|={speed:.2f} km/s (target ~7.66)")
+            if not (380 < alt < 450):
+                print("    WARNING: ISS alt outside typical LEO band at TLE epoch")
+            if not (7.5 < speed < 7.8):
+                print("    WARNING: ISS speed outside ~7.66 km/s band at TLE epoch")
+            return
+    except Exception as e:
+        print(f"  [validate] ISS TLE epoch validation failed ({e}); falling back to sim epoch")
+
+    # Fallback to sim epoch check
     r0 = pos[idx, 0]
     v0 = vel[idx, 0]
     alt = float(np.linalg.norm(r0) - EARTH_RADIUS_KM)
     speed = float(np.linalg.norm(v0))
-    print(f"  [validate] ISS sanity (row {idx}): alt={alt:.1f} km (target 400-420), |v|={speed:.2f} km/s (target ~7.66)")
+    print(f"  [validate] ISS sanity (row {idx} sim epoch): alt={alt:.1f} km (target 400-420), |v|={speed:.2f} km/s (target ~7.66)")
     if not (380 < alt < 450):
         print("    WARNING: ISS alt outside typical LEO band (TLE epoch or long extrapolation)")
     if not (7.5 < speed < 7.8):

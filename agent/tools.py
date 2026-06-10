@@ -89,6 +89,33 @@ def simulate_maneuver(
     }
 
 
+def choose_maneuver_object_id(event: dict, catalog: list[dict]) -> int:
+    """Pick which satellite executes the burn.
+
+    Heuristic for demo: if one of the pair is IRIDIUM-33 (the operational asset
+    in the 2009 historical case and the injected golden event), choose it.
+    Falls back to primary then secondary.
+    """
+    prim = event.get("primary")
+    sec = event.get("secondary")
+    name_map = {int(c["norad_id"]): str(c.get("name", "")) for c in (catalog or [])}
+
+    def is_iridium(nid):
+        if nid is None:
+            return False
+        return "IRIDIUM" in name_map.get(int(nid), "").upper()
+
+    if prim is not None and is_iridium(prim):
+        return int(prim)
+    if sec is not None and is_iridium(sec):
+        return int(sec)
+    if prim is not None:
+        return int(prim)
+    if sec is not None:
+        return int(sec)
+    return IRIDIUM_33_NORAD
+
+
 def compute_cam(event: dict, catalog: list[dict] | None = None) -> dict:
     """Deterministic Collision Avoidance Maneuver (CAM) suggestion.
 
@@ -103,7 +130,7 @@ def compute_cam(event: dict, catalog: list[dict] | None = None) -> dict:
     miss = float(event.get("miss_distance_km", 0.0))
 
     if pc < PC_HIGH_RISK:
-        oid = _select_maneuver_object(event, catalog)
+        oid = choose_maneuver_object_id(event, catalog)
         return {
             "action": "MONITOR",
             "maneuver_object_id": oid,
@@ -114,7 +141,7 @@ def compute_cam(event: dict, catalog: list[dict] | None = None) -> dict:
         }
 
     # High-risk (CARA red): propose concrete burn
-    oid = _select_maneuver_object(event, catalog)
+    oid = choose_maneuver_object_id(event, catalog)
     # Small, realistic Δv that (with 18 h lead) drives Pc well below threshold
     # using the growth + rescreen model. Matches doc example scale (0.05 m/s).
     dv = 0.05
@@ -128,28 +155,3 @@ def compute_cam(event: dict, catalog: list[dict] | None = None) -> dict:
         "lead_time_hours": lead,
         "reason": f"CARA red (Pc={pc:.2e}, miss={miss} km); {DRIFT_KM_PER_MPS_PER_DAY}*dv*t growth model",
     }
-
-
-def _select_maneuver_object(event: dict, catalog: list[dict]) -> int:
-    """Pick which satellite executes the burn.
-
-    Heuristic for demo: if one of the pair is IRIDIUM-33 (the operational asset
-    in the 2009 historical case and the injected golden event), choose it.
-    Falls back to primary then secondary.
-    """
-    prim = event.get("primary")
-    sec = event.get("secondary")
-    name_map = {int(c["norad_id"]): str(c.get("name", "")) for c in catalog}
-
-    def is_iridium(nid):
-        return "IRIDIUM" in name_map.get(int(nid), "").upper()
-
-    if prim is not None and is_iridium(prim):
-        return int(prim)
-    if sec is not None and is_iridium(sec):
-        return int(sec)
-    if prim is not None:
-        return int(prim)
-    if sec is not None:
-        return int(sec)
-    return IRIDIUM_33_NORAD  # ← FIXED: explicit constant, not set iteration

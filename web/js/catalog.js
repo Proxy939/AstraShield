@@ -30,7 +30,11 @@
     } catch (err) {
       console.warn('[catalog] /api/catalog failed — trying direct golden fallback');
       try {
-        const r2 = await fetch('../../data/golden/timeline.json', { cache: 'no-store' });
+        let fallbackPath = '../../data/golden/timeline.json';
+        if (location.pathname.includes('/screens/') || location.pathname.includes('/phase_')) {
+          fallbackPath = '../../../../data/golden/timeline.json';
+        }
+        const r2 = await fetch(fallbackPath, { cache: 'no-store' });
         if (r2.ok) {
           const golden = await r2.json();
           rawCatalog = golden.catalog || [];
@@ -84,7 +88,6 @@
       try { Astra.render.loadCatalogToWorker(rawCatalog); } catch (_) {}
     }
     return { catalog: rawCatalog, satrecs, meta };
-    }
   }
 
   function getSatrec(noradId) {

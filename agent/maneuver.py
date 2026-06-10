@@ -7,13 +7,13 @@ Exposes choose_maneuver_object_id as required by the phase spec.
 """
 
 try:
-    from .tools import compute_cam, simulate_maneuver, rescreen
+    from .tools import compute_cam, simulate_maneuver, rescreen, choose_maneuver_object_id
     from .trace import get_rationale
 except ImportError:
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from agent.tools import compute_cam, simulate_maneuver, rescreen
+    from agent.tools import compute_cam, simulate_maneuver, rescreen, choose_maneuver_object_id
     from agent.trace import get_rationale
 
 try:
@@ -23,32 +23,6 @@ except ImportError:
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from config import PC_HIGH_RISK, IRIDIUM_33_NORAD
-
-
-def choose_maneuver_object_id(event: dict, catalog: list[dict]) -> int:
-    """Public selector for which object should execute the burn.
-
-    Mirrors (and is the documented home of) the selection heuristic:
-    prefer IRIDIUM-33 (operational asset) for the golden Iridium-Cosmos event.
-    """
-    prim = event.get("primary")
-    sec = event.get("secondary")
-    name_map = {int(c["norad_id"]): str(c.get("name", "")) for c in (catalog or [])}
-
-    def is_iridium(nid):
-        if nid is None:
-            return False
-        return "IRIDIUM" in name_map.get(int(nid), "").upper()
-
-    if is_iridium(prim):
-        return int(prim)
-    if is_iridium(sec):
-        return int(sec)
-    if prim is not None:
-        return int(prim)
-    if sec is not None:
-        return int(sec)
-    return IRIDIUM_33_NORAD
 
 
 def generate_recommendation(event: dict, catalog: list[dict] | None = None) -> dict:
@@ -80,8 +54,6 @@ def generate_recommendation(event: dict, catalog: list[dict] | None = None) -> d
         confidence = 0.95
     else:
         sim = simulate_maneuver(event, oid, dv, direction, lead)
-        # double-check rescreen path (defensive; simulate already did it)
-        rescreened = rescreen(event, sim["predicted_miss_km"])
         pred_miss = sim["predicted_miss_km"]
         pred_pc = sim["predicted_pc"]
         # Use committed trace for the rationale (hybrid: numbers from tools,

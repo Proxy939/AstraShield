@@ -230,7 +230,7 @@ def build(fixture: str | None = None) -> None:
         tl = _load_timeline()
         tl["sdr_passes"] = sdr_passes
         _save_timeline(tl)
-        print(f"  [sdr] injected {len(sdr_passes)} predicted passes (SGP4, min 20°)")
+        print(f"  [sdr] injected {len(sdr_passes)} predicted passes (SGP4, min 20 deg)")
     except Exception as exc:
         # guarded sdr inject in build (keep resilient, already logs); broad ok for top level orchestration but specific where possible inside
         print(f"  [sdr] WARNING: could not inject (using prior): {exc}")
@@ -248,13 +248,13 @@ def build(fixture: str | None = None) -> None:
     print(f"  sdr_passes      : {len(sdrp)} (Phase 9)")
     if evs:
         top = sorted(evs, key=lambda e: e.get("rank", 99))[0]
-        print(f"  top event       : {top.get('event_id')}  {top.get('primary')}×{top.get('secondary')}  rank={top.get('rank')}")
+        print(f"  top event       : {top.get('event_id')}  {top.get('primary')} x {top.get('secondary')}  rank={top.get('rank')}")
     print(f"  wrote           : {TIMELINE_PATH}")
     print("  (schema validated by the phases; see data/golden/timeline.json)")
     if len(evs) >= 1:
-        print("Build: SUCCESS (non-empty catalog + ≥1 computed event)")
+        print("Build: SUCCESS (non-empty catalog + >= 1 computed event)")
     else:
-        print("Build: PARTIAL (no events produced — check prior phases / caches)")
+        print("Build: PARTIAL (no events produced - check prior phases / caches)")
     print("=== AstraShield build complete ===")
 
 
@@ -319,7 +319,7 @@ def _ensure_golden_iridium_cosmos_event() -> None:
             e["rank"] = rank
         tl["events"] = events
         _save_timeline(tl)
-        print(f"  [fixture] ensured Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) is rank #1")
+        print(f"  [fixture] ensured Iridium-Cosmos ({IRIDIUM_33_NORAD} x {COSMOS_2251_NORAD}) is rank #1")
 
 
 def verify() -> int:
@@ -368,7 +368,7 @@ def verify() -> int:
                     f"(expected {IRIDIUM_33_NORAD}/{COSMOS_2251_NORAD} rank 1)"
                 )
             else:
-                print(f"  SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) ranks #1")
+                print(f"  SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} x {COSMOS_2251_NORAD}) ranks #1")
     except (FileNotFoundError, json.JSONDecodeError, ValueError, KeyError, TypeError, OSError) as e:
         failures.append(f"ml rank check: {e}")
 

@@ -281,7 +281,11 @@
 
         // If nothing yet, load the golden directly for exact demo seeds (dev only; production uses /api which reads the same file)
         const seedFromGolden = () => {
-          fetch('../../data/golden/timeline.json', { cache: 'no-store' })
+          let fallbackPath = '../../data/golden/timeline.json';
+          if (location.pathname.includes('/screens/') || location.pathname.includes('/phase_')) {
+            fallbackPath = '../../../../data/golden/timeline.json';
+          }
+          fetch(fallbackPath, { cache: 'no-store' })
             .then(r => r.ok ? r.json() : null)
             .then(g => {
               if (!g) return;

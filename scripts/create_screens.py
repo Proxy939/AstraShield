@@ -87,8 +87,8 @@ def get_standardized_sidebar(active_phase_id, is_cesium_globe=False):
         },
         {
             "id": "phase_4",
-            "name": "Conjunction",
-            "icon": "cognition",
+            "name": "Deployment",
+            "icon": "space_dashboard",
             "href": f"{prefix}phase_4_conjunction_detection/index.html"
         },
         {
@@ -99,20 +99,20 @@ def get_standardized_sidebar(active_phase_id, is_cesium_globe=False):
         },
         {
             "id": "phase_6",
-            "name": "Avoidance",
-            "icon": "warning",
+            "name": "Conjunction",
+            "icon": "cognition",
             "href": f"{prefix}phase_6_agentic_maneuver_planner/index.html"
         },
         {
             "id": "phase_7",
-            "name": "Monitoring",
-            "icon": "query_stats",
+            "name": "Avoidance",
+            "icon": "warning",
             "href": f"{prefix}phase_7_backend_real_time_monitor/index.html"
         },
         {
             "id": "phase_8_globe",
-            "name": "Globe",
-            "icon": "public",
+            "name": "Monitoring",
+            "icon": "query_stats",
             "href": globe_link
         },
         {

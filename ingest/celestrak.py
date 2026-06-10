@@ -54,7 +54,7 @@ def _alpha5_to_int(satnum_field: str) -> int:
 
 
 def _classify_object_type(name: str) -> str:
-    """Heuristic object_type from common CelesTrak name patterns (PAYLOAD / DEBRIS / ROCKET BODY).
+    """Heuristic object_type from common CelesTrak name patterns (PAYLOAD / DEBRIS / ROCKET BODY / UNKNOWN).
     Sufficient for schema; full SATCAT optional per design.
     """
     n = (name or "").upper()
@@ -62,7 +62,15 @@ def _classify_object_type(name: str) -> str:
         return "DEBRIS"
     if "R/B" in n or "ROCKET" in n or "BOOSTER" in n or "AKM" in n:
         return "ROCKET BODY"
-    return "PAYLOAD"
+    
+    # Common active payload keywords
+    payload_keywords = [
+        "STARLINK", "ONEWEB", "IRIDIUM", "COSMOS", "ISS", "NOAA", "METEOR", "TIANGONG", "ZARYA",
+        "ASTRA", "GPS", "GALILEO", "GLONASS", "BEIDOU", "INTELSAT", "SES", "INMARSAT", "EUTELSAT"
+    ]
+    if any(kw in n for kw in payload_keywords):
+        return "PAYLOAD"
+    return "UNKNOWN"
 
 
 def _get_cache_path(group_or_cat: str) -> str:
@@ -159,9 +167,9 @@ def curate_catalog(
     if forced is None:
         forced = FORCED_NORADS
 
-    # band for overlap filter (design: centered ~400-600km ISS regime)
+    # band for overlap filter (design: centered ~400-800km LEO regime)
     band_low = 400.0 - float(ALTITUDE_FILTER_KM)
-    band_high = 650.0 + float(ALTITUDE_FILTER_KM)  # generous to include Iridium ~780 with margin
+    band_high = 800.0 + float(ALTITUDE_FILTER_KM)  # generous to include Iridium/Cosmos ~780 with margin
 
     collected: dict[int, dict] = {}
 

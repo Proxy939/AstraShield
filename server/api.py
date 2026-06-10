@@ -78,6 +78,7 @@ def _get_simulate_maneuver():
                 "predicted_pc": max(1e-12, pc0 * factor),
                 "delta_miss_km": round(growth, 2),
                 "burn_direction_used": burn_direction,
+                "maneuver_object_id": int(maneuver_object_id),
             }
         return _shim
 
