@@ -5,6 +5,9 @@ SCREEN_DISTANCE_KM = 5.0
 
 # Catalog curation filters
 ALTITUDE_FILTER_KM = 50.0
+# Analysis-only inclination band (deg). Per architectural-design.md section 5 this
+# is NOT a hard cull - used for grouping/diagnostics, not for dropping objects.
+INCLINATION_FILTER_DEG = 5.0
 
 
 # Propagation
