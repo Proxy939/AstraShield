@@ -1,17 +1,3 @@
-"use client"
-/**
- * EarthGlobe - interactive 3D Earth for the Mission Control dashboard center.
- *
- * - Auto-rotates AND is fully mouse-controllable (drag to orbit, scroll to zoom).
- * - Renders satellite point dots + a couple of "hero" orbit rings to match the
- *   AstraShield mission-control look.
- * - Earth texture loads from EARTH_TEXTURE_URL. For OFFLINE use, download a
- *   blue-marble jpg into /public/textures/earth-blue-marble.jpg and point
- *   EARTH_TEXTURE_URL at "/textures/earth-blue-marble.jpg". If the texture
- *   fails to load it gracefully falls back to a solid ocean-blue sphere.
- *
- * Deps: three @react-three/fiber @react-three/drei
- */
 import * as React from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { OrbitControls, Stars, useTexture } from "@react-three/drei"
@@ -19,6 +5,81 @@ import * as THREE from "three"
 
 const EARTH_TEXTURE_URL =
   "/textures/earth-blue-marble.jpg"
+
+function useTransparentTexture(url: string, color: string) {
+  const [texture, setTexture] = React.useState<THREE.Texture | null>(null)
+
+  React.useEffect(() => {
+    const img = new Image()
+    img.crossOrigin = "anonymous"
+    img.onload = () => {
+      const canvas = document.createElement("canvas")
+      // Size the canvas to leave space for a smooth outer glow
+      const size = Math.max(img.width, img.height) * 1.6
+      canvas.width = size
+      canvas.height = size
+      const ctx = canvas.getContext("2d")
+      if (!ctx) return
+      
+      const cx = size / 2
+      const cy = size / 2
+      
+      // Helper to convert hex colors to transparent RGBA
+      const hexToRgba = (col: string, op: number) => {
+        if (col.startsWith("#")) {
+          const hex = col.slice(1)
+          const r = parseInt(hex.substring(0, 2), 16)
+          const g = parseInt(hex.substring(2, 4), 16)
+          const b = parseInt(hex.substring(4, 6), 16)
+          return `rgba(${r}, ${g}, ${b}, ${op})`
+        }
+        return col
+      }
+
+      // Draw a smooth, fading radial glow in the background matching the orbit ring's color
+      const glowRadius = cx
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius)
+      grad.addColorStop(0, hexToRgba(color, 0.70))
+      grad.addColorStop(0.25, hexToRgba(color, 0.35))
+      grad.addColorStop(0.55, hexToRgba(color, 0.08))
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)")
+      ctx.fillStyle = grad
+      ctx.beginPath()
+      ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2)
+      ctx.fill()
+      
+      // Draw satellite icon on top, keying out white background
+      const tempCanvas = document.createElement("canvas")
+      tempCanvas.width = img.width
+      tempCanvas.height = img.height
+      const tempCtx = tempCanvas.getContext("2d")
+      if (tempCtx) {
+        tempCtx.drawImage(img, 0, 0)
+        const imgData = tempCtx.getImageData(0, 0, img.width, img.height)
+        const data = imgData.data
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i]
+          const g = data[i + 1]
+          const b = data[i + 2]
+          if (r > 250 && g > 250 && b > 250) {
+            data[i + 3] = 0 // transparent alpha
+          }
+        }
+        tempCtx.putImageData(imgData, 0, 0)
+        
+        // Draw the transparent satellite icon centered on top of the radial glow
+        ctx.drawImage(tempCanvas, cx - img.width / 2, cy - img.height / 2)
+      }
+      
+      const tex = new THREE.CanvasTexture(canvas)
+      tex.colorSpace = THREE.SRGBColorSpace
+      setTexture(tex)
+    }
+    img.src = url
+  }, [url, color])
+
+  return texture
+}
 
 function Earth() {
   const ref = React.useRef<THREE.Mesh>(null)
@@ -91,16 +152,16 @@ function Satellites({ count = 320 }: { count?: number }) {
 
 function RingSatellite({
   radius,
-  color,
   speed,
   offset,
+  texture,
 }: {
   radius: number
-  color: string
   speed: number
   offset: number
+  texture: THREE.Texture | null
 }) {
-  const ref = React.useRef<THREE.Mesh>(null)
+  const ref = React.useRef<THREE.Sprite>(null)
   const angleRef = React.useRef(offset)
 
   useFrame((_, delta) => {
@@ -111,15 +172,17 @@ function RingSatellite({
     }
   })
 
+  if (!texture) return null
+
+  // Increased scale to 0.35 to accommodate the 1.6x glow margin on the canvas texture
   return (
-    <mesh ref={ref}>
-      <sphereGeometry args={[0.038, 8, 8]} />
-      <meshBasicMaterial color={color} />
-      <mesh>
-        <sphereGeometry args={[0.085, 8, 8]} />
-        <meshBasicMaterial color={color} transparent opacity={0.3} />
-      </mesh>
-    </mesh>
+    <sprite ref={ref} scale={[0.35, 0.35, 1]}>
+      <spriteMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+      />
+    </sprite>
   )
 }
 
@@ -136,6 +199,8 @@ function OrbitRing({
   satelliteCount?: number
   satelliteSpeed?: number
 }) {
+  const satelliteTexture = useTransparentTexture("/textures/satellite_icon.png", color)
+
   const points = React.useMemo(() => {
     const curve = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI * 2)
     return curve.getPoints(128).map((p) => new THREE.Vector3(p.x, p.y, 0))
@@ -170,9 +235,9 @@ function OrbitRing({
         <RingSatellite
           key={i}
           radius={radius}
-          color={color}
           speed={satelliteSpeed}
           offset={offset}
+          texture={satelliteTexture}
         />
       ))}
     </group>
