@@ -280,3 +280,18 @@ export const groundStations: GroundStation[] = [
   { id: "GS-DELHI", band: "VHF", satellite: "NOAA-15", elevation: 55.7, status: "TRACKING" },
   { id: "GS-KOUROU", band: "UHF", satellite: "METEOR-M2", elevation: 8.9, status: "SCHEDULED" },
 ]
+
+export interface GroundTruthSatellite {
+  name: string
+  id?: string
+  status: string
+}
+
+export const injectedGroundTruth: GroundTruthSatellite[] = [
+  { name: "Iridium-33", id: "24946", status: "INJECTED" },
+  { name: "Cosmos-2251", id: "22675", status: "INJECTED" },
+  { name: "Fengyun-1C debris", id: "1999-025", status: "INJECTED" },
+  { name: "iridium-33-debris", status: "INJECTED" },
+  { name: "cosmos-2251-debris", status: "INJECTED" },
+]
+
