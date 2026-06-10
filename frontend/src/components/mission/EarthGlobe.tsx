@@ -89,14 +89,52 @@ function Satellites({ count = 320 }: { count?: number }) {
   )
 }
 
+function RingSatellite({
+  radius,
+  color,
+  speed,
+  offset,
+}: {
+  radius: number
+  color: string
+  speed: number
+  offset: number
+}) {
+  const ref = React.useRef<THREE.Mesh>(null)
+  const angleRef = React.useRef(offset)
+
+  useFrame((_, delta) => {
+    angleRef.current += delta * speed
+    const a = angleRef.current
+    if (ref.current) {
+      ref.current.position.set(radius * Math.cos(a), radius * Math.sin(a), 0)
+    }
+  })
+
+  return (
+    <mesh ref={ref}>
+      <sphereGeometry args={[0.038, 8, 8]} />
+      <meshBasicMaterial color={color} />
+      <mesh>
+        <sphereGeometry args={[0.085, 8, 8]} />
+        <meshBasicMaterial color={color} transparent opacity={0.3} />
+      </mesh>
+    </mesh>
+  )
+}
+
 function OrbitRing({
   radius,
   color,
   tilt,
+  satelliteCount = 2,
+  satelliteSpeed = 0.22,
 }: {
   radius: number
   color: string
   tilt: number
+  satelliteCount?: number
+  satelliteSpeed?: number
 }) {
   const points = React.useMemo(() => {
     const curve = new THREE.EllipseCurve(0, 0, radius, radius, 0, Math.PI * 2)
@@ -112,14 +150,33 @@ function OrbitRing({
     const mat = new THREE.LineBasicMaterial({
       color: new THREE.Color(color),
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.55,
     })
-    const l = new THREE.Line(geom, mat)
-    l.rotation.set(tilt, tilt * 0.5, 0)
-    return l
-  }, [geom, color, tilt])
+    return new THREE.Line(geom, mat)
+  }, [geom, color])
 
-  return <primitive object={lineObj} />
+  const satelliteOffsets = React.useMemo(
+    () =>
+      Array.from({ length: satelliteCount }, (_, i) =>
+        (i / satelliteCount) * Math.PI * 2
+      ),
+    [satelliteCount]
+  )
+
+  return (
+    <group rotation={[tilt, tilt * 0.5, 0]}>
+      <primitive object={lineObj} />
+      {satelliteOffsets.map((offset, i) => (
+        <RingSatellite
+          key={i}
+          radius={radius}
+          color={color}
+          speed={satelliteSpeed}
+          offset={offset}
+        />
+      ))}
+    </group>
+  )
 }
 
 export interface EarthGlobeProps {
@@ -143,9 +200,9 @@ export function EarthGlobe({ className }: EarthGlobeProps) {
         </React.Suspense>
         <Atmosphere />
         <Satellites />
-        <OrbitRing radius={2.7} color="#ff3333" tilt={0.5} />
-        <OrbitRing radius={3.1} color="#ccff00" tilt={-0.7} />
-        <OrbitRing radius={2.45} color="#8283ff" tilt={1.1} />
+        <OrbitRing radius={2.7} color="#ff3333" tilt={0.5} satelliteCount={2} satelliteSpeed={0.22} />
+        <OrbitRing radius={3.1} color="#ccff00" tilt={-0.7} satelliteCount={3} satelliteSpeed={-0.18} />
+        <OrbitRing radius={2.45} color="#8283ff" tilt={1.1} satelliteCount={1} satelliteSpeed={0.3} />
         <OrbitControls
           enablePan={false}
           enableZoom

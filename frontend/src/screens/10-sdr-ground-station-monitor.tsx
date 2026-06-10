@@ -16,6 +16,8 @@ import {
 import { TelemetryCard } from "@/components/mission/widgets"
 import { groundStations as mockGroundStations, type GroundStation } from "@/lib/mock-data"
 import { fetchSdrPasses } from "@/lib/api"
+import noaa19Decode from "@/assets/noaa19_decode.png"
+import noaa15Decode from "@/assets/noaa15_decode.png"
 
 interface SdrPass {
   satellite: string
@@ -531,7 +533,7 @@ export default function SdrGroundStationMonitor() {
                 <div className="relative aspect-square overflow-hidden bg-black rounded-sm">
                   <img
                     alt="NOAA-19 Decode"
-                    src="https://lh3.googleusercontent.com/aida/AP1WRLvQCTT9JIk9w-Lks4ZsL2olNKZ0VK6urMaWwhutfHaclm4Bfnjqb_V0esb6jC_NOPvJl5MXBfyTKgTn6RSyCE2I8imY_zJ338ulrFXrS6BidBL4V9xiwo1zl2WP5L0EAFI4g3p5rQTVPtEY6R6kb52GvHAKevX-U3ZRYWn_5IpcxxPmMggBNt6mp5jLlNEyGOLcxGplPu-m-xzUFD-74Pv9tow3yrV4Cxx6DEFasInSQEoTmEfPaGuRgyk"
+                    src={noaa19Decode}
                     className="absolute inset-0 w-full h-full object-cover grayscale opacity-80 group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-1 right-1 bg-black/75 px-1 py-0.5 rounded-sm border border-border/40 z-20">
@@ -554,7 +556,7 @@ export default function SdrGroundStationMonitor() {
                 <div className="relative aspect-square overflow-hidden bg-black rounded-sm">
                   <img
                     alt="NOAA-15 Decode"
-                    src="https://lh3.googleusercontent.com/aida/AP1WRLtaS7tQ6Y5i9Q0m1tws-GOKQlp9BvFMTUGI7N59gvnNAjCKvA-AU1EZBJcEUwma2e_CcGusqxOCc9PXvESWH26ACo80u-bxlE0YFNmSDO8bK9f9rbVeKziepr-UqHBNffTN3R-YN1EiQuMtnF8Xh344O5cakGr4JT6AlWXxd-AlHEDk-dJ4L29np8xuWEHtHbKu5dgQiHtzHY-4hd4uBdbK0GV_PUtppTYoXANXn0Vs_YIUV3bywnUVvOQ"
+                    src={noaa15Decode}
                     className="absolute inset-0 w-full h-full object-cover grayscale opacity-80 group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-1 right-1 bg-black/75 px-1 py-0.5 rounded-sm border border-border/40 z-20">
