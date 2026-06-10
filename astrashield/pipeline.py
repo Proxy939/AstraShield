@@ -227,6 +227,8 @@ def build(fixture: str | None = None) -> None:
         sdr_passes = _get_sdr_passes()
         tl = _load_timeline()
         tl["sdr_passes"] = sdr_passes
+        from astrashield.golden_fix import enforce_iridium_cosmos_top
+        enforce_iridium_cosmos_top(tl)
         _save_timeline(tl)
         print(f"  [sdr] injected {len(sdr_passes)} predicted passes (SGP4, min 20 deg)")
     except Exception as exc:
