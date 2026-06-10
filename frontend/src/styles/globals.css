@@ -68,33 +68,33 @@
 
 @layer base {
   :root {
-    /* shadcn core (HSL triplets) */
-    --background: 240 12% 8%;
-    --foreground: 255 20% 90%;
+    /* shadcn core (HSL triplets) — pure neutral dark, zero blue hue */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
 
-    --card: 240 9% 13%;
-    --card-foreground: 255 20% 90%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 90%;
 
-    --popover: 240 11% 9%;
-    --popover-foreground: 255 20% 90%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 90%;
 
     --primary: 240 100% 88%;
     --primary-foreground: 246 93% 33%;
 
-    --secondary: 252 6% 17%;
-    --secondary-foreground: 255 20% 90%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 252 6% 17%;
-    --muted-foreground: 252 10% 70%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 55%;
 
-    --accent: 252 6% 20%;
-    --accent-foreground: 255 20% 90%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 90%;
 
     --destructive: 0 100% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 244 10% 30%;
-    --input: 244 10% 24%;
+    --border: 0 0% 20%;
+    --input: 0 0% 16%;
     --ring: 72 100% 50%;
 
     --radius: 0.25rem;
@@ -104,12 +104,12 @@
     --solar-orange: 33 100% 50%;
     --pulsar-red: 0 100% 60%;
     --periwinkle: 240 100% 88%;
-    --deep-slate: 213 21% 11%;
-    --orbit-path: 240 19% 35%;
+    --deep-slate: 0 0% 4%;
+    --orbit-path: 0 0% 25%;
 
-    /* glass panel fill + stroke */
-    --glass-fill: 240 100% 95% / 0.06;
-    --glass-stroke: 240 100% 74% / 0.45;
+    /* glass panel fill + stroke — neutral smoke */
+    --glass-fill: 0 0% 100% / 0.05;
+    --glass-stroke: 0 0% 100% / 0.12;
 
     --font-display: "Hanken Grotesk", system-ui, sans-serif;
     --font-body: "Inter", system-ui, sans-serif;
