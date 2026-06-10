@@ -59,7 +59,26 @@
     50% { opacity: 0.35; }
     100% { opacity: 0.9; }
   }
+  @keyframes waterfall-scroll {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 0% 100%; }
+  }
+  --animate-waterfall: waterfall-scroll 8s linear infinite;
 }
+
+.waterfall-anim {
+  background: linear-gradient(180deg, 
+      #050508 0%, 
+      #131318 20%, 
+      #342fb7 40%, 
+      #ccff00 50%, 
+      #ff8c00 60%, 
+      #ff3333 80%, 
+      #050508 100%);
+  background-size: 100% 200%;
+  animation: var(--animate-waterfall);
+}
+
 
 /* =========================================================================
    AstraShield - Mission Control Modern design tokens (from Stitch DESIGN.md)
