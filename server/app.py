@@ -88,6 +88,13 @@ def create_app() -> tuple[Flask, Any]:
             {"Content-Type": "text/html; charset=utf-8"},
         )
 
+    @app.route("/legacy", methods=["GET"])
+    def serve_legacy():
+        index = WEB_DIR / "index.html"
+        if index.exists():
+            return send_from_directory(WEB_DIR, "index.html")
+        return "Legacy dashboard not found", 404
+
     @app.route("/js/<path:filename>", methods=["GET"])
     def serve_js(filename: str):
         dist_dir = Path(__file__).resolve().parent.parent / "web" / "dist"

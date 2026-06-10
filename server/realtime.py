@@ -72,14 +72,10 @@ def create_socketio(app: Flask) -> SocketIO:
         try:
             summary = get_timeline_summary()
             emit("state_summary", summary)
-            # Also push the current golden data so a freshly connected client
-            # has the full picture without extra REST round-trips.
-            for ev in get_events():
-                emit("conjunction_alert", ev)
-            for rec in get_recommendations():
-                emit("recommendation", rec)
-            for p in get_sdr_passes():
-                emit("sdr_pass", p)
+            # Push snapshots as batched lists rather than individual messages to avoid flooding.
+            emit("conjunction_snapshot", get_events()[:50])
+            emit("recommendation_snapshot", get_recommendations()[:50])
+            emit("sdr_pass_snapshot", get_sdr_passes())
             # Emit a clock tick with current wall + a representative sim time
             # (the authoritative sim clock lives in the client; this is just
             # a heartbeat + cue for the scripted demo).
@@ -119,26 +115,26 @@ def _scripted_replay_loop(sio: SocketIO, stop_event: threading.Event) -> None:
         try:
             _emit_clock_tick(sio)
 
-            # Push conjunction alerts (the ranked events)
-            for ev in get_events():
+            # Push conjunction alerts (the ranked events) - capped to top 50
+            for ev in get_events()[:50]:
                 if stop_event.is_set():
                     break
                 sio.emit("conjunction_alert", ev)
-                time.sleep(0.8)
+                time.sleep(0.1)
 
-            # Push the recommendations produced by Phase 6
-            for rec in get_recommendations():
+            # Push the recommendations produced by Phase 6 - capped to top 50
+            for rec in get_recommendations()[:50]:
                 if stop_event.is_set():
                     break
                 sio.emit("recommendation", rec)
-                time.sleep(0.8)
+                time.sleep(0.1)
 
             # SDR passes (Phase 9 data)
             for p in get_sdr_passes():
                 if stop_event.is_set():
                     break
                 sio.emit("sdr_pass", p)
-                time.sleep(0.4)
+                time.sleep(0.1)
 
             # Periodic state summary (lightweight)
             sio.emit("state_summary", get_timeline_summary())

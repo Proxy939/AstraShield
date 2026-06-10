@@ -42,12 +42,12 @@ export default function SdrGroundStationMonitor() {
 
   const stationsOnline = React.useMemo(() => {
     const total = liveStations.length
-    const online = liveStations.filter((s) => s.status !== "OFFLINE" && s.status !== "IDLE").length
+    const online = liveStations.filter((s) => s.status && s.status !== "OFFLINE" && s.status !== "IDLE").length
     return `${online} / ${total}`
   }, [liveStations])
 
   const activePasses = React.useMemo(() => {
-    return liveStations.filter((s) => s.status.includes("TRACK")).length
+    return liveStations.filter((s) => s.status && s.status.includes("TRACK")).length
   }, [liveStations])
 
   return (
@@ -81,7 +81,7 @@ export default function SdrGroundStationMonitor() {
                     <TableCell>{g.satellite}</TableCell>
                     <TableCell>{g.elevation}°</TableCell>
                     <TableCell>
-                      <Badge variant={g.status.includes("TRACK") ? "low" : "outline"}>{g.status}</Badge>
+                      <Badge variant={(g.status && g.status.includes("TRACK")) ? "low" : "outline"}>{g.status || "IDLE"}</Badge>
                     </TableCell>
                   </TableRow>
                 ))}

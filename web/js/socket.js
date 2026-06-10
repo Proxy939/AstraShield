@@ -78,6 +78,24 @@
         fire('state_summary', summary);
       });
 
+      socket.on('conjunction_snapshot', (events) => {
+        if (Array.isArray(events)) {
+          events.forEach(evt => fire('conjunction_alert', evt));
+        }
+      });
+
+      socket.on('recommendation_snapshot', (recs) => {
+        if (Array.isArray(recs)) {
+          recs.forEach(rec => fire('recommendation', rec));
+        }
+      });
+
+      socket.on('sdr_pass_snapshot', (passes) => {
+        if (Array.isArray(passes)) {
+          passes.forEach(pass => fire('sdr_pass', pass));
+        }
+      });
+
       // On reconnect the server is expected to push a snapshot via state_summary or individual events
     } catch (e) {
       console.error('[socket] init failed', e);
