@@ -1,0 +1,707 @@
+{
+  "D:\\college\\Projects\\AstraShield\\agent\\__main__.py": {
+    "mtime": 1780956015.281807,
+    "ast_hash": "3d3ebdde24ec4bce8e7fb055c49bd4da",
+    "semantic_hash": "3d3ebdde24ec4bce8e7fb055c49bd4da"
+  },
+  "D:\\college\\Projects\\AstraShield\\agent\\maneuver.py": {
+    "mtime": 1781071997.2718139,
+    "ast_hash": "d52e22e76e7f7a6c7f364dc26a631ec9",
+    "semantic_hash": "d52e22e76e7f7a6c7f364dc26a631ec9"
+  },
+  "D:\\college\\Projects\\AstraShield\\agent\\planner.py": {
+    "mtime": 1781008333.9604013,
+    "ast_hash": "78b94eb1d8ded5cb0cf28e9a17b027f8",
+    "semantic_hash": "78b94eb1d8ded5cb0cf28e9a17b027f8"
+  },
+  "D:\\college\\Projects\\AstraShield\\agent\\tools.py": {
+    "mtime": 1781071981.797347,
+    "ast_hash": "6b90239aecd73c76208bba5a379c7a18",
+    "semantic_hash": "6b90239aecd73c76208bba5a379c7a18"
+  },
+  "D:\\college\\Projects\\AstraShield\\agent\\trace.py": {
+    "mtime": 1780997627.950287,
+    "ast_hash": "9e69afffee492924206b1fa0ecb9b5e2",
+    "semantic_hash": "9e69afffee492924206b1fa0ecb9b5e2"
+  },
+  "D:\\college\\Projects\\AstraShield\\astrashield\\__init__.py": {
+    "mtime": 1780982222.4678884,
+    "ast_hash": "79ea6abf13ed5a71dc24330879c78510",
+    "semantic_hash": "79ea6abf13ed5a71dc24330879c78510"
+  },
+  "D:\\college\\Projects\\AstraShield\\astrashield\\__main__.py": {
+    "mtime": 1780982244.4091396,
+    "ast_hash": "2e54165cf5ad92c876c1fd874f5b892d",
+    "semantic_hash": "2e54165cf5ad92c876c1fd874f5b892d"
+  },
+  "D:\\college\\Projects\\AstraShield\\astrashield\\pipeline.py": {
+    "mtime": 1781075696.5280528,
+    "ast_hash": "8da377d01166e9e64545cd770329e937",
+    "semantic_hash": "8da377d01166e9e64545cd770329e937"
+  },
+  "D:\\college\\Projects\\AstraShield\\config.py": {
+    "mtime": 1781079931.309379,
+    "ast_hash": "d4fd58d311abde53d0ae1940d7dab21e",
+    "semantic_hash": "d4fd58d311abde53d0ae1940d7dab21e"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\__init__.py": {
+    "mtime": 1780956067.5641954,
+    "ast_hash": "af42f5cca636dbed14a7b6caad7eb3e4",
+    "semantic_hash": "af42f5cca636dbed14a7b6caad7eb3e4"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\__main__.py": {
+    "mtime": 1780997621.0901437,
+    "ast_hash": "ee0492f6cb5ac0728c9ec42b5e06fa14",
+    "semantic_hash": "ee0492f6cb5ac0728c9ec42b5e06fa14"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\broadphase.py": {
+    "mtime": 1780955987.9669116,
+    "ast_hash": "450c862264a1c2fbd9598a80e0a6071a",
+    "semantic_hash": "450c862264a1c2fbd9598a80e0a6071a"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\events.py": {
+    "mtime": 1781006451.1720743,
+    "ast_hash": "a2e50b502ce12d48c1c1eccb966138df",
+    "semantic_hash": "a2e50b502ce12d48c1c1eccb966138df"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\refine.py": {
+    "mtime": 1781071870.6683698,
+    "ast_hash": "17e11c38c47ea1c0365de3b21a4891cf",
+    "semantic_hash": "17e11c38c47ea1c0365de3b21a4891cf"
+  },
+  "D:\\college\\Projects\\AstraShield\\conjunction\\validate.py": {
+    "mtime": 1780999267.1581147,
+    "ast_hash": "a533325b36e57041eea8cda4d1ce9d02",
+    "semantic_hash": "a533325b36e57041eea8cda4d1ce9d02"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\golden\\fixtures\\small_catalog.json": {
+    "mtime": 1780983133.1142275,
+    "ast_hash": "663196349398fecc7a1fe2330c48d534",
+    "semantic_hash": "663196349398fecc7a1fe2330c48d534"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\golden\\timeline.json": {
+    "mtime": 1781072588.261276,
+    "ast_hash": "d55a5675fb16a4fc7ddb4dc7a130a85b",
+    "semantic_hash": "d55a5675fb16a4fc7ddb4dc7a130a85b"
+  },
+  "D:\\college\\Projects\\AstraShield\\ingest\\__init__.py": {
+    "mtime": 1780985853.712963,
+    "ast_hash": "936b5d11ed29f1905c45543718694309",
+    "semantic_hash": "936b5d11ed29f1905c45543718694309"
+  },
+  "D:\\college\\Projects\\AstraShield\\ingest\\__main__.py": {
+    "mtime": 1781000383.6944718,
+    "ast_hash": "549df69f560a30f7a836926323a227a9",
+    "semantic_hash": "549df69f560a30f7a836926323a227a9"
+  },
+  "D:\\college\\Projects\\AstraShield\\ingest\\celestrak.py": {
+    "mtime": 1781071898.760231,
+    "ast_hash": "06f15423719a8be06de417617226ed00",
+    "semantic_hash": "06f15423719a8be06de417617226ed00"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\__init__.py": {
+    "mtime": 1780956067.5641954,
+    "ast_hash": "9508d457d2954e420c5635af10659fd7",
+    "semantic_hash": "9508d457d2954e420c5635af10659fd7"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\__main__.py": {
+    "mtime": 1780996239.194516,
+    "ast_hash": "9fc541873b8b68a2c6cb69f922c1c2e0",
+    "semantic_hash": "9fc541873b8b68a2c6cb69f922c1c2e0"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\baseline_pc.py": {
+    "mtime": 1781071834.877325,
+    "ast_hash": "9490290909aee149976d8ebc2a54451a",
+    "semantic_hash": "9490290909aee149976d8ebc2a54451a"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\features.py": {
+    "mtime": 1781006469.635366,
+    "ast_hash": "52c49aa801e68b3be3254bc86b140168",
+    "semantic_hash": "52c49aa801e68b3be3254bc86b140168"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\labels.py": {
+    "mtime": 1780956030.5731714,
+    "ast_hash": "c2532a4d3047b400da5dff8d3a85bf6a",
+    "semantic_hash": "c2532a4d3047b400da5dff8d3a85bf6a"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\score.py": {
+    "mtime": 1781071843.2511082,
+    "ast_hash": "3ac30d5108d81ec4ebea5d95cf5ce3e2",
+    "semantic_hash": "3ac30d5108d81ec4ebea5d95cf5ce3e2"
+  },
+  "D:\\college\\Projects\\AstraShield\\ml\\train.py": {
+    "mtime": 1781006454.4820602,
+    "ast_hash": "d2c7306907d010be3592fb63381060de",
+    "semantic_hash": "d2c7306907d010be3592fb63381060de"
+  },
+  "D:\\college\\Projects\\AstraShield\\models\\risk_xgb.json": {
+    "mtime": 1781072587.0559855,
+    "ast_hash": "46850c912813f0e368ab2bb13fc8a5c0",
+    "semantic_hash": "46850c912813f0e368ab2bb13fc8a5c0"
+  },
+  "D:\\college\\Projects\\AstraShield\\propagate\\__init__.py": {
+    "mtime": 1780985858.3994765,
+    "ast_hash": "0dee9b71a18ecb3c5743a02c2ce754a4",
+    "semantic_hash": "0dee9b71a18ecb3c5743a02c2ce754a4"
+  },
+  "D:\\college\\Projects\\AstraShield\\propagate\\__main__.py": {
+    "mtime": 1780986010.194017,
+    "ast_hash": "a4aa2a6356ef9a31037dca36e6c90fe5",
+    "semantic_hash": "a4aa2a6356ef9a31037dca36e6c90fe5"
+  },
+  "D:\\college\\Projects\\AstraShield\\propagate\\propagate.py": {
+    "mtime": 1781072016.5470564,
+    "ast_hash": "115dafff5e3a70fea970232f1e67d155",
+    "semantic_hash": "115dafff5e3a70fea970232f1e67d155"
+  },
+  "D:\\college\\Projects\\AstraShield\\scripts\\create_screens.py": {
+    "mtime": 1781071950.861026,
+    "ast_hash": "53f44e7e7daab6301c5f72bddb41a64c",
+    "semantic_hash": "53f44e7e7daab6301c5f72bddb41a64c"
+  },
+  "D:\\college\\Projects\\AstraShield\\scripts\\download_assets.py": {
+    "mtime": 1781021843.0586936,
+    "ast_hash": "8a80b17d09e4a376a513349ffff410f2",
+    "semantic_hash": "8a80b17d09e4a376a513349ffff410f2"
+  },
+  "D:\\college\\Projects\\AstraShield\\scripts\\setup_cesium.ps1": {
+    "mtime": 1780984416.5472522,
+    "ast_hash": "2837ff543a7a0599133278e1a18e1c22",
+    "semantic_hash": "2837ff543a7a0599133278e1a18e1c22"
+  },
+  "D:\\college\\Projects\\AstraShield\\scripts\\setup_cesium.sh": {
+    "mtime": 1780984402.48892,
+    "ast_hash": "13fb1743977925054d30c9923730418b",
+    "semantic_hash": "13fb1743977925054d30c9923730418b"
+  },
+  "D:\\college\\Projects\\AstraShield\\scripts\\verify_timeline.py": {
+    "mtime": 1780994777.3799684,
+    "ast_hash": "d01ec628518782bb36e9d233ae6140b8",
+    "semantic_hash": "d01ec628518782bb36e9d233ae6140b8"
+  },
+  "D:\\college\\Projects\\AstraShield\\sdr\\__init__.py": {
+    "mtime": 1780994858.709388,
+    "ast_hash": "25d3bcc298adb410c72b2c51cff20134",
+    "semantic_hash": "25d3bcc298adb410c72b2c51cff20134"
+  },
+  "D:\\college\\Projects\\AstraShield\\sdr\\__main__.py": {
+    "mtime": 1780986029.1096852,
+    "ast_hash": "0a5e462453fb8b6be00a327f04c41d9d",
+    "semantic_hash": "0a5e462453fb8b6be00a327f04c41d9d"
+  },
+  "D:\\college\\Projects\\AstraShield\\sdr\\decode.py": {
+    "mtime": 1780995941.6847537,
+    "ast_hash": "3890252eacdd5a8b549267e5147f8fa3",
+    "semantic_hash": "3890252eacdd5a8b549267e5147f8fa3"
+  },
+  "D:\\college\\Projects\\AstraShield\\sdr\\passes.py": {
+    "mtime": 1781008320.149452,
+    "ast_hash": "01d929ae4b6091ee9b95a44c396bae49",
+    "semantic_hash": "01d929ae4b6091ee9b95a44c396bae49"
+  },
+  "D:\\college\\Projects\\AstraShield\\sdr\\serial_link.py": {
+    "mtime": 1780985948.3926208,
+    "ast_hash": "aac8454bc8931283fa63d96012ff95cb",
+    "semantic_hash": "aac8454bc8931283fa63d96012ff95cb"
+  },
+  "D:\\college\\Projects\\AstraShield\\server\\__main__.py": {
+    "mtime": 1781075684.8246474,
+    "ast_hash": "c1175e15e50c375cb4ad9bd1a3eac6bb",
+    "semantic_hash": "c1175e15e50c375cb4ad9bd1a3eac6bb"
+  },
+  "D:\\college\\Projects\\AstraShield\\server\\api.py": {
+    "mtime": 1781072123.9658976,
+    "ast_hash": "9eeb697fbac03655afd928e6abbea041",
+    "semantic_hash": "9eeb697fbac03655afd928e6abbea041"
+  },
+  "D:\\college\\Projects\\AstraShield\\server\\app.py": {
+    "mtime": 1781030586.258687,
+    "ast_hash": "6fbeb94ed3cc5be1d44a32527c13275f",
+    "semantic_hash": "6fbeb94ed3cc5be1d44a32527c13275f"
+  },
+  "D:\\college\\Projects\\AstraShield\\server\\realtime.py": {
+    "mtime": 1780995728.0443852,
+    "ast_hash": "70dced24d326efb1065aaba45a81621b",
+    "semantic_hash": "70dced24d326efb1065aaba45a81621b"
+  },
+  "D:\\college\\Projects\\AstraShield\\server\\timeline.py": {
+    "mtime": 1781030571.256726,
+    "ast_hash": "dd219bdb2b39c8092615ebc55704d446",
+    "semantic_hash": "dd219bdb2b39c8092615ebc55704d446"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\__init__.py": {
+    "mtime": 1780982599.9671097,
+    "ast_hash": "c868cb7e10e844a2b163c5af77c78a5d",
+    "semantic_hash": "c868cb7e10e844a2b163c5af77c78a5d"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_agent.py": {
+    "mtime": 1781006511.416588,
+    "ast_hash": "591bfa0d4d32ad395f2371df88258bc3",
+    "semantic_hash": "591bfa0d4d32ad395f2371df88258bc3"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_conjunction.py": {
+    "mtime": 1781007021.1621797,
+    "ast_hash": "2e329e2104252cd4f36b8564e8ac4220",
+    "semantic_hash": "2e329e2104252cd4f36b8564e8ac4220"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_ml.py": {
+    "mtime": 1781007051.9146552,
+    "ast_hash": "6ec8b2370d9f0506224553f9d5f7107b",
+    "semantic_hash": "6ec8b2370d9f0506224553f9d5f7107b"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_pipeline.py": {
+    "mtime": 1781007877.707502,
+    "ast_hash": "fd2846dff824b066154d8462e9694473",
+    "semantic_hash": "fd2846dff824b066154d8462e9694473"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_propagate.py": {
+    "mtime": 1781007025.8885312,
+    "ast_hash": "ea780899fedee6b0b881aa9ce7741ace",
+    "semantic_hash": "ea780899fedee6b0b881aa9ce7741ace"
+  },
+  "D:\\college\\Projects\\AstraShield\\tests\\test_timeline_contract.py": {
+    "mtime": 1781007033.8417485,
+    "ast_hash": "0a754ee8d29eb8523e9c5c6d677a100e",
+    "semantic_hash": "0a754ee8d29eb8523e9c5c6d677a100e"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\satellite.min.js": {
+    "mtime": 1781080015.415823,
+    "ast_hash": "a748d549810c7bf4a8374cf4d2a8b66d",
+    "semantic_hash": "a748d549810c7bf4a8374cf4d2a8b66d"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\socket.io.min.js": {
+    "mtime": 1781035616.356957,
+    "ast_hash": "777eb8fd4f8320b6e5cc9a7159bdec6a",
+    "semantic_hash": "777eb8fd4f8320b6e5cc9a7159bdec6a"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\catalog.js": {
+    "mtime": 1781072102.1840398,
+    "ast_hash": "c263735e60a3902be4dceaad996a9190",
+    "semantic_hash": "c263735e60a3902be4dceaad996a9190"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\events.js": {
+    "mtime": 1781030644.5993176,
+    "ast_hash": "d53943421edfbd7cd2af400a704f9629",
+    "semantic_hash": "d53943421edfbd7cd2af400a704f9629"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\main.js": {
+    "mtime": 1781080014.4468985,
+    "ast_hash": "ac26fad554b16b04e11e9734b0884b7d",
+    "semantic_hash": "ac26fad554b16b04e11e9734b0884b7d"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\maneuver.js": {
+    "mtime": 1780998738.624282,
+    "ast_hash": "020030114a099deff99b92350290c127",
+    "semantic_hash": "020030114a099deff99b92350290c127"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\recommendation.js": {
+    "mtime": 1780997191.635262,
+    "ast_hash": "45feb20686290cc9efe3e0fbb3e71cd7",
+    "semantic_hash": "45feb20686290cc9efe3e0fbb3e71cd7"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\render.js": {
+    "mtime": 1781071967.1847453,
+    "ast_hash": "d49e10f6de045714116ea819711a02a3",
+    "semantic_hash": "d49e10f6de045714116ea819711a02a3"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\js\\socket.js": {
+    "mtime": 1781035567.705451,
+    "ast_hash": "1b67ea283f831873d63c974df34a08fa",
+    "semantic_hash": "1b67ea283f831873d63c974df34a08fa"
+  },
+  "D:\\college\\Projects\\AstraShield\\.github\\workflows\\ci.yml": {
+    "mtime": 1780993812.0488117,
+    "ast_hash": "ed6567bc877f739bd798f51e38e05779",
+    "semantic_hash": "ed6567bc877f739bd798f51e38e05779"
+  },
+  "D:\\college\\Projects\\AstraShield\\ASTRASHIELD_UI_PROMPTS.md": {
+    "mtime": 1781035056.989036,
+    "ast_hash": "672ead6fe48c203a89540416a4af9778",
+    "semantic_hash": "672ead6fe48c203a89540416a4af9778"
+  },
+  "D:\\college\\Projects\\AstraShield\\README.md": {
+    "mtime": 1781010751.309527,
+    "ast_hash": "8d0077366ec2566a8d3c72819649f4bc",
+    "semantic_hash": "8d0077366ec2566a8d3c72819649f4bc"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\golden\\fixtures\\README.md": {
+    "mtime": 1780986048.6663537,
+    "ast_hash": "6b01aa2bc7f6a24aaf4cb5dd8ec1fefb",
+    "semantic_hash": "6b01aa2bc7f6a24aaf4cb5dd8ec1fefb"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\sdr_samples\\README.txt": {
+    "mtime": 1780983211.6674156,
+    "ast_hash": "0cfbd625cc7a353b45ba204c79fbd2c2",
+    "semantic_hash": "0cfbd625cc7a353b45ba204c79fbd2c2"
+  },
+  "D:\\college\\Projects\\AstraShield\\docs\\architectural-design.md": {
+    "mtime": 1780986149.8108523,
+    "ast_hash": "7fb569a260143cab4f215b8addb634c1",
+    "semantic_hash": "7fb569a260143cab4f215b8addb634c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\README.md": {
+    "mtime": 1780983138.3883896,
+    "ast_hash": "13a1af517bad94ac87d57c5aa5495fdd",
+    "semantic_hash": "13a1af517bad94ac87d57c5aa5495fdd"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\antenna\\README.md": {
+    "mtime": 1780983177.5586019,
+    "ast_hash": "678c7724304042480a4ce68b9f063b74",
+    "semantic_hash": "678c7724304042480a4ce68b9f063b74"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\antenna\\qfh_137mhz_dims.txt": {
+    "mtime": 1780983185.269842,
+    "ast_hash": "0ae5c99e8d6fe0c9f0459eff5aa566eb",
+    "semantic_hash": "0ae5c99e8d6fe0c9f0459eff5aa566eb"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\firmware\\README.md": {
+    "mtime": 1780983195.1384501,
+    "ast_hash": "5f9da645c7d9bc70a41f37d60746039d",
+    "semantic_hash": "5f9da645c7d9bc70a41f37d60746039d"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\pcb\\README.md": {
+    "mtime": 1780983149.9233444,
+    "ast_hash": "5b9f7d31941c814a79456768ae80b394",
+    "semantic_hash": "5b9f7d31941c814a79456768ae80b394"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\pcb\\gerber\\README.txt": {
+    "mtime": 1780983161.8300974,
+    "ast_hash": "608ed3b0ac063689ff675740a01927e8",
+    "semantic_hash": "608ed3b0ac063689ff675740a01927e8"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\pcb\\gerber\\front_end-F_Cu.gbr.place.txt": {
+    "mtime": 1780983164.322808,
+    "ast_hash": "8ecf211ca92d335ca217ae1f78454fa3",
+    "semantic_hash": "8ecf211ca92d335ca217ae1f78454fa3"
+  },
+  "D:\\college\\Projects\\AstraShield\\hardware\\pcb\\schematic.pdf.place.txt": {
+    "mtime": 1780983156.5759988,
+    "ast_hash": "9825064fa66da1be72a521ef31efe979",
+    "semantic_hash": "9825064fa66da1be72a521ef31efe979"
+  },
+  "D:\\college\\Projects\\AstraShield\\requirements.txt": {
+    "mtime": 1781028163.2288392,
+    "ast_hash": "be8fe3d900b6709137020b2e781bdfc6",
+    "semantic_hash": "be8fe3d900b6709137020b2e781bdfc6"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (1)\\DESIGN.md": {
+    "mtime": 1781032192.675248,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (1)\\code.html": {
+    "mtime": 1781037070.8171866,
+    "ast_hash": "7363bf6151db704bf93d9f4b6f502ef9",
+    "semantic_hash": "7363bf6151db704bf93d9f4b6f502ef9"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (2)\\DESIGN.md": {
+    "mtime": 1781032345.6793773,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (2)\\code.html": {
+    "mtime": 1781032345.6643608,
+    "ast_hash": "58b2c1287ffe71db3a8ce4c57286a54e",
+    "semantic_hash": "58b2c1287ffe71db3a8ce4c57286a54e"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (3)\\DESIGN.md": {
+    "mtime": 1781032348.484727,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (3)\\code.html": {
+    "mtime": 1781032348.4681897,
+    "ast_hash": "8a9f653a88b00102b0adbb58b1b4dd10",
+    "semantic_hash": "8a9f653a88b00102b0adbb58b1b4dd10"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (4)\\DESIGN.md": {
+    "mtime": 1781032350.9032414,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (4)\\code.html": {
+    "mtime": 1781032350.888211,
+    "ast_hash": "22e5bb052f731493b00436f6705c54db",
+    "semantic_hash": "22e5bb052f731493b00436f6705c54db"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (5)\\DESIGN.md": {
+    "mtime": 1781032353.5395577,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (5)\\code.html": {
+    "mtime": 1781032353.5215182,
+    "ast_hash": "22703ba4fa14784d93c63e4850f686eb",
+    "semantic_hash": "22703ba4fa14784d93c63e4850f686eb"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (6)\\DESIGN.md": {
+    "mtime": 1781032355.9019632,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (6)\\code.html": {
+    "mtime": 1781032355.8869412,
+    "ast_hash": "d843332e7165586e05a78fc12f19b0b2",
+    "semantic_hash": "d843332e7165586e05a78fc12f19b0b2"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (7)\\DESIGN.md": {
+    "mtime": 1781032358.2181933,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (7)\\code.html": {
+    "mtime": 1781032358.1981244,
+    "ast_hash": "3edea524652a7af3271d7625e08ac90b",
+    "semantic_hash": "3edea524652a7af3271d7625e08ac90b"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (8)\\DESIGN.md": {
+    "mtime": 1781032360.5647638,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (8)\\code.html": {
+    "mtime": 1781032360.5481122,
+    "ast_hash": "c8cc433275ac79d3f5b3669b06d42c64",
+    "semantic_hash": "c8cc433275ac79d3f5b3669b06d42c64"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (9)\\DESIGN.md": {
+    "mtime": 1781032362.8221514,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (9)\\code.html": {
+    "mtime": 1781032362.8082986,
+    "ast_hash": "85a9232dbbcbfea71d58341d2077ca75",
+    "semantic_hash": "85a9232dbbcbfea71d58341d2077ca75"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system\\DESIGN.md": {
+    "mtime": 1781032342.2197623,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system\\code.html": {
+    "mtime": 1781032342.2047348,
+    "ast_hash": "0c6ce7ccdeffd20bb3086651c8968f6e",
+    "semantic_hash": "0c6ce7ccdeffd20bb3086651c8968f6e"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\OFFLINE_IMAGERY.txt": {
+    "mtime": 1780993741.1233008,
+    "ast_hash": "8f1533a7787b992966dbc629bbd1e404",
+    "semantic_hash": "8f1533a7787b992966dbc629bbd1e404"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\cesium\\BUNDLE_INSTRUCTIONS.txt": {
+    "mtime": 1780993738.5688665,
+    "ast_hash": "1efc50bd2c5f4c24e226847ac59a5613",
+    "semantic_hash": "1efc50bd2c5f4c24e226847ac59a5613"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_10_integration_demo_dashboard\\index.html": {
+    "mtime": 1781071956.6650624,
+    "ast_hash": "c028441e8162d29a8b079de9cd2c3d06",
+    "semantic_hash": "c028441e8162d29a8b079de9cd2c3d06"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_1_foundation_configuration\\index.html": {
+    "mtime": 1781071956.6460636,
+    "ast_hash": "08675808f64740f0e6e9d2cf4019172e",
+    "semantic_hash": "08675808f64740f0e6e9d2cf4019172e"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_2_data_ingestion_curation\\index.html": {
+    "mtime": 1781071956.6480625,
+    "ast_hash": "d412afc64d2e3fde5565822876cb1ff0",
+    "semantic_hash": "d412afc64d2e3fde5565822876cb1ff0"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_3_orbit_propagation\\index.html": {
+    "mtime": 1781071956.6510627,
+    "ast_hash": "b793547092a4d3f71917c00bf3e832e3",
+    "semantic_hash": "b793547092a4d3f71917c00bf3e832e3"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_4_conjunction_detection\\index.html": {
+    "mtime": 1781071956.653066,
+    "ast_hash": "36c78ad2d922af740e55453bcdf4237f",
+    "semantic_hash": "36c78ad2d922af740e55453bcdf4237f"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_5_ml_collision_risk_prediction\\index.html": {
+    "mtime": 1781071956.6550643,
+    "ast_hash": "861614942bc04d9a717bee8a3a52e59c",
+    "semantic_hash": "861614942bc04d9a717bee8a3a52e59c"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_6_agentic_maneuver_planner\\index.html": {
+    "mtime": 1781071956.6570625,
+    "ast_hash": "f8c26e2aed9147a0acbfb20fed6eeff8",
+    "semantic_hash": "f8c26e2aed9147a0acbfb20fed6eeff8"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_7_backend_real_time_monitor\\index.html": {
+    "mtime": 1781071956.6600623,
+    "ast_hash": "439b7be3f30a4f05beb63e0f5556c298",
+    "semantic_hash": "439b7be3f30a4f05beb63e0f5556c298"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_8_collision_impact_view_simulation\\index.html": {
+    "mtime": 1781071956.6620622,
+    "ast_hash": "b914315441309e0a6ddca77592ab22ab",
+    "semantic_hash": "b914315441309e0a6ddca77592ab22ab"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_9_sdr_ground_station_monitor\\index.html": {
+    "mtime": 1781071956.6630635,
+    "ast_hash": "5f37796f07915b25f106b7f2515d1d43",
+    "semantic_hash": "5f37796f07915b25f106b7f2515d1d43"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\cesium\\code.html": {
+    "mtime": 1781071956.6650624,
+    "ast_hash": "49ddbe8e8f9e62333f90dd5fd36c40a1",
+    "semantic_hash": "49ddbe8e8f9e62333f90dd5fd36c40a1"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\index.html": {
+    "mtime": 1781079883.563605,
+    "ast_hash": "691a1a63100a3c2c0154d179c36b9108",
+    "semantic_hash": "691a1a63100a3c2c0154d179c36b9108"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\landing\\index.html": {
+    "mtime": 1781030610.653324,
+    "ast_hash": "f06c120bfacecfdd4f323a780e97d35e",
+    "semantic_hash": "f06c120bfacecfdd4f323a780e97d35e"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\mission-control\\DESIGN.md": {
+    "mtime": 1781016704.8194249,
+    "ast_hash": "0651505415d0a1b9a7e17b42470148c1",
+    "semantic_hash": "0651505415d0a1b9a7e17b42470148c1"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\sdr_samples\\noaa19_apt_placeholder.png": {
+    "mtime": 1780983246.1641579,
+    "ast_hash": "76d48803a32edbdd13f785b42b990e5d",
+    "semantic_hash": "76d48803a32edbdd13f785b42b990e5d"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (1)\\screen.png": {
+    "mtime": 1781032192.6681461,
+    "ast_hash": "940527e75f244c94fbb2c9e2abccc765",
+    "semantic_hash": "940527e75f244c94fbb2c9e2abccc765"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (2)\\screen.png": {
+    "mtime": 1781032345.674378,
+    "ast_hash": "7ab9a4443794622acf8b97dc619fe3f9",
+    "semantic_hash": "7ab9a4443794622acf8b97dc619fe3f9"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (3)\\screen.png": {
+    "mtime": 1781032348.478217,
+    "ast_hash": "e8c4f67da7cd55886189f3c67904ec32",
+    "semantic_hash": "e8c4f67da7cd55886189f3c67904ec32"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (4)\\screen.png": {
+    "mtime": 1781032350.8962247,
+    "ast_hash": "e8a8fc9fe5ecc9e074fe7aa483b3a484",
+    "semantic_hash": "e8a8fc9fe5ecc9e074fe7aa483b3a484"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (5)\\screen.png": {
+    "mtime": 1781032353.5335548,
+    "ast_hash": "f40ac3f2bc5526db1083890ee32ab94d",
+    "semantic_hash": "f40ac3f2bc5526db1083890ee32ab94d"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (6)\\screen.png": {
+    "mtime": 1781032355.8954449,
+    "ast_hash": "033636aebe773c1f6358bc35b96aab56",
+    "semantic_hash": "033636aebe773c1f6358bc35b96aab56"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (7)\\screen.png": {
+    "mtime": 1781032358.2121723,
+    "ast_hash": "78a4b79fcd86cad6e9c1dc46a3a24c16",
+    "semantic_hash": "78a4b79fcd86cad6e9c1dc46a3a24c16"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (8)\\screen.png": {
+    "mtime": 1781032360.558762,
+    "ast_hash": "f6c9bd1ce9864317083335c73f05b62a",
+    "semantic_hash": "f6c9bd1ce9864317083335c73f05b62a"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system (9)\\screen.png": {
+    "mtime": 1781032362.8148563,
+    "ast_hash": "12d44dcfc3aa3bcbbf062a3b3d2ca2b7",
+    "semantic_hash": "12d44dcfc3aa3bcbbf062a3b3d2ca2b7"
+  },
+  "D:\\college\\Projects\\AstraShield\\stich design\\stitch_architectural_design_system\\screen.png": {
+    "mtime": 1781032342.2132392,
+    "ast_hash": "6fd9797f038f2fada6ad90e57b6eaf64",
+    "semantic_hash": "6fd9797f038f2fada6ad90e57b6eaf64"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_10_integration_demo_dashboard\\screen.png": {
+    "mtime": 1781071956.6650624,
+    "ast_hash": "12d44dcfc3aa3bcbbf062a3b3d2ca2b7",
+    "semantic_hash": "12d44dcfc3aa3bcbbf062a3b3d2ca2b7"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_1_foundation_configuration\\screen.png": {
+    "mtime": 1781071956.6450593,
+    "ast_hash": "940527e75f244c94fbb2c9e2abccc765",
+    "semantic_hash": "940527e75f244c94fbb2c9e2abccc765"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_2_data_ingestion_curation\\screen.png": {
+    "mtime": 1781071956.6480625,
+    "ast_hash": "6fd9797f038f2fada6ad90e57b6eaf64",
+    "semantic_hash": "6fd9797f038f2fada6ad90e57b6eaf64"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_3_orbit_propagation\\screen.png": {
+    "mtime": 1781071956.6500666,
+    "ast_hash": "7ab9a4443794622acf8b97dc619fe3f9",
+    "semantic_hash": "7ab9a4443794622acf8b97dc619fe3f9"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_4_conjunction_detection\\screen.png": {
+    "mtime": 1781071956.6520627,
+    "ast_hash": "e8c4f67da7cd55886189f3c67904ec32",
+    "semantic_hash": "e8c4f67da7cd55886189f3c67904ec32"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_5_ml_collision_risk_prediction\\screen.png": {
+    "mtime": 1781071956.6540651,
+    "ast_hash": "e8a8fc9fe5ecc9e074fe7aa483b3a484",
+    "semantic_hash": "e8a8fc9fe5ecc9e074fe7aa483b3a484"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_6_agentic_maneuver_planner\\screen.png": {
+    "mtime": 1781071956.6570625,
+    "ast_hash": "f40ac3f2bc5526db1083890ee32ab94d",
+    "semantic_hash": "f40ac3f2bc5526db1083890ee32ab94d"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_7_backend_real_time_monitor\\screen.png": {
+    "mtime": 1781071956.6590624,
+    "ast_hash": "033636aebe773c1f6358bc35b96aab56",
+    "semantic_hash": "033636aebe773c1f6358bc35b96aab56"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_8_3d_visualization_cesiumjs_sync_navigation\\screen.png": {
+    "mtime": 1781016704.763798,
+    "ast_hash": "c0a40fe434427493ad543bf5e894e875",
+    "semantic_hash": "c0a40fe434427493ad543bf5e894e875"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_8_collision_impact_view_simulation\\screen.png": {
+    "mtime": 1781071956.6620622,
+    "ast_hash": "78a4b79fcd86cad6e9c1dc46a3a24c16",
+    "semantic_hash": "78a4b79fcd86cad6e9c1dc46a3a24c16"
+  },
+  "D:\\college\\Projects\\AstraShield\\web\\assets\\screens\\phase_9_sdr_ground_station_monitor\\screen.png": {
+    "mtime": 1781071956.6630635,
+    "ast_hash": "f6c9bd1ce9864317083335c73f05b62a",
+    "semantic_hash": "f6c9bd1ce9864317083335c73f05b62a"
+  },
+  "D:\\college\\Projects\\AstraShield\\data\\sdr_samples\\sample_noaa19_iq_2026-06-12.wav": {
+    "mtime": 1780983216.4322388,
+    "ast_hash": "9ddda1e337cf8d0663c20bccb9cbc35d",
+    "semantic_hash": "9ddda1e337cf8d0663c20bccb9cbc35d"
+  },
+  "D:\\college\\Projects\\AstraShield\\ASTRASHIELD_BUGFIXES.md": {
+    "mtime": 1781079530.6299012,
+    "ast_hash": "15902fa31e5b2fc4d119150d6775e708",
+    "semantic_hash": "15902fa31e5b2fc4d119150d6775e708"
+  },
+  "D:\\college\\Projects\\AstraShield\\ASTRASHIELD_FIX_AND_DEPLOY_GUIDE.md": {
+    "mtime": 1781075586.3786914,
+    "ast_hash": "29aa4e941f50b643e0fbb6c945ef89e3",
+    "semantic_hash": "29aa4e941f50b643e0fbb6c945ef89e3"
+  },
+  "D:\\college\\Projects\\AstraShield\\render.yaml": {
+    "mtime": 1781075758.5038273,
+    "ast_hash": "c65a14ef09cdc007c0de81f3375cb0b1",
+    "semantic_hash": "c65a14ef09cdc007c0de81f3375cb0b1"
+  },
+  "D:\\college\\Projects\\AstraShield\\requirements-server.txt": {
+    "mtime": 1781075739.7855334,
+    "ast_hash": "53f53439158c8877089ebbf147e1d784",
+    "semantic_hash": "53f53439158c8877089ebbf147e1d784"
+  },
+  "D:\\college\\Projects\\AstraShield\\runtime.txt": {
+    "mtime": 1781075745.1050792,
+    "ast_hash": "781b121fbc566a1f8b1b11e06a6cdec4",
+    "semantic_hash": "781b121fbc566a1f8b1b11e06a6cdec4"
+  }
+}
