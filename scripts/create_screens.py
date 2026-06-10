@@ -322,6 +322,64 @@ def generate_screens():
         content = replace_sidebar(content, phase_id, is_cesium_globe=False)
         
         content = inject_clock(content)
+
+        # 1. Replace Tailwind CDN with local path
+        content = content.replace(
+            "https://cdn.tailwindcss.com?plugins=forms,container-queries",
+            "../../../assets/tailwind.min.js"
+        )
+        
+        # 2. Add SpaceX CSS files right before </head>
+        spacex_head = (
+            '  <link rel="stylesheet" href="../../../css/spacex.css">\n'
+            '  <link rel="stylesheet" href="../../../css/spacex-screens.css">\n'
+            '</head>'
+        )
+        content = content.replace('</head>', spacex_head, 1)
+        
+        # 3. Add sx-screen class to body
+        content = content.replace('<body class="', '<body class="sx-screen ', 1)
+        
+        # 4. Insert SpaceX top nav and phase header at body start
+        phase_title_clean = phase["title"]
+        phase_num = "PHASE 01"
+        phase_name = "FOUNDATION CONFIGURATION"
+        if ":" in phase_title_clean:
+            phase_num = phase_title_clean.split(":")[0].strip()
+            rest = phase_title_clean.split(":")[1]
+            if "(" in rest:
+                phase_name = rest.split("(")[0].strip()
+            else:
+                phase_name = rest.strip()
+        
+        spacex_header = f"""  <nav class="sx-nav">
+    <div class="sx-nav__brand">ASTRASHIELD</div>
+    <div class="sx-nav__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+      <a href="../../../landing/index.html">OVERVIEW</a>
+    </div>
+    <div class="sx-nav__menu">MENU</div>
+  </nav>
+  <header class="sx-screen__head">
+    <span class="sx-eyebrow">{phase_num.upper()}</span>
+    <h1 class="sx-h2">{phase_name.upper()}</h1>
+  </header>
+  <main class="sx-screen__body">"""
+        
+        body_match = re.search(r'<body[^>]*>', content)
+        if body_match:
+            insert_pos = body_match.end()
+            content = content[:insert_pos] + "\n" + spacex_header + content[insert_pos:]
+            
+        # 5. Add closing tag for main and the footer before </body>
+        spacex_footer = """  </main>
+  <footer class="sx-footer">
+    <span>(C) 2026 ASTRASHIELD</span>
+    <div class="sx-footer__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+    </div>
+  </footer>\n"""
+        content = content.replace('</body>', spacex_footer + '</body>', 1)
         
         web_phase_dir = os.path.join(web_screens_dir, phase["dir"])
         os.makedirs(web_phase_dir, exist_ok=True)
