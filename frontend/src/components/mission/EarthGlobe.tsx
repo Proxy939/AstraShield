@@ -14,7 +14,7 @@
  */
 import * as React from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { OrbitControls, Stars } from "@react-three/drei"
+import { OrbitControls, Stars, useTexture } from "@react-three/drei"
 import * as THREE from "three"
 
 const EARTH_TEXTURE_URL =
@@ -22,26 +22,7 @@ const EARTH_TEXTURE_URL =
 
 function Earth() {
   const ref = React.useRef<THREE.Mesh>(null)
-  const [map, setMap] = React.useState<THREE.Texture | null>(null)
-
-  React.useEffect(() => {
-    let active = true
-    const loader = new THREE.TextureLoader()
-    loader.setCrossOrigin("anonymous")
-    loader.load(
-      EARTH_TEXTURE_URL,
-      (t) => {
-        if (active) setMap(t)
-      },
-      undefined,
-      () => {
-        if (active) setMap(null)
-      },
-    )
-    return () => {
-      active = false
-    }
-  }, [])
+  const map = useTexture(EARTH_TEXTURE_URL)
 
   useFrame((_, delta) => {
     if (ref.current) ref.current.rotation.y += delta * 0.05
@@ -51,8 +32,7 @@ function Earth() {
     <mesh ref={ref}>
       <sphereGeometry args={[2, 64, 64]} />
       <meshStandardMaterial
-        map={map ?? undefined}
-        color={map ? "#ffffff" : "#16385f"}
+        map={map}
         emissive="#0a1a33"
         emissiveIntensity={0.25}
         metalness={0.05}
@@ -153,7 +133,14 @@ export function EarthGlobe({ className }: EarthGlobeProps) {
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 3, 5]} intensity={1.4} />
         <Stars radius={120} depth={60} count={4000} factor={4} fade speed={1} />
-        <Earth />
+        <React.Suspense fallback={
+          <mesh>
+            <sphereGeometry args={[2, 64, 64]} />
+            <meshStandardMaterial color="#16385f" emissive="#0a1a33" emissiveIntensity={0.25} metalness={0.05} roughness={0.9} />
+          </mesh>
+        }>
+          <Earth />
+        </React.Suspense>
         <Atmosphere />
         <Satellites />
         <OrbitRing radius={2.7} color="#ff3333" tilt={0.5} />
