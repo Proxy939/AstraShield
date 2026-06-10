@@ -1,0 +1,127 @@
+/* ===========================================================
+   AstraShield - SpaceX skin for the Cesium dashboard.
+   Load AFTER css/style.css and css/spacex.css.
+   =========================================================== */
+
+:root {
+  --bg: #000000;
+  --panel-bg: rgba(0, 0, 0, 0.55);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --text: #ffffff;
+  --text-muted: #8a8a8a;
+  --accent: #ffffff;
+}
+
+body {
+  font-family: "D-DIN", system-ui, sans-serif;
+}
+
+/* Top HUD -> mission-console bar */
+#hud {
+  height: 56px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.45));
+  border-bottom: 1px solid var(--panel-border);
+  backdrop-filter: blur(6px);
+}
+#hud .title {
+  font-family: "D-DIN Condensed", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 16px;
+}
+#hud .time {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 0;
+  letter-spacing: 0.08em;
+}
+#hud .status {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+}
+
+/* Buttons -> outlined, sharp, invert on hover */
+#hud button,
+#maneuver-panel button {
+  background: transparent;
+  border: 1px solid var(--c-white, #fff);
+  border-radius: 0;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-family: "D-DIN Condensed", sans-serif;
+  font-size: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#hud button:hover,
+#maneuver-panel button:hover {
+  background: #fff;
+  color: #000;
+  filter: none;
+}
+#maneuver-panel button {
+  margin-top: 10px;
+}
+#maneuver-panel button:disabled {
+  border-color: var(--panel-border);
+  color: var(--text-muted);
+  background: transparent;
+}
+
+/* Panels -> glass, hairline, square */
+#left-panel,
+.panel {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--panel-border);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+#left-panel h3,
+.panel h3 {
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-family: "D-DIN Condensed", sans-serif;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+/* Event rows keep the risk color as a left rule */
+.event-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0;
+}
+.event-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Delta-v readout */
+#maneuver-panel .delta-v {
+  color: #fff;
+  font-family: "D-DIN Condensed", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Alert toast -> sharp, mono with risk accent border */
+.alert-toast {
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  border: 1px solid var(--risk-high, #e69f00);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-family: "D-DIN Condensed", sans-serif;
+}
+
+/* Legend + key hint -> square, hairline */
+#legend,
+#key-hint {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--panel-border);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}

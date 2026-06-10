@@ -4,10 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ORBITAL COLLISION AVOIDANCE - Phase 03: Injection</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../../../css/spacex.css">
+<link rel="stylesheet" href="../../../css/spacex-screens.css">
 <script id="tailwind-config">
         tailwind.config = {
           darkMode: "class",
@@ -259,7 +257,20 @@
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex">
+<body class="sx-screen">
+  <nav class="sx-nav">
+    <div class="sx-nav__brand">ASTRASHIELD</div>
+    <div class="sx-nav__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+      <a href="../../../landing/index.html">OVERVIEW</a>
+    </div>
+    <div class="sx-nav__menu">MENU</div>
+  </nav>
+  <header class="sx-screen__head">
+    <span class="sx-eyebrow">PHASE 03</span>
+    <h1 class="sx-h2">ORBIT PROPAGATION</h1>
+  </header>
+  <main class="sx-screen__body">
 <div class="scanlines"></div>
 <!-- SideNavBar (WEB) -->
 <aside class="hidden md:flex flex-col pt-20 pb-8 px-4 h-full bg-surface-container-low/80 backdrop-blur-lg border-r border-outline-variant/20 shadow-none fixed left-0 top-0 w-64 z-40 transition-transform duration-300">
@@ -401,7 +412,7 @@
 <!-- Wireframe Arcs -->
 <div class="wireframe-arc w-[150%] h-[150%] -top-[25%] -left-[25%] opacity-20"></div>
 <div class="wireframe-arc w-[120%] h-[120%] -top-[10%] -left-[10%] opacity-30 border-surface-tint/30"></div>
-<div class="wireframe-arc w-[80%] h-[80%] top-[10%] left-[10%] opacity-40 border-cyber-lime/20"></div>
+<div class="wireframe-arc w/[80%] h/[80%] top-[10%] left/[10%] opacity-40 border-cyber-lime/20"></div>
 </div>
 <div class="p-4 z-10 flex justify-between items-center border-b border-outline-variant/30 bg-surface-container/60 backdrop-blur-md">
 <div class="flex items-center gap-3">
@@ -452,14 +463,14 @@
 </defs>
 </svg>
 <!-- Data Points / Nodes -->
-<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom-[30%] left-[20%] -ml-1 -mb-1 z-20 animate-pulse"></div>
-<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom-[60%] left-[40%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 0.5s;"></div>
-<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom-[45%] left-[60%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 1s;"></div>
-<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom-[70%] left-[80%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 1.5s;"></div>
-<div class="absolute w-3 h-3 rounded-full bg-cyber-lime shadow-[0_0_12px_rgba(204,255,0,0.8)] bottom-[82%] left-[100%] -ml-1.5 -mb-1.5 z-20 border-2 border-surface-container"></div>
+<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom/[30%] left/[20%] -ml-1 -mb-1 z-20 animate-pulse"></div>
+<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom/[60%] left/[40%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 0.5s;"></div>
+<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom/[45%] left/[60%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 1s;"></div>
+<div class="absolute w-2 h-2 rounded-full bg-surface-tint shadow-[0_0_8px_rgba(193,193,255,0.8)] bottom/[70%] left/[80%] -ml-1 -mb-1 z-20 animate-pulse" style="animation-delay: 1.5s;"></div>
+<div class="absolute w-3 h-3 rounded-full bg-cyber-lime shadow-[0_0_12px_rgba(204,255,0,0.8)] bottom/[82%] left/[100%] -ml-1.5 -mb-1.5 z-20 border-2 border-surface-container"></div>
 <!-- Crosshair Overlay -->
-<div class="absolute top-0 bottom-0 left-[60%] w-px bg-outline-variant/50 pointer-events-none"></div>
-<div class="absolute left-[60%] bottom-[45%] translate-x-3 -translate-y-3 bg-surface-container-highest/90 border border-outline-variant/50 p-2 rounded text-[10px] font-telemetry-data z-30 shadow-lg backdrop-blur-md">
+<div class="absolute top-0 bottom-0 left/[60%] w-px bg-outline-variant/50 pointer-events-none"></div>
+<div class="absolute left/[60%] bottom/[45%] translate-x-3 -translate-y-3 bg-surface-container-highest/90 border border-outline-variant/50 p-2 rounded text-[10px] font-telemetry-data z-30 shadow-lg backdrop-blur-md">
 <div class="text-surface-tint mb-1 font-bold">DEV: +0.023</div>
 <div class="text-outline">T+86h 14m</div>
 </div>
@@ -554,7 +565,7 @@
 <span class="font-telemetry-data text-xs text-cyber-lime">&lt; 10⁻⁶ km</span>
 </div>
 <div class="w-full bg-surface-container-highest h-1 rounded overflow-hidden">
-<div class="bg-cyber-lime h-full w-[5%]"></div>
+<div class="bg-cyber-lime h-full w/[5%]"></div>
 </div>
 </div>
 <!-- Metric Row 2 -->
@@ -564,7 +575,7 @@
 <span class="font-telemetry-data text-xs text-cyber-lime">&lt; 10⁻⁹ km/s</span>
 </div>
 <div class="w-full bg-surface-container-highest h-1 rounded overflow-hidden">
-<div class="bg-cyber-lime h-full w-[2%]"></div>
+<div class="bg-cyber-lime h-full w/[2%]"></div>
 </div>
 </div>
 <!-- Data Table -->
@@ -608,11 +619,11 @@
 <h3 class="font-status-label text-status-label text-on-surface-variant uppercase tracking-widest">Propagation Parameters</h3>
 <div class="grid grid-cols-2 gap-2">
 <div class="bg-surface-container border border-outline-variant/30 rounded p-2 focus-within:border-cyber-lime transition-colors">
-<label class="block font-telemetry-data text-[10px] text-outline mb-1">Time Step (s)</label>
+<label class="block font-telemetry-data text/[10px] text-outline mb-1">Time Step (s)</label>
 <input class="w-full bg-transparent border-none text-on-surface font-telemetry-data text-sm p-0 focus:ring-0" type="text" value="60"/>
 </div>
 <div class="bg-surface-container border border-outline-variant/30 rounded p-2 focus-within:border-cyber-lime transition-colors">
-<label class="block font-telemetry-data text-[10px] text-outline mb-1">Duration (days)</label>
+<label class="block font-telemetry-data text/[10px] text-outline mb-1">Duration (days)</label>
 <input class="w-full bg-transparent border-none text-on-surface font-telemetry-data text-sm p-0 focus:ring-0" type="text" value="7"/>
 </div>
 </div>
@@ -634,4 +645,11 @@
   setInterval(updateClock, 1000);
   updateClock();
 </script>
+  </main>
+  <footer class="sx-footer">
+    <span>(C) 2026 ASTRASHIELD</span>
+    <div class="sx-footer__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+    </div>
+  </footer>
 </body></html>

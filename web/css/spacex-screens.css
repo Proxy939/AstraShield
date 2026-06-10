@@ -1,0 +1,66 @@
+/* ===========================================================
+   AstraShield - SpaceX skin for the 11 static phase screens.
+   Load AFTER spacex.css. Neutralizes leftover Tailwind look.
+   =========================================================== */
+
+body.sx-screen {
+  background: var(--c-black);
+  color: var(--c-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.sx-screen__head {
+  padding: 120px var(--pad-page) 24px;
+  border-bottom: 1px solid var(--c-line);
+}
+.sx-screen__head .sx-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+.sx-screen__body {
+  flex: 1;
+  padding: 40px var(--pad-page) 64px;
+  max-width: var(--maxw);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Tame common Tailwind-ish blocks into the mono system */
+body.sx-screen .card,
+body.sx-screen [class*="rounded"],
+body.sx-screen [class*="shadow"] {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.sx-screen h1,
+body.sx-screen h2,
+body.sx-screen h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+body.sx-screen table {
+  width: 100%;
+  border-collapse: collapse;
+}
+body.sx-screen th,
+body.sx-screen td {
+  border: 1px solid var(--c-line);
+  padding: 10px 12px;
+  text-align: left;
+}
+body.sx-screen th {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: var(--c-gray-300);
+}
+/* Keep functional risk colors usable on dark */
+body.sx-screen .text-red-500,
+body.sx-screen .high { color: var(--risk-high) !important; }
+body.sx-screen .text-green-500,
+body.sx-screen .low { color: var(--risk-low) !important; }

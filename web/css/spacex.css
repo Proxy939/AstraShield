@@ -1,0 +1,382 @@
+/* ===========================================================
+   AstraShield - SpaceX-style design system (spacex.css)
+   Pure black/white, D-DIN, sharp corners, hairline borders.
+   Offline: fonts are self-hosted under ../assets/fonts/.
+   =========================================================== */
+
+/* ---- Self-hosted fonts (no network) ---- */
+@font-face {
+  font-family: "D-DIN";
+  src: url("../assets/fonts/D-DIN.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "D-DIN";
+  src: url("../assets/fonts/D-DIN-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "D-DIN Condensed";
+  src: url("../assets/fonts/D-DIN-Condensed.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "D-DIN Condensed";
+  src: url("../assets/fonts/D-DIN-Condensed-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Design tokens ---- */
+:root {
+  --c-black: #000000;
+  --c-bg: #0b0b0b;
+  --c-bg-elev: #121212;
+  --c-white: #ffffff;
+  --c-gray-100: #f2f2f2;
+  --c-gray-300: #c9c9c9;
+  --c-gray-500: #8a8a8a;
+  --c-gray-700: #3a3a3a;
+  --c-line: rgba(255, 255, 255, 0.16);
+  --c-line-strong: rgba(255, 255, 255, 0.32);
+  --c-scrim: rgba(0, 0, 0, 0.45);
+
+  /* functional risk colors - keep colorblind-safe (Okabe-Ito) */
+  --risk-high: #e69f00;
+  --risk-mid: #f0e442;
+  --risk-low: #009e73;
+  --risk-catalog: #8fa3b8;
+  --hero-mark: #d55e00;
+
+  --font-display: "D-DIN Condensed", "Saira Condensed", system-ui, sans-serif;
+  --font-body: "D-DIN", "Inter", system-ui, -apple-system, sans-serif;
+
+  --track-nav: 0.18em;
+  --track-label: 0.24em;
+  --track-head: 0.02em;
+
+  --pad-page: clamp(20px, 5vw, 80px);
+  --maxw: 1280px;
+}
+
+/* ---- Reset / base ---- */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Type scale ---- */
+.sx-eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  font-size: 13px;
+  color: var(--c-gray-300);
+}
+.sx-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track-head);
+  line-height: 0.98;
+  font-size: clamp(34px, 6.5vw, 88px);
+  margin: 0;
+}
+.sx-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  font-size: clamp(26px, 3.6vw, 48px);
+  margin: 0 0 18px;
+}
+.sx-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  font-size: 12px;
+  color: var(--c-gray-500);
+}
+.sx-lead {
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: var(--c-gray-300);
+  max-width: 56ch;
+}
+.sx-mono {
+  font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* ---- Top navigation (SpaceX style) ---- */
+.sx-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--pad-page);
+}
+.sx-nav__brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 22px;
+}
+.sx-nav__links {
+  display: flex;
+  gap: 36px;
+}
+.sx-nav__links a {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-nav);
+  font-size: 13px;
+  opacity: 0.86;
+  transition: opacity 0.2s ease;
+}
+.sx-nav__links a:hover {
+  opacity: 1;
+}
+.sx-nav__menu {
+  display: none;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-nav);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ---- Buttons (outlined, invert on hover, sharp) ---- */
+.sx-btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-nav);
+  font-size: 13px;
+  color: var(--c-white);
+  background: transparent;
+  border: 1px solid var(--c-white);
+  border-radius: 0;
+  padding: 13px 30px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.sx-btn:hover {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+.sx-btn--solid {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+.sx-btn--solid:hover {
+  background: transparent;
+  color: var(--c-white);
+}
+.sx-btn--ghost {
+  border-color: var(--c-line-strong);
+  color: var(--c-gray-100);
+}
+
+/* ---- Hero (full viewport, content anchored low) ---- */
+.sx-hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 0 var(--pad-page) 13vh;
+}
+.sx-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.sx-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none;
+}
+.sx-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+.sx-hero .sx-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+}
+.sx-hero__cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.sx-scroll-cue {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  font-size: 11px;
+  color: var(--c-gray-300);
+  opacity: 0.85;
+}
+
+/* ---- Pure-CSS starfield (offline hero media, no video/image needed) ---- */
+.sx-starfield {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #cfd8ff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 60%, #b9c6ff, transparent),
+    radial-gradient(1px 1px at 55% 45%, #fff, transparent),
+    radial-gradient(2px 2px at 15% 80%, #fff, transparent),
+    #000;
+  animation: sx-drift 120s linear infinite;
+}
+@keyframes sx-drift {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 -600px, 0 -400px, 0 -800px, 0 -300px, 0 -500px, 0 -700px, 0 0;
+  }
+}
+
+/* ---- Full-screen content sections ---- */
+.sx-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14vh var(--pad-page);
+  border-top: 1px solid var(--c-line);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.sx-section--tight {
+  min-height: auto;
+  padding: 10vh var(--pad-page);
+}
+.sx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--c-line);
+  border: 1px solid var(--c-line);
+  margin-top: 32px;
+}
+.sx-card {
+  background: var(--c-black);
+  padding: 28px 26px;
+}
+.sx-card .sx-label {
+  display: block;
+  margin-bottom: 10px;
+}
+.sx-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+}
+
+/* ---- Footer ---- */
+.sx-footer {
+  border-top: 1px solid var(--c-line);
+  padding: 26px var(--pad-page);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sx-footer a,
+.sx-footer span {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--track-nav);
+  font-size: 11px;
+  color: var(--c-gray-500);
+}
+.sx-footer__links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+/* ---- Risk chips (keep functional colors) ---- */
+.sx-chip {
+  display: inline-block;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+}
+.sx-chip--high { color: var(--risk-high); }
+.sx-chip--mid { color: var(--risk-mid); }
+.sx-chip--low { color: var(--risk-low); }
+
+/* ---- Reveal-on-scroll (restrained) ---- */
+.sx-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.sx-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 760px) {
+  .sx-nav__links { display: none; }
+  .sx-nav__menu { display: block; }
+}

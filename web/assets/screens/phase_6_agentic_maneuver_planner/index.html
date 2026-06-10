@@ -4,10 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Agentic Maneuver Planner - Phase 06: Conjunction</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../../../css/spacex.css">
+<link rel="stylesheet" href="../../../css/spacex-screens.css">
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -159,7 +157,20 @@
         }
     </style>
 </head>
-<body class="font-body-md text-body-md min-h-screen relative overflow-hidden bg-surface-container-lowest">
+<body class="sx-screen">
+  <nav class="sx-nav">
+    <div class="sx-nav__brand">ASTRASHIELD</div>
+    <div class="sx-nav__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+      <a href="../../../landing/index.html">OVERVIEW</a>
+    </div>
+    <div class="sx-nav__menu">MENU</div>
+  </nav>
+  <header class="sx-screen__head">
+    <span class="sx-eyebrow">PHASE 06</span>
+    <h1 class="sx-h2">AGENTIC MANEUVER PLANNER</h1>
+  </header>
+  <main class="sx-screen__body">
 <!-- 3D Background Placeholder -->
 <div class="absolute inset-0 z-0 bg-deep-slate bg-[url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;q=80')] bg-cover bg-center" data-alt="A highly detailed, realistic view of Earth from low earth orbit in deep space, showing continents and oceans with subtle cloud cover. The scene is dark, illuminated by faint starlight and distant celestial bodies, with no UI elements visible. Technical, high-stakes aerospace aesthetic.">
 <div class="absolute inset-0 scrim"></div>
@@ -175,8 +186,8 @@
 
 <div class="hidden md:flex items-center space-x-3 mr-4 font-telemetry-data text-telemetry-data text-on-surface-variant bg-surface-container-highest/20 px-3 py-1.5 rounded border border-outline-variant/10 shadow-[0_0_10px_rgba(0,0,0,0.1)]">
   <span class="w-2 h-2 rounded-full bg-cyber-lime animate-pulse shadow-[0_0_8px_#ccff00]"></span>
-  <span class="text-[10px] uppercase opacity-60 tracking-widest">LIVE FEED</span>
-  <span class="text-[12px] text-primary" id="phase-clock"></span>
+  <span class="text/[10px] uppercase opacity-60 tracking-widest">LIVE FEED</span>
+  <span class="text/[12px] text-primary" id="phase-clock"></span>
 </div>
 <button class="text-primary hover:bg-secondary-container/20 hover:text-surface-tint p-2 rounded transition-all duration-300 ease-in-out">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">satellite_alt</span>
@@ -276,7 +287,7 @@
 <p class="font-telemetry-data text-telemetry-data text-on-surface-variant">CDA EVENT ID: #X-9982-ALPHA | TARGET: OBS-1</p>
 </div>
 <div class="bg-pulsar-red text-surface-container-lowest font-status-label text-status-label px-4 py-2 rounded-sm uppercase tracking-widest animate-pulse border border-pulsar-red glow-red flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">crisis_alert</span>
+<span class="material-symbols-outlined text/[18px]">crisis_alert</span>
                 HIGH RISK DETECTED
             </div>
 </div>
@@ -294,18 +305,18 @@
 <div class="space-y-4 mb-6 flex-1 flex flex-col">
 <div class="flex-1 flex flex-col">
 <div class="flex justify-between items-center mb-2">
-<div class="font-telemetry-data text-[10px] text-on-surface-variant uppercase flex items-center gap-2">
-<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+<div class="font-telemetry-data text/[10px] text-on-surface-variant uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text/[14px]">smart_toy</span>
                                     Agent Rationale
                                 </div>
 <div class="flex items-center gap-1">
 <div class="w-1.5 h-1.5 rounded-full bg-cyber-lime animate-pulse"></div>
 <div class="w-1.5 h-1.5 rounded-full bg-cyber-lime animate-pulse" style="animation-delay: 150ms"></div>
 <div class="w-1.5 h-1.5 rounded-full bg-cyber-lime animate-pulse" style="animation-delay: 300ms"></div>
-<span class="font-telemetry-data text-[8px] text-cyber-lime tracking-widest ml-1">PROCESSING</span>
+<span class="font-telemetry-data text/[8px] text-cyber-lime tracking-widest ml-1">PROCESSING</span>
 </div>
 </div>
-<div class="bg-[#0a0a0e] border border-outline-variant/50 rounded p-4 font-telemetry-data text-[13px] leading-relaxed text-on-surface custom-scrollbar overflow-y-auto flex-1 shadow-inner relative">
+<div class="bg-[#0a0a0e] border border-outline-variant/50 rounded p-4 font-telemetry-data text/[13px] leading-relaxed text-on-surface custom-scrollbar overflow-y-auto flex-1 shadow-inner relative">
 <span class="text-pulsar-red font-bold">CRITICAL:</span> Probability of Collision (Pc) has breached the 1e-4 threshold. Secondary object (DEB-442) cross-track error margin is decreasing rapidly. Recommended maneuver provides optimal separation with minimal fuel penalty. <br/><br/>
 <span class="text-cyber-lime typewritter-line opacity-80">&gt; Generating evasive vector...</span><br/>
 <span class="text-cyber-lime typewritter-line opacity-80">&gt; Rescreening post-burn trajectory...</span><br/>
@@ -313,15 +324,15 @@
 </div>
 </div>
 </div>
-<button class="w-full bg-[#16161c] border-2 border-surface-tint/60 text-surface-tint py-4 rounded-sm hover:bg-surface-tint hover:text-[#111] transition-all font-status-label text-[14px] font-bold tracking-[0.2em] flex justify-between items-center px-4 relative group overflow-hidden">
+<button class="w-full bg-[#16161c] border-2 border-surface-tint/60 text-surface-tint py-4 rounded-sm hover:bg-surface-tint hover:text-[#111] transition-all font-status-label text/[14px] font-bold tracking-[0.2em] flex justify-between items-center px-4 relative group overflow-hidden">
 <div class="absolute inset-0 safety-stripes pointer-events-none group-hover:opacity-10 opacity-30 transition-opacity"></div>
 <div class="flex items-center gap-3 z-10">
 <div class="bg-surface-tint/20 group-hover:bg-[#111]/20 text-surface-tint group-hover:text-[#111] p-1.5 rounded-sm flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-[20px]">lock_open</span>
+<span class="material-symbols-outlined text/[20px]">lock_open</span>
 </div>
 <span>EXECUTE BURN SEQUENCE</span>
 </div>
-<span class="material-symbols-outlined z-10 text-[24px] opacity-70 group-hover:opacity-100 transform group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+<span class="material-symbols-outlined z-10 text/[24px] opacity-70 group-hover:opacity-100 transform group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
 </button>
 </div>
 </div>
@@ -331,31 +342,31 @@
 <div class="glass-panel rounded-lg p-5 flex flex-col justify-between bg-surface-container-lowest/60 backdrop-blur-xl border-t border-l border-white/10 shadow-2xl">
 <div class="flex justify-between items-center mb-4 border-b border-outline-variant/30 pb-3">
 <div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-surface-tint text-[24px]">calculate</span>
-<h2 class="font-headline-md text-[20px] tracking-wide text-surface-tint">AVOIDANCE BURN COMPUTE</h2>
+<span class="material-symbols-outlined text-surface-tint text/[24px]">calculate</span>
+<h2 class="font-headline-md text/[20px] tracking-wide text-surface-tint">AVOIDANCE BURN COMPUTE</h2>
 </div>
 <div class="flex items-center gap-2 bg-cyber-lime/10 px-3 py-1 rounded-full border border-cyber-lime/30">
 <div class="w-2 h-2 rounded-full bg-cyber-lime glow-lime"></div>
-<span class="font-telemetry-data text-cyber-lime font-bold text-[12px] tracking-widest">NOMINAL</span>
+<span class="font-telemetry-data text-cyber-lime font-bold text/[12px] tracking-widest">NOMINAL</span>
 </div>
 </div>
 <div class="grid grid-cols-3 gap-6">
 <div class="bg-[#0e0e13] border border-outline-variant/20 rounded-lg p-5 text-center flex flex-col justify-center items-center relative overflow-hidden shadow-inner">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-surface-tint/50 to-transparent"></div>
-<div class="font-telemetry-data text-[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">Delta-V Required</div>
-<div class="font-telemetry-data text-[40px] leading-none font-bold text-white mb-1">0.45</div>
-<div class="font-telemetry-data text-[12px] text-on-surface-variant bg-white/5 px-2 py-0.5 rounded">m/s</div>
+<div class="font-telemetry-data text/[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">Delta-V Required</div>
+<div class="font-telemetry-data text/[40px] leading-none font-bold text-white mb-1">0.45</div>
+<div class="font-telemetry-data text/[12px] text-on-surface-variant bg-white/5 px-2 py-0.5 rounded">m/s</div>
 </div>
 <div class="bg-[#0e0e13] border border-outline-variant/20 rounded-lg p-5 text-center flex flex-col justify-center items-center relative overflow-hidden shadow-inner">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-surface-tint/50 to-transparent"></div>
-<div class="font-telemetry-data text-[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">Burn Direction</div>
-<div class="font-telemetry-data text-[28px] leading-tight font-bold text-white">+Anti-Track</div>
+<div class="font-telemetry-data text/[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">Burn Direction</div>
+<div class="font-telemetry-data text/[28px] leading-tight font-bold text-white">+Anti-Track</div>
 </div>
 <div class="bg-[#0e0e13] border border-outline-variant/20 rounded-lg p-5 text-center flex flex-col justify-center items-center relative overflow-hidden shadow-inner">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-surface-tint/50 to-transparent"></div>
-<div class="font-telemetry-data text-[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">TCA Offset</div>
-<div class="font-telemetry-data text-[40px] leading-none font-bold text-white mb-1">-12.5</div>
-<div class="font-telemetry-data text-[12px] text-on-surface-variant bg-white/5 px-2 py-0.5 rounded">sec</div>
+<div class="font-telemetry-data text/[11px] text-surface-tint uppercase mb-3 tracking-widest opacity-80">TCA Offset</div>
+<div class="font-telemetry-data text/[40px] leading-none font-bold text-white mb-1">-12.5</div>
+<div class="font-telemetry-data text/[12px] text-on-surface-variant bg-white/5 px-2 py-0.5 rounded">sec</div>
 </div>
 </div>
 </div>
@@ -364,27 +375,27 @@
 <!-- Pre-Maneuver -->
 <div class="glass-panel rounded-lg p-6 status-stripe-red flex flex-col bg-[#110505]/40 backdrop-blur-md relative overflow-hidden">
 <div class="absolute right-0 top-0 w-32 h-32 bg-pulsar-red/5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
-<h3 class="font-telemetry-data text-[13px] text-pulsar-red uppercase tracking-[0.2em] font-bold mb-6 flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px]">warning</span>
+<h3 class="font-telemetry-data text/[13px] text-pulsar-red uppercase tracking-[0.2em] font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text/[16px]">warning</span>
                             PRE-MANEUVER PREDICTION
                         </h3>
 <div class="space-y-6">
 <div class="flex justify-between items-end border-b border-pulsar-red/20 pb-3">
-<span class="font-body-md text-[14px] text-on-surface-variant">Miss Distance</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Miss Distance</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[20px] text-pulsar-red font-bold leading-none">0.8 <span class="text-[12px]">km</span></div>
+<div class="font-telemetry-data text/[20px] text-pulsar-red font-bold leading-none">0.8 <span class="text/[12px]">km</span></div>
 </div>
 </div>
 <div class="flex justify-between items-end border-b border-pulsar-red/20 pb-3">
-<span class="font-body-md text-[14px] text-on-surface-variant">Probability of Collision (Pc)</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Probability of Collision (Pc)</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[20px] text-pulsar-red font-bold leading-none">3.2e-4</div>
+<div class="font-telemetry-data text/[20px] text-pulsar-red font-bold leading-none">3.2e-4</div>
 </div>
 </div>
 <div class="flex justify-between items-end pb-2">
-<span class="font-body-md text-[14px] text-on-surface-variant">Radial Clearance</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Radial Clearance</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[16px] text-on-surface font-bold leading-none">150 <span class="text-[12px] font-normal">m</span></div>
+<div class="font-telemetry-data text/[16px] text-on-surface font-bold leading-none">150 <span class="text/[12px] font-normal">m</span></div>
 </div>
 </div>
 </div>
@@ -395,33 +406,33 @@
 <!-- Simulated rescreen overlay effect -->
 <div class="absolute inset-0 bg-cyber-lime/5 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 <div class="flex justify-between items-center mb-6">
-<h3 class="font-telemetry-data text-[13px] text-cyber-lime uppercase tracking-[0.2em] font-bold flex items-center gap-2">
-<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<h3 class="font-telemetry-data text/[13px] text-cyber-lime uppercase tracking-[0.2em] font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text/[16px]">check_circle</span>
                                 POST-MANEUVER (EST)
                             </h3>
 <button class="text-cyber-lime/70 hover:text-cyber-lime bg-cyber-lime/10 p-1.5 rounded-full transition-colors flex items-center justify-center border border-cyber-lime/20" title="Rescreen Trajectory">
-<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span class="material-symbols-outlined text/[16px]">refresh</span>
 </button>
 </div>
 <div class="space-y-6">
 <div class="flex justify-between items-end border-b border-cyber-lime/20 pb-3">
-<span class="font-body-md text-[14px] text-on-surface-variant">Miss Distance</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Miss Distance</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[24px] text-cyber-lime font-bold leading-none">14.2 <span class="text-[14px]">km</span></div>
-<div class="font-telemetry-data text-[10px] text-cyber-lime/70 mt-1 uppercase tracking-wider">+13.4 km gain</div>
+<div class="font-telemetry-data text/[24px] text-cyber-lime font-bold leading-none">14.2 <span class="text/[14px]">km</span></div>
+<div class="font-telemetry-data text/[10px] text-cyber-lime/70 mt-1 uppercase tracking-wider">+13.4 km gain</div>
 </div>
 </div>
 <div class="flex justify-between items-end border-b border-cyber-lime/20 pb-3">
-<span class="font-body-md text-[14px] text-on-surface-variant">Probability of Collision (Pc)</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Probability of Collision (Pc)</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[24px] text-cyber-lime font-bold leading-none">1.1e-7</div>
-<div class="font-telemetry-data text-[10px] text-cyber-lime/70 mt-1 uppercase tracking-wider">Safe threshold</div>
+<div class="font-telemetry-data text/[24px] text-cyber-lime font-bold leading-none">1.1e-7</div>
+<div class="font-telemetry-data text/[10px] text-cyber-lime/70 mt-1 uppercase tracking-wider">Safe threshold</div>
 </div>
 </div>
 <div class="flex justify-between items-end pb-2">
-<span class="font-body-md text-[14px] text-on-surface-variant">Radial Clearance</span>
+<span class="font-body-md text/[14px] text-on-surface-variant">Radial Clearance</span>
 <div class="text-right">
-<div class="font-telemetry-data text-[16px] text-on-surface font-bold leading-none">2.4 <span class="text-[12px] font-normal">km</span></div>
+<div class="font-telemetry-data text/[16px] text-on-surface font-bold leading-none">2.4 <span class="text/[12px] font-normal">km</span></div>
 </div>
 </div>
 </div>
@@ -440,4 +451,11 @@
   setInterval(updateClock, 1000);
   updateClock();
 </script>
+  </main>
+  <footer class="sx-footer">
+    <span>(C) 2026 ASTRASHIELD</span>
+    <div class="sx-footer__links">
+      <a href="../../../index.html">MISSION CONTROL</a>
+    </div>
+  </footer>
 </body></html>
