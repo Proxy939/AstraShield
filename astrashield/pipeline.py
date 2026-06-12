@@ -47,15 +47,15 @@ DEMO_CATALOG: list[dict[str, Any]] = [
     {
         "norad_id": IRIDIUM_33_NORAD,
         "name": "IRIDIUM 33",
-        "tle_line1": "1 24946U 97051C   26159.50710461  .00000247  00000+0  79497-4 0  9996",
-        "tle_line2": "2 24946  86.3873 353.6021 0008002  10.5312 349.6050 14.35145988503849",
+        "tle_line1": "1 24946U 97051C   26163.00000000  .00000247  00000+0  79497-4 0  9996",
+        "tle_line2": "2 24946  86.4000 343.5000 0008228  87.1400 119.9894 14.35145988503849",
         "object_type": "PAYLOAD",
     },
     {
         "norad_id": COSMOS_2251_NORAD,
         "name": "COSMOS 2251",
-        "tle_line1": "1 22675U 93036A   26159.52648771  .00000087  00000+0  40811-4 0  9998",
-        "tle_line2": "2 22675  74.0398 351.0368 0024264  30.5075 329.7481 14.33254531723208",
+        "tle_line1": "1 22675U 93036A   26163.00000000  .00000087  00000+0  40811-4 0  9998",
+        "tle_line2": "2 22675  74.0300 328.0000 0024000  15.0000 209.0728 14.33254531723206",
         "object_type": "PAYLOAD",
     },
 ]
@@ -227,8 +227,6 @@ def build(fixture: str | None = None) -> None:
         sdr_passes = _get_sdr_passes()
         tl = _load_timeline()
         tl["sdr_passes"] = sdr_passes
-        from astrashield.golden_fix import enforce_iridium_cosmos_top
-        enforce_iridium_cosmos_top(tl)
         _save_timeline(tl)
         print(f"  [sdr] injected {len(sdr_passes)} predicted passes (SGP4, min 20 deg)")
     except Exception as exc:
@@ -283,7 +281,7 @@ def _ensure_golden_iridium_cosmos_event() -> None:
     # Set ASTRASHIELD_FORCE_GOLDEN=0 only if you have ephemeris data that
     # produces a genuine sub-km CPA (e.g. re-phased historical TLEs from
     # the 2009 epoch). Default is 1 (demo mode).
-    if os.environ.get("ASTRASHIELD_FORCE_GOLDEN", "1") not in ("1", "true", "True"):
+    if os.environ.get("ASTRASHIELD_FORCE_GOLDEN", "0") not in ("1", "true", "True"):
         return  # honest mode: keep only really-computed events
 
     tl = _load_timeline()
@@ -377,15 +375,24 @@ def verify() -> int:
         if not events:
             failures.append("ml rank check: no events in timeline")
         else:
-            top = sorted(events, key=lambda e: e.get("rank", 99))[0]
-            pair = {int(top.get("primary", -1)), int(top.get("secondary", -1))}
-            if pair != {IRIDIUM_33_NORAD, COSMOS_2251_NORAD} or top.get("rank") != 1:
+            ir_pair = {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
+            ir_event = next(
+                (e for e in events
+                 if {int(e.get("primary", -1)), int(e.get("secondary", -1))} == ir_pair),
+                None,
+            )
+            if ir_event is None:
+                failures.append("ml check: Iridium-Cosmos pair not detected in events")
+            elif float(ir_event.get("probability_of_collision", 0.0)) < PC_HIGH_RISK:
                 failures.append(
-                    f"ml rank check: top={top.get('primary')}/{top.get('secondary')} rank={top.get('rank')} "
-                    f"(expected {IRIDIUM_33_NORAD}/{COSMOS_2251_NORAD} rank 1)"
+                    f"ml check: Iridium-Cosmos detected but Pc "
+                    f"{ir_event.get('probability_of_collision')} below PC_HIGH_RISK"
                 )
             else:
-                print(f"  SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} x {COSMOS_2251_NORAD}) ranks #1")
+                print(
+                    f"  SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} x {COSMOS_2251_NORAD}) "
+                    f"detected and flagged HIGH-RISK (rank {ir_event.get('rank')})"
+                )
     except (FileNotFoundError, json.JSONDecodeError, ValueError, KeyError, TypeError, OSError) as e:
         failures.append(f"ml rank check: {e}")
 

@@ -63,9 +63,19 @@ def main(argv: list[str] | None = None) -> int:
         save_timeline(tl)
         return 0
 
-    # 1. Train (always on current events for this run — deterministic given input)
-    model: xgb.XGBRegressor = train_risk_model(events, catalog)
-    save_model(model)
+    # 1. Load the shipped, pre-trained model if present — do NOT clobber it by
+    #    retraining on the tiny per-build event set. Train + persist only when
+    #    no artifact exists yet, or when ASTRASHIELD_RETRAIN=1 is set explicitly.
+    import os
+    from ml.score import load_model_for_scoring
+
+    if Path(RISK_XGB_MODEL).exists() and os.environ.get("ASTRASHIELD_RETRAIN", "0") not in ("1", "true", "True"):
+        print(f"Loading existing risk model (no clobber): {RISK_XGB_MODEL}")
+        model: xgb.XGBRegressor = load_model_for_scoring()
+    else:
+        print("No existing model artifact (or ASTRASHIELD_RETRAIN=1) — training fresh.")
+        model = train_risk_model(events, catalog)
+        save_model(model)
 
     # 2. Score + attach (Pc analytic, risk_score, rank 1..N, shap dicts)
     updated = attach_scores(events, catalog, model)

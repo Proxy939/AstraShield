@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_utc": "2026-06-12T18:10:29.428141Z",
+    "generated_utc": "2026-06-12T18:46:52.913986Z",
     "sim_start_utc": "2026-06-12T00:00:00Z",
     "sim_end_utc": "2026-06-19T00:00:00Z",
     "step_seconds": 60,
@@ -12,10 +12,7 @@
     "n_catalog": 16,
     "ml_metrics": {
       "n_events": 1,
-      "note": "insufficient events for full metrics",
-      "iridium_cosmos_rank": 1,
-      "iridium_cosmos_rank_ok": true,
-      "precision_top5": 1.0
+      "note": "insufficient events for full metrics"
     }
   },
   "catalog": [
@@ -29,15 +26,15 @@
     {
       "norad_id": 24946,
       "name": "IRIDIUM 33",
-      "tle_line1": "1 24946U 97051C   26159.50710461  .00000247  00000+0  79497-4 0  9996",
-      "tle_line2": "2 24946  86.3873 353.6021 0008002  10.5312 349.6050 14.35145988503849",
+      "tle_line1": "1 24946U 97051C   26163.00000000  .00000247  00000+0  79497-4 0  9996",
+      "tle_line2": "2 24946  86.4000 343.5000 0008228  87.1400 119.9894 14.35145988503849",
       "object_type": "PAYLOAD"
     },
     {
       "norad_id": 22675,
       "name": "COSMOS 2251",
-      "tle_line1": "1 22675U 93036A   26159.52648771  .00000087  00000+0  40811-4 0  9998",
-      "tle_line2": "2 22675  74.0398 351.0368 0024264  30.5075 329.7481 14.33254531723208",
+      "tle_line1": "1 22675U 93036A   26163.00000000  .00000087  00000+0  40811-4 0  9998",
+      "tle_line2": "2 22675  74.0300 328.0000 0024000  15.0000 209.0728 14.33254531723206",
       "object_type": "PAYLOAD"
     },
     {
@@ -134,16 +131,15 @@
   ],
   "events": [
     {
-      "event_id": "evt-0001",
+      "event_id": "evt-0000",
       "primary": 24946,
       "secondary": 22675,
-      "tca_utc": "2026-06-14T11:32:07Z",
-      "miss_distance_km": 0.42,
-      "relative_velocity_km_s": 11.7,
-      "probability_of_collision": 0.00029691197637650706,
+      "tca_utc": "2026-06-14T11:32:06.723489Z",
+      "miss_distance_km": 0.277366,
+      "relative_velocity_km_s": 2.903407,
+      "probability_of_collision": 0.000577505206340724,
       "risk_score": 0.7945255041122437,
       "rank": 1,
-      "synthetic": true,
       "shap": {
         "miss_distance_km": 0.0,
         "rel_velocity_km_s": 0.0,
@@ -154,15 +150,15 @@
   ],
   "recommendations": [
     {
-      "event_id": "evt-0001",
+      "event_id": "evt-0000",
       "action": "MANEUVER",
       "maneuver_object_id": 24946,
       "delta_v_m_s": 0.05,
       "burn_direction": "along-track",
       "lead_time_hours": 18.0,
-      "predicted_miss_km": 10.17,
-      "predicted_pc": 7.678359403671489e-08,
-      "rationale": "High-risk conjunction (Pc=3.2e-4, rank #1) between IRIDIUM-33 (24946) and COSMOS-2251 (22675) at TCA 2026-06-14T11:32:07Z, miss distance 0.42 km. CARA red threshold crossed (PC_HIGH_RISK=0.0001). Rule-based planner (deterministic, no live LLM) selects MANEUVER on the active asset (Iridium-33). A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces an along-track separation growth of ~9.75 km (260.0 km/day per m/s drift model, equivalent to the documented 2.6 km/day per cm/s rule of thumb). Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma 2.5 km) yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders of magnitude below the red line and safely inside the green zone. Burn direction along-track chosen because it maximizes B-plane effect for minimal propellant; radial/cross-track alternatives are less efficient for this geometry. Confidence 0.85 (large margin after rescreen + model validated against the 3·Δv·t approximation). No secondary conjunctions introduced per rescreen. Action: MANEUVER (small, cheap, effective).",
+      "predicted_miss_km": 10.03,
+      "predicted_pc": 1.865653867149287e-07,
+      "rationale": "High-risk event (Pc=5.78e-04). Selected 24946 for 0.05 m/s along-track burn T-18.0h. Drift model gives +9.75 km miss. Rescreened Pc=1.87e-07 (below 0.0001).",
       "confidence": 0.85
     }
   ],

@@ -116,16 +116,18 @@ def api_sdr_passes():
 
 @bp.route("/api/health", methods=["GET"])
 def api_health():
-    import random
     summary = get_timeline_summary()
     summary["status"] = "ok"
     summary["phase"] = "7"
+    # Honest health: AstraShield is an offline batch pipeline + static API, not a
+    # live microservice mesh. Report each phase as a static "ok" instead of
+    # fabricating CPU / memory / RPS telemetry with random.randint().
     summary["services"] = [
-        {"name": "orbit-propagator", "status": "HEALTHY", "cpu": random.randint(30, 45), "mem": random.randint(55, 65), "rps": random.randint(1200, 1300)},
-        {"name": "conjunction-screener", "status": "HEALTHY", "cpu": random.randint(65, 80), "mem": random.randint(50, 60), "rps": random.randint(800, 950)},
-        {"name": "ml-risk-service", "status": "HEALTHY", "cpu": random.randint(40, 50), "mem": random.randint(70, 78), "rps": random.randint(380, 440)},
-        {"name": "maneuver-planner", "status": "HEALTHY", "cpu": random.randint(20, 30), "mem": random.randint(35, 45), "rps": random.randint(100, 140)},
-        {"name": "websocket-gateway", "status": "HEALTHY", "cpu": random.randint(18, 28), "mem": random.randint(30, 38), "rps": random.randint(3000, 3200)},
+        {"name": "orbit-propagator", "status": "ok"},
+        {"name": "conjunction-screener", "status": "ok"},
+        {"name": "ml-risk-service", "status": "ok"},
+        {"name": "maneuver-planner", "status": "ok"},
+        {"name": "sdr-ground-station", "status": "ok"},
     ]
     try:
         import json

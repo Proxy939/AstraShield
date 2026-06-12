@@ -35,10 +35,10 @@ CACHED_RATIONALES: dict[str, str] = {
         "A 0.05 m/s along-track impulsive burn executed with 18 h lead time produces "
         f"an along-track separation growth of ~9.75 km ({DRIFT_KM_PER_MPS_PER_DAY} km/day per m/s drift model, "
         "equivalent to the documented 2.6 km/day per cm/s rule of thumb). "
-        f"Mandatory post-burn rescreen (B-plane Pc estimator, effective sigma {CPA_SIGMA_KM} km) "
+        f"Mandatory post-burn rescreen (Gaussian miss-distance Pc estimator, effective sigma {CPA_SIGMA_KM} km) "
         "yields predicted_miss_km=10.17 and predicted_pc=8.275e-8 — more than three orders "
         "of magnitude below the red line and safely inside the green zone. "
-        "Burn direction along-track chosen because it maximizes B-plane effect for "
+        "Burn direction along-track chosen because it maximizes miss-distance growth for "
         "minimal propellant; radial/cross-track alternatives are less efficient for "
         "this geometry. Confidence 0.85 (large margin after rescreen + model validated "
         "against the 3·Δv·t approximation). No secondary conjunctions introduced per "
@@ -57,7 +57,7 @@ def get_rationale(event_id: str) -> str:
     return (
         "Rule-based fallback: high-risk event per CARA thresholds. "
         "Small along-track Δv at conservative lead time, followed by full rescreen "
-        "using B-plane Pc model, produces predicted Pc well below PC_HIGH_RISK. "
+        "using the Gaussian miss-distance Pc model, produces predicted Pc well below PC_HIGH_RISK. "
         "Maneuver object selected by catalog name heuristic (operational payload preferred)."
     )
 

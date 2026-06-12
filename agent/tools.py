@@ -5,7 +5,7 @@ Hybrid: these compute the numbers; planner + trace supply narration.
 
 Key rules from architectural-design.md:
 - Always rescreen after simulated burn (a burn can create new conjunctions).
-- Optimize Pc (B-plane), not raw distance.
+- Optimize Pc (Gaussian miss-distance model), not raw distance.
 - Use along-track rule-of-thumb: ~DRIFT_KM_PER_MPS_PER_DAY km/day separation growth per 1 m/s Δv (see config)
   (equivalent to doc's "≈2.6 km/day per 1 cm/s").
 - CARA red line = PC_HIGH_RISK from config.
@@ -28,7 +28,7 @@ except ImportError:
 def predict_new_pc(
     pc0: float, miss0_km: float, miss1_km: float, sigma_km: float = CPA_SIGMA_KM
 ) -> float:
-    """B-plane Pc estimator (Gaussian miss-distance model).
+    """Gaussian miss-distance Pc estimator (1-D Gaussian on miss distance; not a true B-plane/covariance computation).
 
     Used by rescreen and simulate_maneuver. Produces the predicted_pc values
     that go into timeline.json recommendations and the POST /api/simulate_maneuver
