@@ -152,6 +152,113 @@ def _scripted_replay_loop(sio: SocketIO, stop_event: threading.Event) -> None:
             time.sleep(1.0)
 
 
+def _sdr_live_loop(sio: SocketIO, stop_event: threading.Event) -> None:
+    """Live SDR telemetry and classification stream.
+    Gated by whether a pass is currently active.
+    """
+    import random
+    import numpy as np
+    from datetime import datetime, timezone
+    from sdr.passes import get_predicted_passes
+    from sdr.classify import classify_iq
+
+    while not stop_event.is_set():
+        try:
+            passes = get_predicted_passes()
+            now = datetime.now(timezone.utc)
+            
+            # Check if any pass is active right now
+            active_pass = None
+            for p in passes:
+                try:
+                    aos = datetime.fromisoformat(p["aos_utc"].replace("Z", "+00:00"))
+                    los = datetime.fromisoformat(p["los_utc"].replace("Z", "+00:00"))
+                    if aos <= now <= los:
+                        active_pass = p
+                        break
+                except Exception:
+                    pass
+            
+            # Generate simulated IQ frame (128 samples to match smoke test)
+            t_vec = np.arange(128, dtype=np.float32)
+            if active_pass:
+                # Active pass: generate signal based on mode
+                mode = active_pass.get("mode", "APT")
+                if mode == "LRPT":
+                    # LRPT: high confidence (1.0 + 0.8 * sin) * exp
+                    iq_c = (1.0 + 0.8 * np.sin(2 * np.pi * 0.01 * t_vec)) * np.exp(1j * 2 * np.pi * 0.05 * t_vec)
+                elif mode == "FM":
+                    # FM: freq modulated sine wave
+                    iq_c = np.exp(1j * (2 * np.pi * 0.05 * t_vec + 8.0 * np.sin(2 * np.pi * 0.003 * t_vec)))
+                else:
+                    # APT or other
+                    iq_c = (1.0 + 0.5 * np.sin(2 * np.pi * 0.02 * t_vec)) * np.exp(1j * 2 * np.pi * 0.05 * t_vec)
+                
+                # Add some small noise
+                noise = np.random.normal(0, 0.01, 128) + 1j * np.random.normal(0, 0.01, 128)
+                iq_c = iq_c + noise
+            else:
+                # Noise mode
+                iq_c = np.random.normal(0, 1.0, 128) + 1j * np.random.normal(0, 1.0, 128)
+            
+            # Convert complex to 2xN array for classify_iq compatibility
+            iq_2xn = np.zeros((2, 128), dtype=np.float32)
+            iq_2xn[0] = np.real(iq_c)
+            iq_2xn[1] = np.imag(iq_c)
+            
+            # Run classifier
+            res = classify_iq(iq_2xn)
+            
+            # Compute mock Azimuth/Elevation and SNR
+            if active_pass:
+                try:
+                    aos = datetime.fromisoformat(active_pass["aos_utc"].replace("Z", "+00:00"))
+                    los = datetime.fromisoformat(active_pass["los_utc"].replace("Z", "+00:00"))
+                    total_dur = (los - aos).total_seconds()
+                    elapsed = (now - aos).total_seconds()
+                    progress = elapsed / total_dur if total_dur > 0 else 0.5
+                except Exception:
+                    progress = 0.5
+                
+                max_el = active_pass.get("max_elevation_deg", 45.0)
+                el = max(0.0, max_el * np.sin(np.pi * progress))
+                az = 45.0 + 270.0 * progress
+                
+                snr = 15.0 + 15.0 * np.sin(np.pi * progress) + random.uniform(-1, 1)
+                snr = max(5.0, min(40.0, snr))
+                
+                sio.emit("sdr_telemetry", {
+                    "active": True,
+                    "satellite": active_pass["satellite"],
+                    "frequency_mhz": active_pass["frequency_mhz"],
+                    "mode": active_pass["mode"],
+                    "snr": round(snr, 1),
+                    "azimuth": round(az, 1),
+                    "elevation": round(el, 1),
+                    "signal_class": res["label"],
+                    "confidence": round(res["probabilities"].get(res["label"], 0.0), 3),
+                    "probabilities": res["probabilities"]
+                })
+            else:
+                sio.emit("sdr_telemetry", {
+                    "active": False,
+                    "satellite": "None",
+                    "frequency_mhz": 0.0,
+                    "mode": "None",
+                    "snr": round(2.0 + random.uniform(-0.5, 0.5), 1),
+                    "azimuth": 0.0,
+                    "elevation": 0.0,
+                    "signal_class": res["label"],
+                    "confidence": round(res["probabilities"].get(res["label"], 0.0), 3),
+                    "probabilities": res["probabilities"]
+                })
+                
+        except Exception as exc:
+            print(f"[realtime] SDR live loop error: {exc}")
+            
+        time.sleep(2.0)
+
+
 def start_event_stream(app_or_sio: Flask | SocketIO) -> threading.Event:
     """Start the background scripted emitter thread.
 
@@ -181,10 +288,21 @@ def start_event_stream(app_or_sio: Flask | SocketIO) -> threading.Event:
         else:
             local_sio = sio
         if local_sio is not None:
-            _scripted_replay_loop(local_sio, stop_event)
+            # Spawn the replay and sdr loops in separate threads
+            threading.Thread(
+                target=_scripted_replay_loop,
+                args=(local_sio, stop_event),
+                name="astrashield-socket-replay",
+                daemon=True
+            ).start()
+            threading.Thread(
+                target=_sdr_live_loop,
+                args=(local_sio, stop_event),
+                name="astrashield-sdr-live",
+                daemon=True
+            ).start()
 
-    t = threading.Thread(target=_runner, name="astrashield-socket-replay", daemon=True)
-    t.start()
+    threading.Thread(target=_runner, name="astrashield-socket-starter", daemon=True).start()
     return stop_event
 
 

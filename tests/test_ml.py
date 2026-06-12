@@ -103,6 +103,8 @@ def test_ml_attach_scores_ranks_iridium_cosmos_first_on_fixture():
     assert 0.0 <= top["probability_of_collision"] <= 1.0
     assert top["risk_score"] is not None
     assert isinstance(top.get("shap"), dict)
+    assert top.get("ml_estimated_pc") is not None
+    assert 0.0 <= top["ml_estimated_pc"] <= 1.0
 
 
 def test_ml_compute_metrics_iridium_rank_ok_on_fixture():

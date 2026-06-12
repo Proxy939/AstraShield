@@ -29,6 +29,23 @@ export default function MlCollisionRiskPrediction() {
     return targetEvent.probability_of_collision.toExponential(2)
   }, [targetEvent])
 
+  const targetShapFeatures = React.useMemo(() => {
+    if (targetEvent && targetEvent.shap) {
+      const rawShap = targetEvent.shap
+      const features = [
+        { feature: "Miss Distance", weight: Math.abs(rawShap.miss_distance_km ?? 0) },
+        { feature: "Relative Velocity", weight: Math.abs(rawShap.rel_velocity_km_s ?? 0) },
+        { feature: "Object Size", weight: Math.abs(rawShap.object_size ?? 0) },
+      ]
+      const sum = features.reduce((acc, f) => acc + f.weight, 0) || 1.0
+      return features.map((f) => ({
+        feature: f.feature,
+        weight: f.weight / sum,
+      }))
+    }
+    return shapFeatures
+  }, [targetEvent])
+
   return (
     <MissionShell activePhase={5} title="ML Collision Risk Prediction" eyebrow="PHASE 05">
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
@@ -42,7 +59,7 @@ export default function MlCollisionRiskPrediction() {
         <Card>
           <CardHeader><CardTitle>SHAP Feature Attribution</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            {shapFeatures.map((f) => (
+            {targetShapFeatures.map((f) => (
               <div key={f.feature} className="space-y-1">
                 <div className="flex justify-between text-sm">
                   <span className="font-mono text-muted-foreground">{f.feature}</span>
@@ -62,7 +79,8 @@ export default function MlCollisionRiskPrediction() {
               <RiskBadge tier={targetEvent.tier} />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <StatChip label="Pc" value={pcValueStr} accent={targetEvent.tier === "HIGH" ? "text-lume-red" : "text-lume-orange"} />
+              <StatChip label="Pc (Analytic)" value={pcValueStr} accent={targetEvent.tier === "HIGH" ? "text-lume-red" : "text-lume-orange"} />
+              <StatChip label="Pc (ML Estimate)" value={targetEvent.ml_estimated_pc !== undefined ? targetEvent.ml_estimated_pc.toExponential(2) : "N/A"} accent={targetEvent.tier === "HIGH" ? "text-lume-red" : "text-lume-orange"} />
               <StatChip label="CARA Tier" value={targetEvent.tier} accent={targetEvent.tier === "HIGH" ? "text-lume-red" : "text-lume-orange"} />
               <StatChip label="Miss Distance" value={`${targetEvent.missKm.toFixed(2)} km`} />
               <StatChip label="TCA UTC" value={targetEvent.tca} />

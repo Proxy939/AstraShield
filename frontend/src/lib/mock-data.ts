@@ -30,6 +30,12 @@ export interface ConjunctionEvent {
   relative_velocity_km_s?: number
   rank?: number
   tier: RiskTier
+  ml_estimated_pc?: number
+  shap?: {
+    miss_distance_km?: number
+    rel_velocity_km_s?: number
+    object_size?: number
+  }
 }
 
 export interface Recommendation {
@@ -87,6 +93,12 @@ export interface RawApiEvent {
   probability_of_collision?: number
   risk_score?: number
   rank?: number
+  ml_estimated_pc?: number
+  shap?: {
+    miss_distance_km?: number
+    rel_velocity_km_s?: number
+    object_size?: number
+  }
 }
 
 export interface RawSdrPass {
@@ -139,6 +151,8 @@ export function mapApiEvent(raw: RawApiEvent): ConjunctionEvent {
         : Number(raw.relative_velocity_km_s),
     rank: raw.rank,
     tier: deriveTier(pc, missKm),
+    ml_estimated_pc: raw.ml_estimated_pc === undefined ? undefined : Number(raw.ml_estimated_pc),
+    shap: raw.shap,
   }
 }
 

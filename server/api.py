@@ -127,6 +127,15 @@ def api_health():
         {"name": "maneuver-planner", "status": "HEALTHY", "cpu": random.randint(20, 30), "mem": random.randint(35, 45), "rps": random.randint(100, 140)},
         {"name": "websocket-gateway", "status": "HEALTHY", "cpu": random.randint(18, 28), "mem": random.randint(30, 38), "rps": random.randint(3000, 3200)},
     ]
+    try:
+        import json
+        from pathlib import Path
+        metrics_path = Path(__file__).resolve().parent.parent / "models" / "risk_metrics.json"
+        if metrics_path.exists():
+            with metrics_path.open("r", encoding="utf-8") as f:
+                summary["ml_metrics"] = json.load(f)
+    except Exception as e:
+        print(f"[api/health] failed to load risk_metrics.json: {e}")
     return jsonify(summary)
 
 

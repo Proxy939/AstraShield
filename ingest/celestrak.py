@@ -13,11 +13,11 @@ from typing import Iterable
 import requests
 from sgp4.api import Satrec
 
-from config import ALTITUDE_FILTER_KM, CACHE_DIR, DEMO_FORCED_NORADS, EARTH_RADIUS_KM, MAX_OBJECTS, MU_KM3_S2
+from config import ALTITUDE_FILTER_KM, CACHE_DIR, DEMO_FORCED_NORADS, EARTH_RADIUS_KM, MAX_OBJECTS, MU_KM3_S2, SDR_TARGETS
 
 
 # Demo ground-truth NORADs that must be forced in (even if alt band marginal)
-FORCED_NORADS: set[int] = DEMO_FORCED_NORADS  # from config (was {24946, 22675})
+FORCED_NORADS: set[int] = DEMO_FORCED_NORADS.union({t["norad"] for t in SDR_TARGETS})  # from config (was {24946, 22675})
 
 # Focused LEO + debris groups (public CelesTrak, no auth). See docs/architectural-design.md
 # Using verified group slugs from CelesTrak /NORAD/elements/ (2026-06).

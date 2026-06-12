@@ -16,6 +16,7 @@ import {
 import { TelemetryCard } from "@/components/mission/widgets"
 import { groundStations as mockGroundStations, type GroundStation } from "@/lib/mock-data"
 import { fetchSdrPasses } from "@/lib/api"
+import { getSocket } from "@/lib/socket"
 import noaa19Decode from "@/assets/noaa19_decode.png"
 import noaa15Decode from "@/assets/noaa15_decode.png"
 
@@ -33,7 +34,7 @@ export default function SdrGroundStationMonitor() {
   const [rawPasses, setRawPasses] = React.useState<SdrPass[]>([])
   
   // Interactive RF Front-End state
-  const [centerFreq, setCenterFreq] = React.useState("137.620")
+  const [centerFreq, setCenterFreq] = React.useState("137.900")
   const [lnaGain, setLnaGain] = React.useState(38.6)
   const [biasTee, setBiasTee] = React.useState(true)
   
@@ -41,7 +42,11 @@ export default function SdrGroundStationMonitor() {
   const [snr, setSnr] = React.useState(24.2)
   const [azimuth, setAzimuth] = React.useState(142.5)
   const [elevation, setElevation] = React.useState(34.1)
-  const [nextAosText, setNextAosText] = React.useState("NOAA-15 in --:--:--")
+  const [nextAosText, setNextAosText] = React.useState("METEOR-M2-4 in --:--:--")
+  const [signalClass, setSignalClass] = React.useState("NOISE")
+  const [confidence, setConfidence] = React.useState(1.0)
+
+  const hasSocketTelemetryRef = React.useRef(false)
 
   // Live FFT peak values state
   const [fftPath, setFftPath] = React.useState("")
@@ -72,31 +77,52 @@ export default function SdrGroundStationMonitor() {
     return () => clearInterval(interval)
   }, [])
 
+  // Listen to Socket.IO live SDR telemetry events
+  React.useEffect(() => {
+    const socket = getSocket()
+    const onTelemetry = (data: any) => {
+      if (data) {
+        hasSocketTelemetryRef.current = true
+        setSignalClass(data.signal_class || "NOISE")
+        setConfidence(data.confidence || 1.0)
+        setSnr(data.snr || 2.0)
+        setAzimuth(data.azimuth || 0.0)
+        setElevation(data.elevation || 0.0)
+      }
+    }
+    socket.on("sdr_telemetry", onTelemetry)
+    return () => {
+      socket.off("sdr_telemetry", onTelemetry)
+    }
+  }, [])
+
   // Fluctuating telemetry (simulation ticks)
   React.useEffect(() => {
     let t = 0
     const interval = setInterval(() => {
       t += 0.1
       
-      // Fluctuate SNR slightly
-      setSnr((prev) => {
-        const noise = Math.sin(t) * 0.3 + (Math.random() - 0.5) * 0.1
-        return Math.max(10, Math.min(40, parseFloat((24.2 + noise).toFixed(1))))
-      })
+      if (!hasSocketTelemetryRef.current) {
+        // Fluctuate SNR slightly
+        setSnr((prev) => {
+          const noise = Math.sin(t) * 0.3 + (Math.random() - 0.5) * 0.1
+          return Math.max(10, Math.min(40, parseFloat((24.2 + noise).toFixed(1))))
+        })
 
-      // Increment Azimuth slowly and wrap around
-      setAzimuth((prev) => {
-        const next = prev + 0.15
-        return next >= 360 ? 0 : parseFloat(next.toFixed(1))
-      })
+        // Increment Azimuth slowly and wrap around
+        setAzimuth((prev) => {
+          const next = prev + 0.15
+          return next >= 360 ? 0 : parseFloat(next.toFixed(1))
+        })
 
-      // Fluctuate Elevation gently
-      setElevation((prev) => {
-        const base = 34.1 + Math.sin(t * 0.5) * 8
-        return Math.max(0, Math.min(90, parseFloat(base.toFixed(1))))
-      })
+        // Fluctuate Elevation gently
+        setElevation((prev) => {
+          const base = 34.1 + Math.sin(t * 0.5) * 8
+          return Math.max(0, Math.min(90, parseFloat(base.toFixed(1))))
+        })
+      }
 
-      // Dynamic FFT wiggling
+      // Dynamic FFT wiggling (always run for visual waterfall effect)
       const points: { x: number; y: number }[] = []
       const width = 100
       const height = 100
@@ -192,11 +218,12 @@ export default function SdrGroundStationMonitor() {
   return (
     <MissionShell activePhase={9} title="SDR Ground Station Monitor" eyebrow="PHASE 09">
       {/* Top dashboard summary cards */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-4">
+      <div className="mb-6 grid gap-4 sm:grid-cols-5">
         <TelemetryCard label="Stations Online" value={stationsOnline} tier="MID" />
         <TelemetryCard label="Active Passes" value={String(activePasses)} tier="LOW" />
         <TelemetryCard label="Center Freq" value={`${centerFreq} MHz`} tier="LOW" />
         <TelemetryCard label="SNR" value={`${snr.toFixed(1)} dB`} tier={snr > 20 ? "LOW" : "MID"} />
+        <TelemetryCard label="Signal Class" value={`${signalClass} (${Math.round(confidence * 100)}%)`} tier={signalClass !== "NOISE" ? "LOW" : "MID"} />
       </div>
 
       {/* Main Grid */}
@@ -297,7 +324,10 @@ export default function SdrGroundStationMonitor() {
                   <Radio className="h-4 w-4 text-primary" />
                   Baseband Waterfall Spectrum
                 </span>
-                <div className="flex gap-3 text-[10px] text-muted-foreground font-mono font-normal normal-case">
+                <div className="flex items-center gap-3 text-[10px] text-muted-foreground font-mono font-normal normal-case">
+                  <Badge variant={signalClass === "NOISE" ? "outline" : "low"} className="text-[9px] font-mono font-bold">
+                    CLASS: {signalClass} ({Math.round(confidence * 100)}%)
+                  </Badge>
                   <span>BW: 120 kHz</span>
                   <span>FFT: 4096</span>
                   <span>FPS: 30</span>
