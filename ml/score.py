@@ -57,10 +57,14 @@ def attach_scores(
     # probability_of_collision = analytic (Foster) for contract & Phase 6
     analytic_pc = make_labels(events, lookup)
 
+    # ml_estimated_pc = model's own Pc (10^y_log_pred), shown alongside Foster for honest comparison
+    ml_pc = np.clip(np.power(10.0, y_log_pred.astype(np.float64)), 1e-12, 1.0)
+
     risk_scores = _risk_score_from_logp(y_log_pred)  # risk_score from the ML prediction (enables "learned" + SHAP)
 
     for i, ev in enumerate(events):
         ev["probability_of_collision"] = float(analytic_pc[i])
+        ev["ml_estimated_pc"]          = float(ml_pc[i])   # NEW: model's own Pc, honest dual reporting
         ev["risk_score"] = float(risk_scores[i])
 
     # Ranking (stable, highest risk_score → rank 1)
@@ -85,7 +89,17 @@ def load_model_for_scoring(path: str | None = None) -> xgb.XGBRegressor:
     if path is None:
         path = RISK_XGB_MODEL
     m = xgb.XGBRegressor()
-    m.load_model(path)
+    try:
+        m.load_model(path)
+    except Exception as e:
+        import xgboost as _xgb
+        raise RuntimeError(
+            f"[score] Failed to load risk model from '{path}'.\n"
+            f"  Installed XGBoost: {_xgb.__version__}\n"
+            f"  Model was saved with XGBoost 3.2.0 (JSON format).\n"
+            f"  Fix: pip install 'xgboost>=3.2,<3.3' then retry.\n"
+            f"  Original error: {e}"
+        ) from e
     return m
 
 

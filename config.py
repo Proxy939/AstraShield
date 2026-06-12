@@ -21,8 +21,13 @@ CACHE_DIR = "data/cache"
 POSITIONS_NPY = "data/cache/positions.npy"
 VELOCITIES_NPY = "data/cache/velocities.npy"
 
-# Phase 5 ML artifact (per §4 and Phase 5 DoD)
+# Phase 5 ML artifacts
 RISK_XGB_MODEL = "models/risk_xgb.json"
+RISK_METRICS_JSON = "models/risk_metrics.json"  # honest holdout metrics (Spearman 0.855)
+
+# Phase 9 SDR classifier artifacts (Model 2)
+SDR_CLASSIFIER_MODEL = "models/sdr_classifier.json"
+SDR_LABEL_CLASSES = "models/sdr_label_classes.npy"
 
 # Phase 9 SDR Ground Station (observer QTH + pass prediction params)
 # All in decimal degrees / km / deg. Min elevation 20° per spec.
@@ -33,12 +38,16 @@ SDR_OBSERVER_ALT_KM = 0.0
 SDR_MIN_ELEVATION_DEG = 20.0
 SDR_PREDICT_DAYS = 3
 SDR_PREDICT_STEP_SEC = 30
-# Primary demo targets (NOAA APT primary; Meteor LRPT; ISS FM). TLEs embedded in sdr/passes for full offline.
+# Primary demo targets (2026-verified live satellites).
+# NOAA APT is FULLY RETIRED: NOAA-18 decommissioned 2025-06-06, NOAA-19 2025-08-13, NOAA-15 2025-08-19.
+# Meteor-M2 (40069) had attitude failure Dec 2022 — dropped.
+# Primary = Meteor-M2-4 (59051, 137.900 MHz LRPT, fully operational 2026).
+# Secondary = Meteor-M2-3 (57166, 137.900 MHz LRPT, tilted antenna -> fading but usable).
+# Tertiary = ISS 145.800 FM (always passes, easy to receive).
 SDR_TARGETS = [
-    {"name": "NOAA-19", "norad": 28654, "freq_mhz": 137.100, "mode": "APT"},
-    {"name": "NOAA-15", "norad": 25338, "freq_mhz": 137.620, "mode": "APT"},
-    {"name": "METEOR-M2", "norad": 40069, "freq_mhz": 137.100, "mode": "LRPT"},
-    {"name": "ISS (ZARYA)", "norad": 25544, "freq_mhz": 145.800, "mode": "FM"},
+    {"name": "METEOR-M2-4", "norad": 59051, "freq_mhz": 137.900, "mode": "LRPT"},
+    {"name": "METEOR-M2-3", "norad": 57166, "freq_mhz": 137.900, "mode": "LRPT"},
+    {"name": "ISS (ZARYA)",  "norad": 25544, "freq_mhz": 145.800, "mode": "FM"},
 ]
 
 # Demo / golden seeds (single source for tests, server defaults, docs references).

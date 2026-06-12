@@ -17,6 +17,7 @@ After changes: report explicitly for Graphify + GitPusher.
 """
 
 from .passes import get_predicted_passes, TARGETS
+from .classify import classify_frame, classify_iq, extract_sdr_features, is_model_loaded
 # decode and serial_link imports removed from package __init__ (BUG-26).
 # They are only imported directly where needed (e.g. sdr/decode.py __main__, or future guarded use).
 # This + BUG-18 prevents mkdir side-effect on any `import sdr` or `from sdr.passes import ...`
@@ -25,4 +26,8 @@ from .passes import get_predicted_passes, TARGETS
 __all__ = [
     "get_predicted_passes",
     "TARGETS",
+    "classify_frame",
+    "classify_iq",
+    "extract_sdr_features",
+    "is_model_loaded",
 ]

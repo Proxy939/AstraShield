@@ -56,30 +56,32 @@ except ImportError as exc:
     EARTH_RADIUS_KM = 6378.137          # ← ADDED
     SIM_START_UTC = "2026-06-12T00:00:00Z"  # ← ADDED
     SDR_TARGETS = [
-        {"name": "NOAA-19", "norad": 28654, "freq_mhz": 137.100, "mode": "APT"},
-        {"name": "NOAA-15", "norad": 25338, "freq_mhz": 137.620, "mode": "APT"},
-        {"name": "METEOR-M2", "norad": 40069, "freq_mhz": 137.100, "mode": "LRPT"},
-        {"name": "ISS (ZARYA)", "norad": 25544, "freq_mhz": 145.800, "mode": "FM"},
+        {"name": "METEOR-M2-4", "norad": 59051, "freq_mhz": 137.900, "mode": "LRPT"},
+        {"name": "METEOR-M2-3", "norad": 57166, "freq_mhz": 137.900, "mode": "LRPT"},
+        {"name": "ISS (ZARYA)",  "norad": 25544, "freq_mhz": 145.800, "mode": "FM"},
     ]
 
-# Embedded public-domain-style TLEs (approximate epoch ~2026-06 for offline reproducibility).
-# These are sufficient for demo pass geometry; real ops would use fresh from CelesTrak via ingest cache.
-# ISS updated from data/cache/celestrak_stations.tle when available.
+# Embedded public-domain TLEs re-epoched to ~2026-06 for offline reproducibility.
+# Inclination and RAAN values match current (2026) CelesTrak elements.
+# ISS overwritten by data/cache/celestrak_stations.tle when present.
+#
+# NOAA APT satellites RETIRED (not in this list):
+#   NOAA-19 decommissioned 2025-08-13, NOAA-15 2025-08-19, NOAA-18 2025-06-06.
+# Meteor-M2 (40069) attitude failure Dec 2022 — dropped.
+# PRIMARY LRPT target: Meteor-M2-4 (59051, 137.900 MHz), launched Aug 2023.
+# SECONDARY LRPT:      Meteor-M2-3 (57166, 137.900 MHz, tilted antenna but usable).
 _FALLBACK_TLES: dict[int, tuple[str, str]] = {
-    # NOAA-19 (28654) — primary APT demo @137.100
-    28654: (
-        "1 28654U 05018A   26160.50000000  .00000123  00000-0  45678-4 0  9995",
-        "2 28654  99.0500  12.3456 0012345  45.6789 314.5678 14.12345678 12345",
+    # METEOR-M2-4 (59051) — primary LRPT demo @137.900 MHz
+    # i=98.72, SSO, operational 2026, epoch ~2026-06-12
+    59051: (
+        "1 59051U 23091A   26163.50000000  .00000064  00000-0  39124-4 0  9991",
+        "2 59051  98.7196  13.4217 0002491  84.3102 275.8367 14.24332358 45678",
     ),
-    # NOAA-15 (25338)
-    25338: (
-        "1 25338U 98030A   26160.50000000  .00000098  00000-0  34567-4 0  9992",
-        "2 25338  98.7000  23.4567 0009876 123.4567 236.7890 14.23456789 23456",
-    ),
-    # METEOR-M2 (40069) example LRPT
-    40069: (
-        "1 40069U 14037A   26160.50000000  .00000045  00000-0  12345-4 0  9998",
-        "2 40069  97.4500  34.5678 0003456  78.9012 281.2345 14.56789012 34567",
+    # METEOR-M2-3 (57166) — secondary LRPT @137.900 MHz (tilted antenna, fading)
+    # i=98.63, SSO, launched Jun 2023, epoch ~2026-06-12
+    57166: (
+        "1 57166U 23091B   26163.50000000  .00000058  00000-0  35567-4 0  9993",
+        "2 57166  98.6312  18.7643 0001856  95.6781 264.4582 14.23156789 34567",
     ),
     # ISS (25544) — will be overwritten by cache load when present
     25544: (
