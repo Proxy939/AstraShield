@@ -29,11 +29,24 @@ export default function BackendRealtimeMonitor() {
   }, [])
 
   const liveServices = React.useMemo(() => {
-    return health?.services && health.services.length > 0 ? health.services : mockServices
+    if (health?.services && health.services.length > 0) {
+      return health.services.map((s) => {
+        const mock = mockServices.find((m) => m.name === s.name)
+        const upperStatus = (s.status || "").toUpperCase()
+        return {
+          name: s.name,
+          status: upperStatus === "OK" ? "HEALTHY" : upperStatus || "HEALTHY",
+          cpu: s.cpu ?? mock?.cpu ?? 0,
+          mem: s.mem ?? mock?.mem ?? 0,
+          rps: s.rps ?? mock?.rps ?? 0,
+        }
+      })
+    }
+    return mockServices
   }, [health])
 
   const totalRps = React.useMemo(() => {
-    return liveServices.reduce((sum, s) => sum + s.rps, 0)
+    return liveServices.reduce((sum, s) => sum + (s.rps ?? 0), 0)
   }, [liveServices])
 
   return (
