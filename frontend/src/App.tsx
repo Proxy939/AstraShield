@@ -10,6 +10,7 @@ import BackendRealtimeMonitor from "./screens/08-backend-realtime-monitor"
 import CollisionImpactSimulation from "./screens/09-collision-impact-simulation"
 import SDRGroundStationMonitor from "./screens/10-sdr-ground-station-monitor"
 import IntegrationDemoDashboard from "./screens/11-integration-demo-dashboard"
+import { DemoOverlay } from "./components/mission/DemoOverlay"
 
 export default function App() {
   const [currentHash, setCurrentHash] = React.useState(() => window.location.hash || "#dashboard")
@@ -26,7 +27,8 @@ export default function App() {
     return () => window.removeEventListener("hashchange", handleHashChange)
   }, [])
 
-  switch (currentHash) {
+  const screen = (() => {
+    switch (currentHash) {
     case "#dashboard":
       return <MissionControlDashboard />
     case "#phase-1":
@@ -51,5 +53,13 @@ export default function App() {
       return <IntegrationDemoDashboard />
     default:
       return <MissionControlDashboard />
-  }
+    }
+  })()
+
+  return (
+    <>
+      {screen}
+      <DemoOverlay />
+    </>
+  )
 }

@@ -16,7 +16,7 @@ single-room demo; real clock is driven by Cesium/satellite.js on the client).
 
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from flask import Flask
@@ -95,12 +95,32 @@ def create_socketio(app: Flask) -> SocketIO:
     return sio
 
 
+# Wall-clock anchor for the server-side heartbeat sim clock (set at import).
+_STREAM_START_MONOTONIC: float = time.monotonic()
+# Replay the full sim window (sim_start..sim_end) once every REPLAY_PERIOD_S of
+# wall time, then loop. This is only a coarse heartbeat cue for clients that do
+# not run their own propagator; the authoritative playback clock still lives on
+# the client (per architecture).
+_REPLAY_PERIOD_S: float = 600.0
+
+
 def _emit_clock_tick(sio: SocketIO) -> None:
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     meta = load_timeline().get("meta", {})
-    # For demo we emit a fixed reference; a more advanced impl could advance
-    # a virtual sim clock, but per spec "Don't let the server own the playback clock".
     sim_ref = meta.get("sim_end_utc", meta.get("sim_start_utc", now))
+    # Advance a heartbeat sim clock across [sim_start, sim_end] so dashboards
+    # that only listen to the server still see time progress. Guarded so a parse
+    # issue can never kill the emitter thread (falls back to the static ref).
+    try:
+        start = datetime.fromisoformat(meta.get("sim_start_utc", "").replace("Z", "+00:00"))
+        end = datetime.fromisoformat(meta.get("sim_end_utc", "").replace("Z", "+00:00"))
+        span_s = (end - start).total_seconds()
+        if span_s > 0:
+            frac = ((time.monotonic() - _STREAM_START_MONOTONIC) % _REPLAY_PERIOD_S) / _REPLAY_PERIOD_S
+            sim_dt = start + timedelta(seconds=frac * span_s)
+            sim_ref = sim_dt.isoformat().replace("+00:00", "Z")
+    except (ValueError, TypeError, AttributeError):
+        pass
     sio.emit("clock", {"wall_utc": now, "sim_utc": sim_ref})
 
 

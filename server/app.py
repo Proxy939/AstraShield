@@ -63,7 +63,11 @@ def create_app() -> tuple[Flask, Any]:
     @app.route("/", methods=["GET"])
     def serve_index():
         dist_dir = Path(__file__).resolve().parent.parent / "web" / "dist"
-        if (dist_dir / "index.html").exists():
+        # Only serve the bundled SPA build if it is COMPLETE (its hashed JS/CSS
+        # live under dist/assets/). A partial dist/ whose index.html references
+        # missing /assets/* renders a blank page, so in that case we fall back
+        # to the self-contained vanilla web/ SPA (which loads correctly).
+        if (dist_dir / "index.html").exists() and (dist_dir / "assets").is_dir():
             return send_from_directory(dist_dir, "index.html")
         index = WEB_DIR / "index.html"
         if index.exists():

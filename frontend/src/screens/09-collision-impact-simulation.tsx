@@ -10,9 +10,11 @@ import { RiskBadge, StatChip } from "@/components/mission/widgets"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { conjunctionEvents as mockEvents } from "@/lib/mock-data"
 import { useLiveEvents } from "@/lib/socket"
+import { useDemo } from "@/lib/demo"
 
 export default function CollisionImpactSimulation() {
   const liveEvents = useLiveEvents(mockEvents)
+  const { controls } = useDemo()
   const [selectedId, setSelectedId] = React.useState<string>("")
 
   const highRiskEvents = React.useMemo(() => {
@@ -44,7 +46,7 @@ export default function CollisionImpactSimulation() {
       activePhase={8}
       title="Collision Impact Simulation"
       eyebrow="PHASE 08"
-      actions={<Button size="sm" variant="lume"><Play className="h-3.5 w-3.5" /> RUN SIM</Button>}
+      actions={<Button size="sm" variant="lume" onClick={() => controls.start()}><Play className="h-3.5 w-3.5" /> RUN SIM</Button>}
     >
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="relative h-[60vh] overflow-hidden rounded-md border border-border lg:col-span-2">

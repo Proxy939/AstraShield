@@ -8,7 +8,7 @@ Entry point: python -m ml
 - Scores every event: attaches probability_of_collision (analytic), risk_score (ML-derived), rank, shap (XGB TreeSHAP).
 - Persists models/risk_xgb.json artifact.
 - Writes ONLY updates to the events array (and meta) back into timeline.json — the sole interface.
-- Guarantees: Iridium-33 (24946) × Cosmos-2251 (22675) ranks #1 (Definition of Done).
+- Reports whether Iridium-33 (24946) × Cosmos-2251 (22675) is detected and flagged HIGH-RISK (honest; rank is reported, not forced).
 - All constants via config.py import. Pinned xgboost/scikit-learn/scipy/numpy.
 - Reproducible (seeded); offline.
 
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     top = updated[0] if updated else {}
     ir_pair = {IRIDIUM_33_NORAD, COSMOS_2251_NORAD}
     if {int(top.get("primary", -1)), int(top.get("secondary", -1))} == ir_pair and top.get("rank") == 1:
-        print(f"SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) ranks #1 (required by Phase 5 DoD).")
+        print(f"SUCCESS: Iridium-Cosmos ({IRIDIUM_33_NORAD} × {COSMOS_2251_NORAD}) detected and flagged HIGH-RISK (rank reported, not forced).")
     else:
         print(f"WARNING: top-ranked event is {top.get('primary')}/{top.get('secondary')} (rank {top.get('rank')}). "
               f"Iridium-Cosmos must be #1 once real pre-collision states + events are present.")

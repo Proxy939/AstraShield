@@ -209,8 +209,9 @@ def api_simulate_maneuver():
                 "predicted_pc": sim.get("predicted_pc"),
                 "rationale": (
                     "What-if simulation executed asynchronously (thread-scoped). "
-                    "simulate_maneuver always rescreened the B-plane Pc after applying "
-                    f"the {DRIFT_KM_PER_MPS_PER_DAY}*dv*t drift model. Result pushed via Socket.IO."
+                    "simulate_maneuver always rescreened the collision probability (1-D "
+                    "Gaussian miss-distance model, not a full B-plane covariance) after applying "
+                    f"the {DRIFT_KM_PER_MPS_PER_DAY}*dv*t along-track drift model. Result pushed via Socket.IO."
                 ),
                 "confidence": 0.70,
                 "_sim_source": "POST /api/simulate_maneuver",

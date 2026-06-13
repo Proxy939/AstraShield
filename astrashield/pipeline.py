@@ -257,15 +257,18 @@ def build(fixture: str | None = None) -> None:
 
 
 def _ensure_golden_iridium_cosmos_event() -> None:
-    """For --fixture CI runs (using real TLEs from data/golden/fixtures/ per TASK #4).
+    """Optionally inject a CLEARLY-LABELED synthetic Iridium-33 x Cosmos-2251 demo event.
 
-    Guarantee Iridium-33 (24946) × Cosmos-2251 (22675) is present as rank #1 in final timeline.
-    This satisfies the DoD/CI contract (scripts/verify_timeline.py, pipeline.verify, ml/score.py etc.)
-    even when real post-collision TLEs from cache do not produce a sub-5km CPA in the 7d window
-    (the golden event is a deterministic stub for the 2009 demo narrative + tests).
+    Disabled by default (ASTRASHIELD_FORCE_GOLDEN unset/0). When explicitly enabled
+    (the deployed demo sets it to 1 in render.yaml), this injects a single stub event
+    tagged "synthetic": True so the 2009 collision narrative is present even though the
+    real post-collision debris TLEs no longer produce a sub-5km CPA in the 7-day window.
 
-    - Injects after conjunction (so Phase 5 ML trains/scores/ranks it, metrics see ir_rank_ok).
-    - Re-enforces after ML (before agent) and ensures it is the top-ranked.
+    - Injects after conjunction so Phase 5 ML scores/ranks it alongside any real events.
+    - Does NOT force the rank. The final rank is whatever the ML ranker assigns: the
+      labeled stub carries the highest Foster Pc, so it naturally sorts to the top when
+      no genuinely closer real conjunction exists; a real higher-risk event would
+      correctly outrank it. Forcing the rank would misrepresent the model.
     - Uses canonical values from docs/architectural-design.md + agent/trace.py + tests.
     """
     import os
@@ -278,9 +281,10 @@ def _ensure_golden_iridium_cosmos_event() -> None:
     # the label. It is NOT falsifying data — it is a narrative demo anchor,
     # analogous to how ESA/NASA use synthetic CDMs for screening service demos.
     #
-    # Set ASTRASHIELD_FORCE_GOLDEN=0 only if you have ephemeris data that
-    # produces a genuine sub-km CPA (e.g. re-phased historical TLEs from
-    # the 2009 epoch). Default is 1 (demo mode).
+    # Default is 0 (honest mode: only really-computed events appear). The deployed
+    # demo (render.yaml) sets ASTRASHIELD_FORCE_GOLDEN=1 to inject the labeled
+    # synthetic anchor. Set it to 1 locally only if you want the demo narrative event;
+    # leave it 0 (or set 0) once you have ephemeris that yields a genuine sub-km CPA.
     if os.environ.get("ASTRASHIELD_FORCE_GOLDEN", "0") not in ("1", "true", "True"):
         return  # honest mode: keep only really-computed events
 
@@ -318,23 +322,12 @@ def _ensure_golden_iridium_cosmos_event() -> None:
         _save_timeline(tl)
         print("  [fixture] injected golden Iridium-Cosmos event (evt-0001) for CI contract")
 
-    # Re-force #1 rank for the pair (in case ML ranked a real-TLE close pair higher)
-    tl = _load_timeline()
-    events = tl.get("events", []) or []
-    ir_idx = None
-    for i, e in enumerate(events):
-        if {int(e.get("primary", -1)), int(e.get("secondary", -1))} == ir_pair:
-            ir_idx = i
-            break
-    if ir_idx is not None and ir_idx != 0:
-        ir_ev = events.pop(ir_idx)
-        ir_ev["rank"] = 1
-        events.insert(0, ir_ev)
-        for rank, e in enumerate(events, start=1):
-            e["rank"] = rank
-        tl["events"] = events
-        _save_timeline(tl)
-        print(f"  [fixture] ensured Iridium-Cosmos ({IRIDIUM_33_NORAD} x {COSMOS_2251_NORAD}) is rank #1")
+    # NOTE: rank is intentionally NOT re-forced here. After injection the labeled
+    # synthetic event flows through Phase 5 (attach_scores), which ranks every event
+    # by its ML-derived risk_score. Because the stub carries the highest Foster Pc it
+    # naturally sorts to #1 when no genuinely closer real conjunction exists; if a real
+    # event is higher-risk, it correctly outranks the demo anchor. Leaving the rank to
+    # the ML keeps the pipeline honest (no post-hoc rank rigging).
 
 
 def verify() -> int:
@@ -343,7 +336,7 @@ def verify() -> int:
     Gates (standalone, no hard pytest dependency):
       - Vallado SGP4 verification (embedded in propagate)
       - Conjunction CPA / Iridium-Cosmos presence
-      - ML: Iridium-33 (24946) × Cosmos-2251 (22675) ranks #1 by risk
+      - ML: Iridium-33 (24946) × Cosmos-2251 (22675) detected and flagged HIGH-RISK
     """
     print("=== AstraShield verify ===")
     failures: list[str] = []
@@ -367,8 +360,9 @@ def verify() -> int:
     except (ImportError, RuntimeError, AttributeError, ValueError) as e:
         failures.append(f"conjunction validate: {e}")
 
-    # 3. ML rank #1 requirement (DoD)
-    print("[verify] ml: Iridium-Cosmos must rank #1")
+    # 3. ML high-risk requirement (DoD): Iridium-Cosmos must be detected and
+    #    flagged HIGH-RISK (Pc >= PC_HIGH_RISK). Rank is reported, not forced.
+    print("[verify] ml: Iridium-Cosmos must be detected and flagged HIGH-RISK")
     try:
         tl = _load_timeline()
         events = tl.get("events", [])

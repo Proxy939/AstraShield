@@ -3,7 +3,7 @@
 - Reproducible (fixed random_state).
 - Small model suitable for thousands of events (or the tiny CI fixture).
 - Saves as JSON artifact at config.RISK_XGB_MODEL (loadable by xgb without extra deps).
-- Uses pinned xgboost==2.1.1 .
+- Uses xgboost pinned to >=3.2,<3.3 (see requirements.txt; matches the saved model artifact).
 
 After training, the model is used for:
   - risk_score (derived from prediction)

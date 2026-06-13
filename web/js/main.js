@@ -31,7 +31,7 @@
 
   // Sim state (client authoritative for viz)
   let simDate = new Date(SIM_START_UTC);
-  let isPlaying = false;
+  let isPlaying = true;  // autoplay so the globe animates on load (Space toggles play/pause)
   let rafId = null;
   let lastRaf = 0;
   const TARGET_HZ = 12; // 10-15 Hz per design
@@ -189,7 +189,10 @@
     // Socket listeners (from socket.js module)
     if (Astra.socket) {
       Astra.socket.on('clock', (p) => {
-        if (p && (p.sim_utc || p.sim_time_utc)) {
+        // Only adopt the server's sim time when we are NOT locally playing.
+        // While playing the client owns the playback clock (per architecture);
+        // otherwise the periodic server heartbeat would repeatedly snap/freeze it.
+        if (!isPlaying && p && (p.sim_utc || p.sim_time_utc)) {
           const newD = new Date(p.sim_utc || p.sim_time_utc);
           if (!isNaN(newD)) {
             simDate = newD;
@@ -362,6 +365,7 @@
 
     wireControls();
     wireDataAndSockets();
+    setPlaying(true);  // reflect autoplay state on the play/pause buttons
     startLoop();
 
     // Make sure render module is addressable early

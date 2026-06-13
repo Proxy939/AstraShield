@@ -17,15 +17,18 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { conjunctionEvents as mockEvents, shapFeatures, tierColor, type Recommendation, type RiskTier } from "@/lib/mock-data"
 import { useLiveEvents, useLiveRecommendation } from "@/lib/socket"
 import { fetchRecommendations, simulateManeuver } from "@/lib/api"
+import { useDemo } from "@/lib/demo"
 
 function TopActions() {
+  const { status, controls } = useDemo()
+  const running = status === "running"
   return (
     <>
-      <Button size="sm" variant="outline"><Play className="h-3.5 w-3.5" /> PLAY</Button>
-      <Button size="sm" variant="outline"><Pause className="h-3.5 w-3.5" /> PAUSE</Button>
-      <Button size="sm" variant="outline"><StepForward className="h-3.5 w-3.5" /> STEP</Button>
-      <Button size="sm" variant="outline"><RotateCcw className="h-3.5 w-3.5" /> RESET</Button>
-      <Button size="sm" variant="lume"><Sparkles className="h-3.5 w-3.5" /> DEMO</Button>
+      <Button size="sm" variant="outline" onClick={() => controls.toggle()}><Play className="h-3.5 w-3.5" /> {running ? "RESUME" : "PLAY"}</Button>
+      <Button size="sm" variant="outline" onClick={() => controls.pause()}><Pause className="h-3.5 w-3.5" /> PAUSE</Button>
+      <Button size="sm" variant="outline" onClick={() => controls.next()}><StepForward className="h-3.5 w-3.5" /> STEP</Button>
+      <Button size="sm" variant="outline" onClick={() => controls.stop()}><RotateCcw className="h-3.5 w-3.5" /> RESET</Button>
+      <Button size="sm" variant="lume" onClick={() => controls.start()}><Sparkles className="h-3.5 w-3.5" /> DEMO</Button>
     </>
   )
 }

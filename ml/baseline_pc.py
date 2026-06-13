@@ -65,7 +65,8 @@ def foster_analytic_pc(
     obj_size = (size1 + size2) / 2.0
     R = float(HARD_BODY_RADIUS_KM) * obj_size
 
-    # Common Foster-style approximation (circular Gaussian in b-plane):
+    # Foster-style approximation using a 1-D circular Gaussian on miss distance
+    # (simplified proxy; NOT a full B-plane covariance projection):
     # Pc ≈ (1 - exp(-R²/(2s²))) * exp(-d²/(2s²))
     alpha = (R * R) / (2.0 * s * s)
     beta = (d * d) / (2.0 * s * s)

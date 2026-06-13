@@ -64,3 +64,7 @@ scripts/refresh-memory.ps1
 
 # CesiumJS binary bundle (large ~80-120MB; one-time download via scripts/setup_cesium.{sh,ps1} for Phase 8 offline compliance; never commit the Build/ dir)
 web/assets/cesium/Build/
+
+# Allow the built frontend bundle to be committed so it deploys (Render python runtime has no Node)
+!web/dist/
+!web/dist/**
