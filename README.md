@@ -2,6 +2,8 @@
 
 **Real-time orbital collision avoidance with ML risk scoring, agentic planning, offline Cesium visualization, and SDR ground station.**
 
+![AstraShield Mission Control Dashboard](docs/dashboard.png)
+
 AstraShield ingests CelesTrak TLEs, propagates objects with SGP4, detects and ranks conjunctions using XGBoost + SHAP, recommends maneuvers via an agentic planner, visualizes everything on a fully offline CesiumJS 3D globe, and supports live SDR satellite signal decoding with custom hardware.
 
 🌐 **New modern landing page:** Open `web/landing/index.html` directly in any browser (or serve it) for a stunning self-contained experience featuring a live auto-rotating Cesium globe with satellite orbits, animated stats, feature cards, architecture diagram, and tech stack.
@@ -33,6 +35,34 @@ The new `web/landing/index.html` is a fully self-contained modern landing page (
 - **SDR Pass Prediction** — Predicts satellite passes for custom ground station (QFH antenna + RTL-SDR)
 - **Reproducible Golden Data** — `data/golden/timeline.json` contract for all phases
 - **Stunning Self-Contained Landing Page** — `web/landing/index.html` (see Quick Start)
+
+## Tech Stack
+
+### Frontend & Dashboards
+- **Modern SPA:** React 19 (TypeScript) + Vite 6 + Tailwind CSS v4 + Radix UI Primitives (Glassmorphic dark UI)
+- **3D Graphics:** Three.js + `@react-three/fiber` / `@react-three/drei` for beautiful interactive Earth rendering
+- **Real-Time Stream:** Socket.io-client (instantly displays simulation updates and backend monitor metrics)
+- **Icons & Theme:** Lucide React
+
+### Static Web Clients (Cesium Globe)
+- **3D Earth Visualization:** CesiumJS (bundled locally for fully offline execution)
+- **In-Browser Propagation:** satellite.js (runs SGP4 propagation directly client-side)
+- **Landing Page:** CSS + Vanilla JS + HTML (`web/landing/index.html`)
+
+### Backend & Core Simulation
+- **Web Server:** Flask + Flask-SocketIO (handling WebSocket pipelines and telemetry broadcast)
+- **SGP4 Propagation Engine:** Python `sgp4` module
+- **Data Science:** NumPy, SciPy, Pandas, and Scikit-Learn
+
+### Machine Learning & Artificial Intelligence
+- **Collision Risk Scoring:** XGBoost classifier
+- **ML Explainability:** SHAP (SHapley Additive exPlanations) for clear decision traceability
+- **Agentic Planner:** Rule-based decision routing and trace generation for satellite maneuvers
+
+### SDR Ground Station
+- **Telemetry Processing:** RTL-SDR receiver integration
+- **Physical Controls:** PySerial integration to interface with custom antenna rotators
+
 
 ## Architecture (Phases 1-10)
 
