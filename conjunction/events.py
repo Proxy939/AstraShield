@@ -24,6 +24,8 @@ def time_idx_to_utc(
     base = datetime.fromisoformat(start_str)
     if base.tzinfo is None:
         base = base.replace(tzinfo=timezone.utc)
+    else:
+        base = base.astimezone(timezone.utc)
     total_seconds = idx * step_seconds + float(offset_sec)
     t = base + timedelta(seconds=total_seconds)
     # ensure Z

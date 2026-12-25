@@ -15,7 +15,7 @@ from pytest import approx
 
 from config import R_COARSE_KM, SCREEN_DISTANCE_KM, IRIDIUM_33_NORAD, COSMOS_2251_NORAD, DEMO_SIM_START_UTC
 from conjunction.broadphase import find_close_pairs_at_timestep, run_broadphase
-from conjunction.events import dedup_and_filter_events
+from conjunction.events import dedup_and_filter_events, time_idx_to_utc
 from conjunction.refine import compute_linear_cpa, refine_cpa
 from conjunction.validate import validate_conjunctions
 
@@ -118,3 +118,10 @@ def test_conjunction_config_screen_and_coarse():
     assert R_COARSE_KM == approx(455.0)
     assert SCREEN_DISTANCE_KM == approx(5.0)
     assert R_COARSE_KM > SCREEN_DISTANCE_KM
+
+
+def test_time_idx_to_utc_normalizes_non_utc_offset():
+    """Non-UTC ISO offsets should be converted to UTC before appending Z."""
+    assert time_idx_to_utc("2026-06-08T12:00:00+05:30", 60, 1, 30.0) == "2026-06-08T06:31:30Z"
+    assert time_idx_to_utc("2026-06-08T06:30:00Z", 60, 1, 30.0) == "2026-06-08T06:31:30Z"
+    assert time_idx_to_utc("2026-06-08T06:30:00", 60, 1, 30.0) == "2026-06-08T06:31:30Z"
