@@ -189,9 +189,18 @@ def api_simulate_maneuver():
             except (TypeError, ValueError):
                 oid = 0
 
-    dv = float(payload.get("delta_v_m_s", ex.get("delta_v_m_s", 0.05)))
+    import math
+
+    try:
+        dv = float(payload.get("delta_v_m_s", ex.get("delta_v_m_s", 0.05)))
+        lead = float(payload.get("lead_time_hours", ex.get("lead_time_hours", 18.0)))
+    except (TypeError, ValueError):
+        return jsonify({"error": "delta_v_m_s and lead_time_hours must be numeric"}), 400
+
+    if not math.isfinite(dv) or not math.isfinite(lead) or lead < 0:
+        return jsonify({"error": "delta_v_m_s must be finite and lead_time_hours must be >= 0"}), 400
+
     direction = payload.get("burn_direction", ex.get("burn_direction", "along-track"))
-    lead = float(payload.get("lead_time_hours", ex.get("lead_time_hours", 18.0)))
 
     simulate_maneuver = _get_simulate_maneuver()
 
